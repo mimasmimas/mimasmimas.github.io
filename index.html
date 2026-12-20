@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVA 1.8.9 — Modpack para Bedwars, Skywars, PvP e Survival</title>
+  <meta name="description" content="Catálogo aberto com 69 mods para Minecraft 1.8.9 Forge: desempenho, PvP, HUD, Bedwars, Skywars e Survival. Download direto e instalador automático. Sem cheats.">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:title" content="NOVA 1.8.9 — Modpack para Bedwars, Skywars, PvP e Survival">
+  <meta property="og:description" content="69 mods para Minecraft 1.8.9 Forge com download direto, instalador automático e catálogo pesquisável. 100% gratuito e sem cheats.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== SPRITE DE ÍCONES ===================== -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M3 3l6 2 10 10-2 2L7 7 3 3Z"/><path d="M21 3l-6 2L5 15l2 2L17 7l4-4Z"/><path d="m5 19 3-3M19 19l-3-3"/></symbol>
+  <symbol id="i-pickaxe" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/><path d="m5 16 .7 1.6L7 18l-1.3.7L5 20l-.7-1.3L3 18l1.3-.4L5 16Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5"/><path d="M12 17h7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 19h19L12 3Z"/><path d="M12 9v5"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="M4 7l8 4 8-4"/><path d="M12 11v10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.6 12 20 12 20Z"/></symbol>
+</svg>
+
+<div class="fundo" aria-hidden="true">
+  <div class="fundo-grade"></div>
+  <div class="fundo-brilho brilho-1"></div>
+  <div class="fundo-brilho brilho-2"></div>
+  <div class="fundo-brilho brilho-3"></div>
+</div>
+
+<!-- ===================== CABEÇALHO ===================== -->
+<header class="topo" id="topo">
+  <div class="container topo-inner">
+    <a class="marca" href="#inicio" aria-label="NOVA 1.8.9 — início">
+      <span class="marca-icone" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><defs><linearGradient id="g-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6f34a"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#g-logo)"/><path d="M9 22V10l7 7V10M23 10v12l-4-4" fill="none" stroke="#06110b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="marca-texto"><b>NOVA</b><small>1.8.9</small></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="#mods">Mods</a>
+      <a href="#instalacao">Instalação</a>
+      <a href="#faq">FAQ</a>
+      <button class="btn btn-primario btn-sm" type="button" data-abrir-todos>
+        <svg class="ic"><use href="#i-download"/></svg> Baixar todos
+      </button>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <svg class="ic"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-texto">
+        <span class="selo">
+          <span class="selo-ponto"></span> Minecraft 1.8.9 · Forge · Java 8
+        </span>
+        <h1>O pacote completo para <span class="grad">Bedwars, Skywars, PvP</span> e Survival.</h1>
+        <p class="hero-sub">
+          <b id="statTotalHero">69</b> mods escolhidos a dedo, com download direto dos fontes oficiais,
+          instalador automático e catálogo pesquisável. FPS, HUD, estatísticas e qualidade de vida —
+          <b>sem nenhum cheat</b>.
+        </p>
+        <div class="hero-acoes">
+          <a class="btn btn-primario btn-lg" href="#mods">
+            <svg class="ic"><use href="#i-package"/></svg> Explorar os mods
+          </a>
+          <button class="btn btn-secundario btn-lg" type="button" data-abrir-todos>
+            <svg class="ic"><use href="#i-download"/></svg> Baixar todos
+          </button>
+        </div>
+        <dl class="hero-numeros">
+          <div><dt id="statTotal">69</dt><dd>mods no catálogo</dd></div>
+          <div><dt id="statDiretos">58</dt><dd>com download direto</dd></div>
+          <div><dt>5</dt><dd>categorias</dd></div>
+          <div><dt>0</dt><dd>cheats</dd></div>
+        </dl>
+      </div>
+
+      <!-- Preview de HUD feito em CSS -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hud-janela">
+          <div class="hud-barra">
+            <span class="hud-bolinha"></span><span class="hud-bolinha"></span><span class="hud-bolinha"></span>
+            <span class="hud-titulo">NOVA · HUD PREVIEW</span>
+          </div>
+          <div class="hud-corpo">
+            <div class="hud-esq">
+              <div class="teclas">
+                <kbd class="tecla w">W</kbd>
+                <kbd class="tecla a">A</kbd>
+                <kbd class="tecla s">S</kbd>
+                <kbd class="tecla d">D</kbd>
+              </div>
+              <div class="hud-cps">
+                <div><b>12</b><span>CPS ESQ</span></div>
+                <div><b>10</b><span>CPS DIR</span></div>
+              </div>
+            </div>
+            <div class="hud-dir">
+              <div class="hud-fps"><b>240</b><span>FPS</span></div>
+              <div class="hud-armadura">
+                <span class="peca"></span><span class="peca"></span><span class="peca"></span><span class="peca"></span>
+              </div>
+              <div class="hud-linha"><span>Ping</span><b class="verde">21 ms</b></div>
+              <div class="hud-linha"><span>Bedwars</span><b class="ciano">✫ 214</b></div>
+              <div class="hud-linha"><span>FKDR</span><b class="lime">3.42</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="flutuante flutuante-1"><svg class="ic"><use href="#i-bolt"/></svg> OptiFine + PolyPatcher</div>
+        <div class="flutuante flutuante-2"><svg class="ic"><use href="#i-shield"/></svg> 100% livre de cheats</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORIAS ===================== -->
+  <section class="secao secao-categorias" aria-labelledby="tituloCategorias">
+    <div class="container">
+      <div class="secao-cabecalho revelar">
+        <span class="sobre">Categorias</span>
+        <h2 id="tituloCategorias">Tudo organizado para você achar rápido</h2>
+        <p>Clique em uma categoria para filtrar o catálogo.</p>
+      </div>
+      <div class="categorias-grid" id="categoriasGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== MODS ===================== -->
+  <section class="secao secao-mods" id="mods" aria-labelledby="tituloMods">
+    <div class="container">
+      <div class="secao-cabecalho revelar">
+        <span class="sobre">Catálogo</span>
+        <h2 id="tituloMods">Todos os mods do pacote</h2>
+        <p>Baixe individualmente ou use o instalador para colocar tudo na pasta do Minecraft de uma vez.</p>
+      </div>
+
+      <div class="barra-mods">
+        <div class="busca">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input id="busca" type="search" placeholder="Buscar por nome, função ou tag (ex.: mapa, CPS, Bedwars)..." autocomplete="off" aria-label="Buscar mods">
+          <button id="limparBusca" class="busca-limpar" type="button" aria-label="Limpar busca" hidden><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="filtros-linha">
+          <div class="pills" id="pillsCategoria" role="tablist" aria-label="Filtrar por categoria"></div>
+          <div class="filtros-dir">
+            <label class="switch" title="Mostrar somente mods com download direto">
+              <input type="checkbox" id="soDireto">
+              <span class="switch-trilho"></span>
+              <span>Só download direto</span>
+            </label>
+            <label class="ordenar">
+              <span class="sr-only">Ordenar por</span>
+              <select id="ordenar" aria-label="Ordenar mods">
+                <option value="destaque">Destaques primeiro</option>
+                <option value="az">Nome (A–Z)</option>
+                <option value="za">Nome (Z–A)</option>
+                <option value="categoria">Categoria</option>
+              </select>
+              <svg class="ic"><use href="#i-chevron-down"/></svg>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="resultado-info">
+        <span id="contagemMods" aria-live="polite"></span>
+        <button class="link-btn" type="button" id="limparFiltros" hidden>Limpar filtros</button>
+      </div>
+
+      <div class="grade" id="gradeMods"></div>
+      <div class="vazio" id="vazioMods" hidden>
+        <svg class="ic"><use href="#i-search"/></svg>
+        <h3>Nenhum mod encontrado</h3>
+        <p>Tente outro termo ou limpe os filtros.</p>
+        <button class="btn btn-secundario btn-sm" type="button" id="limparFiltrosVazio">Limpar filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INSTALAÇÃO ===================== -->
+  <section class="secao secao-instalacao" id="instalacao" aria-labelledby="tituloInstalacao">
+    <div class="container">
+      <div class="secao-cabecalho revelar">
+        <span class="sobre">Instalação</span>
+        <h2 id="tituloInstalacao">Do zero ao jogo em 4 passos</h2>
+        <p>Funciona no Minecraft oficial e em launchers que usam a pasta <code>.minecraft</code>.</p>
+      </div>
+
+      <div class="instalacao-grid">
+        <ol class="passos">
+          <li class="passo revelar">
+            <span class="passo-num">1</span>
+            <div>
+              <h3>Instale o Forge 1.8.9</h3>
+              <p>Baixe o instalador do Forge 1.8.9 (recomendado 14.23.5.2859/2860), abra, selecione <b>Install client</b> e conclua. É necessário ter o Java 8 instalado.</p>
+              <a class="link-externo" href="https://files.minecraftforge.net/net/minecraftforge/forge/index_1.8.9.html" target="_blank" rel="noopener noreferrer">Página oficial do Forge 1.8.9 <svg class="ic"><use href="#i-external"/></svg></a>
+            </div>
+          </li>
+          <li class="passo revelar">
+            <span class="passo-num">2</span>
+            <div>
+              <h3>Baixe os mods</h3>
+              <p>Use o <b>instalador automático</b> (baixa 58 mods direto dos fontes oficiais e coloca na pasta certa) ou baixe um por um clicando em <b>Baixar</b> nos cards.</p>
+              <button class="btn btn-primario btn-sm" type="button" data-abrir-todos><svg class="ic"><use href="#i-download"/></svg> Abrir instalador</button>
+            </div>
+          </li>
+          <li class="passo revelar">
+            <span class="passo-num">3</span>
+            <div>
+              <h3>Confira a pasta de mods</h3>
+              <p>Os arquivos <code>.jar</code> precisam ficar em:</p>
+              <div class="copiar-caixa">
+                <code>%APPDATA%\.minecraft\mods</code>
+                <button class="copiar-btn" type="button" data-copiar="%APPDATA%\.minecraft\mods" aria-label="Copiar caminho da pasta de mods"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar</span></button>
+              </div>
+              <p class="dica">Não coloque clientes standalone (Lunar, Badlion, Kuro etc.) nessa pasta: eles não são mods Forge e impedem o jogo de carregar.</p>
+            </div>
+          </li>
+          <li class="passo revelar">
+            <span class="passo-num">4</span>
+            <div>
+              <h3>Abra o perfil Forge 1.8.9</h3>
+              <p>No launcher, escolha a versão <b>Forge 1.8.9</b> (não a 1.8.9 pura), aloque de 2 a 4 GB de RAM e entre no jogo. Confira em <b>Mods</b> se tudo carregou.</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="instalador-card revelar">
+          <div class="instalador-brilho" aria-hidden="true"></div>
+          <span class="sobre">Mais rápido</span>
+          <h3>Instalador automático</h3>
+          <p>Gera um script do PowerShell que baixa todos os mods com download direto, verifica a pasta e ainda lista os que precisam ser baixados manualmente.</p>
+          <ul class="instalador-lista">
+            <li><svg class="ic"><use href="#i-check"/></svg> <b id="instDiretos">58</b> mods baixados direto dos fontes oficiais</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> Cria a pasta <code>mods</code> se não existir</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> Não sobrescreve arquivos que já estão lá</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> Mostra no final a lista dos mods manuais</li>
+          </ul>
+          <button class="btn btn-primario btn-bloco" type="button" data-abrir-todos>
+            <svg class="ic"><use href="#i-download"/></svg> Baixar instalador (.ps1)
+          </button>
+          <p class="instalador-obs">Windows · PowerShell · nenhuma instalação extra</p>
+        </aside>
+      </div>
+
+      <div class="aviso-card revelar">
+        <svg class="ic"><use href="#i-alert"/></svg>
+        <div>
+          <h3>Antes de jogar em servidores públicos</h3>
+          <p>Este pacote <b>não tem cheats</b> (KillAura, ESP, Reach, AutoClicker, X-Ray etc.). Mesmo assim, mods como <b>HitDelayFix</b> e <b>Freelook</b> podem ser restritos em alguns servidores: confira as regras de cada um. O uso é por sua conta e risco.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="secao secao-faq" id="faq" aria-labelledby="tituloFaq">
+    <div class="container container-estreito">
+      <div class="secao-cabecalho revelar">
+        <span class="sobre">Dúvidas</span>
+        <h2 id="tituloFaq">Perguntas frequentes</h2>
+      </div>
+      <div class="faq-lista revelar">
+        <details>
+          <summary>O site e os mods são gratuitos? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Sim. O catálogo é aberto e os botões levam direto às páginas oficiais dos autores (Modrinth, CurseForge, GitHub e sites oficiais). Nós não vendemos nada e não hospedamos os arquivos dos mods.</p>
+        </details>
+        <details>
+          <summary>Os downloads são seguros? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Cada botão de download direto aponta para o CDN oficial do Modrinth, CurseForge ou GitHub Releases. Os links são verificados na geração do catálogo e o instalador usa exatamente essas URLs. Ainda assim, baixe apenas se confiar na fonte e mantenha o bom senso.</p>
+        </details>
+        <details>
+          <summary>Tem algum cheat no pacote? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Não. Nada de KillAura, AimBot, ESP, Tracers, X-Ray, Reach, AutoClicker, Fly ou Scaffold. O foco é desempenho, HUD, estatísticas, qualidade de vida e visual — coisas que não estragam a partida dos outros.</p>
+        </details>
+        <details>
+          <summary>Por que alguns mods abrem uma página em vez de baixar direto? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Alguns mods não têm build 1.8.9 no Modrinth ou têm o download direto bloqueado pelo CDN (ex.: OptiFine, ToroHealth, Sound Filters, FastCraft, Hwyla, NEI, NickHider, BlockOverlay, HitDelayFix, MemoryFix e 5zig). Nesses casos o botão abre a página oficial já filtrada para 1.8.9, onde você escolhe o arquivo.</p>
+        </details>
+        <details>
+          <summary>Qual versão do Minecraft e do Java eu preciso? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Minecraft <b>1.8.9</b> com <b>Forge</b> e <b>Java 8</b>. Mods marcados como <b>1.8.x</b> (ArmorStatusHUD, StatusEffectHUD, DirectionHUD, bspkrsCore e Dynamic Lights) são builds para 1.8 que funcionam na prática no 1.8.9, mas não são builds 1.8.9 oficiais.</p>
+        </details>
+        <details>
+          <summary>Funciona no Lunar Client ou Badlion? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Não. Este pacote é feito para o perfil <b>Forge 1.8.9</b>. Clientes standalone como Lunar, Badlion, Kuro ou Augustus não carregam mods Forge na pasta <code>mods</code>. Se você usa um desses clientes, os mesmos tipos de mod já vêm embutidos nele.</p>
+        </details>
+        <details>
+          <summary>Posso usar só alguns mods? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Sim. Baixe apenas o que quiser pelos cards. Só lembre das dependências: <b>bspkrsCore</b> para ArmorStatusHUD, StatusEffectHUD e DirectionHUD, e <b>LunatriusCore</b> para o Schematica. Mods marcados como <b>Alternativa</b> fazem a mesma coisa que outro do pacote — escolha um dos dois.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="rodape">
+  <div class="container rodape-inner">
+    <div class="rodape-marca">
+      <a class="marca" href="#inicio" aria-label="NOVA 1.8.9 — início">
+        <span class="marca-icone" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#g-logo)"/><path d="M9 22V10l7 7V10M23 10v12l-4-4" fill="none" stroke="#06110b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="marca-texto"><b>NOVA</b><small>1.8.9</small></span>
+      </a>
+      <p>Catálogo aberto de mods para Minecraft 1.8.9 Forge. Feito para a comunidade de Bedwars, Skywars, PvP e Survival.</p>
+    </div>
+    <div class="rodape-col">
+      <h4>Site</h4>
+      <a href="#mods">Catálogo de mods</a>
+      <a href="#instalacao">Como instalar</a>
+      <a href="#faq">Perguntas frequentes</a>
+    </div>
+    <div class="rodape-col">
+      <h4>Links oficiais</h4>
+      <a href="https://files.minecraftforge.net/net/minecraftforge/forge/index_1.8.9.html" target="_blank" rel="noopener noreferrer">Forge 1.8.9</a>
+      <a href="https://optifine.net/downloads" target="_blank" rel="noopener noreferrer">OptiFine</a>
+      <a href="https://modrinth.com/" target="_blank" rel="noopener noreferrer">Modrinth</a>
+      <a href="https://www.curseforge.com/minecraft" target="_blank" rel="noopener noreferrer">CurseForge</a>
+    </div>
+  </div>
+  <div class="container rodape-fim">
+    <p>Não afiliado à Mojang Studios ou Microsoft. Minecraft é uma marca da Mojang Studios. Todos os mods pertencem aos seus respectivos autores.</p>
+    <p>© <span id="ano"></span> NOVA 1.8.9 · <span id="rodapeGerado"></span></p>
+  </div>
+</footer>
+
+<!-- ===================== MODAL: BAIXAR TODOS ===================== -->
+<dialog class="modal" id="modalTodos" aria-labelledby="modalTitulo">
+  <div class="modal-caixa">
+    <button class="modal-fechar" type="button" data-fechar-modal aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+    <span class="sobre">Instalador automático</span>
+    <h2 id="modalTitulo">Baixar todos os mods</h2>
+    <p class="modal-sub">O script baixa os <b id="modalDiretos">58</b> mods com download direto para <code>%APPDATA%\.minecraft\mods</code> e mostra no final os <b id="modalManuais">11</b> que precisam ser baixados pela página oficial.</p>
+
+    <div class="modal-acoes">
+      <button class="btn btn-primario" type="button" id="btnBaixarPs1">
+        <svg class="ic"><use href="#i-download"/></svg> Baixar instalador (.ps1)
+      </button>
+      <button class="btn btn-secundario" type="button" id="btnCopiarComando">
+        <svg class="ic"><use href="#i-terminal"/></svg> Copiar comando
+      </button>
+    </div>
+
+    <div class="modal-comando">
+      <span>Depois de baixar, abra a pasta Downloads, clique com o botão direito no arquivo e escolha <b>Executar com PowerShell</b>. Ou rode:</span>
+      <code>powershell -ExecutionPolicy Bypass -File .\instalar-mods-nova-1.8.9.ps1</code>
+    </div>
+
+    <div class="modal-secoes">
+      <div>
+        <h3><svg class="ic"><use href="#i-check"/></svg> Download direto (<span id="modalListaDiretos">58</span>)</h3>
+        <p class="modal-obs">Modrinth, CurseForge CDN e GitHub Releases. O script não sobrescreve jars que já existem na pasta.</p>
+      </div>
+      <div>
+        <h3><svg class="ic"><use href="#i-external"/></svg> Abrem a página oficial (<span id="modalListaManuais">11</span>)</h3>
+        <ul class="modal-lista" id="modalListaUrls"></ul>
+      </div>
+    </div>
+
+    <p class="modal-nota"><svg class="ic"><use href="#i-info"/></svg><span>O instalador foi gerado com as versões verificadas em <span id="modalData"></span>. Para atualizar depois, gere um novo script aqui no site.</span></p>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

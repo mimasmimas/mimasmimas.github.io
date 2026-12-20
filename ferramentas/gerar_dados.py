@@ -1,0 +1,453 @@
+#!/usr/bin/env python3
+"""Gera site-189/js/dados.js com o catálogo de mods 1.8.9.
+
+Fontes:
+  - Modrinth (API pública, sem chave): ícone, versão 1.8.9 Forge e URL de download.
+  - CurseForge via cfwidget.com (API pública): ícone, arquivo 1.8.9 e URL direta do CDN.
+  - GitHub Releases / páginas oficiais: links fixos.
+
+Uso:  python ferramentas/gerar_dados.py
+"""
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+RAIZ = Path(__file__).resolve().parent.parent
+SAIDA = RAIZ / "js" / "dados.js"
+UA = "site-mods-189/1.0 (gerador de catalogo; contato: local)"
+
+CATEGORIAS = [
+    {"id": "desempenho", "nome": "Desempenho", "descricao": "Mais FPS, menos lag e menos uso de memória.",
+     "cor": "#a3e635", "icone": "bolt"},
+    {"id": "pvp", "nome": "PvP & HUD", "descricao": "Animações, keystrokes, CPS, armadura, crosshair e câmera.",
+     "cor": "#fb7185", "icone": "target"},
+    {"id": "hypixel", "nome": "Bedwars & Skywars", "descricao": "Stats, AutoGG, HUDs e utilitários do Hypixel.",
+     "cor": "#38bdf8", "icone": "swords"},
+    {"id": "survival", "nome": "Survival & QoL", "descricao": "Mapas, receitas, inventário, mineração e construção.",
+     "cor": "#34d399", "icone": "pickaxe"},
+    {"id": "visual", "nome": "Visual & Áudio", "descricao": "Gráficos, som, motion blur e HUDs personalizados.",
+     "cor": "#a78bfa", "icone": "sparkles"},
+]
+
+# ---------------------------------------------------------------------------
+# CATÁLOGO
+# fonte: "mr" (Modrinth) | "cf" (CurseForge, download direto) | "cf-pagina" (página de arquivos)
+#        "github" (release direto) | "oficial" | "busca"
+# papel: "principal" | "alternativa" | "dependencia" | "opcional"
+# ---------------------------------------------------------------------------
+MODS = [
+    # ============================ DESEMPENHO ============================
+    dict(id="optifine", nome="OptiFine", cat="desempenho", fonte="oficial", papel="principal",
+         url="https://optifine.net/downloads", versao="HD U M5 (1.8.9)", compat="1.8.9",
+         desc="O mod mais importante do pacote: aumenta muito o FPS, adiciona zoom (tecla R), shaders, luz dinâmica e ajustes gráficos finos.",
+         tags=["FPS", "Zoom", "Shaders"], nota="Baixe o arquivo OptiFine_1.8.9_HD_U_M5.jar na página oficial."),
+    dict(id="patcher", nome="PolyPatcher", cat="desempenho", fonte="mr", slug="patcher", papel="principal",
+         desc="Correções de bugs do Minecraft vanilla, melhorias de QoL e ganho de desempenho — sucessor do Patcher do Sk1er para 1.8.9.",
+         tags=["FPS", "Correções"]),
+    dict(id="foamfix", nome="FoamFix", cat="desempenho", fonte="mr", slug="foamfix", papel="principal",
+         desc="Reduz o uso de memória RAM e acelera o carregamento com otimizações diretas no código do jogo.",
+         tags=["Memória"]),
+    dict(id="betterfps", nome="BetterFps", cat="desempenho", fonte="cf", slug="betterfps", papel="principal",
+         desc="Otimiza algoritmos internos do jogo (números aleatórios, renderização e mais) para ganhar FPS.",
+         tags=["FPS"]),
+    dict(id="fps-reducer", nome="FPS Reducer", cat="desempenho", fonte="cf", slug="fps-reducer", papel="principal",
+         desc="Reduz automaticamente o FPS quando você está AFK ou com a janela minimizada, economizando CPU e bateria.",
+         tags=["AFK", "FPS"]),
+    dict(id="fastcraft", nome="FastCraft", cat="desempenho", fonte="cf-pagina", papel="principal",
+         url="https://www.curseforge.com/minecraft/mc-mods/fastcraft/files?version=1.8.9", compat="1.8.9",
+         desc="Otimiza o carregamento e a renderização de chunks, ajudando em mundos grandes e com muitos blocos.",
+         tags=["Chunks"], nota="Baixe o arquivo para 1.8.9 na página de arquivos."),
+    dict(id="memoryfix", nome="MemoryFix", cat="desempenho", fonte="github", papel="principal",
+         url="https://github.com/prplz/MemoryFix", versao="1.8.9", compat="1.8.9",
+         desc="Corrige vazamentos de memória conhecidos do 1.8.9 — muito usado no Hypixel para evitar travadas após várias partidas.",
+         tags=["Memória", "Hypixel"], nota="O repositório não publica release na aba Releases; o download costuma ficar no README."),
+    dict(id="mousedelayfix", nome="MouseDelayFix", cat="desempenho", fonte="github", papel="principal",
+         repo="https://github.com/prplz/MouseDelayFix", versao="1.0.1", compat="1.8.9",
+         downloadUrl="https://github.com/prplz/MouseDelayFix/releases/download/1.0.1/MouseDelayFix-1.0.1.jar",
+         arquivo="MouseDelayFix-1.0.1.jar",
+         desc="Remove o atraso de input introduzido no Minecraft 1.8, deixando a mira mais responsiva.",
+         tags=["Input", "PvP"]),
+    dict(id="hitdelayfix", nome="HitDelayFix", cat="desempenho", fonte="busca", papel="principal", busca="HitDelayFix",
+         desc="Remove o delay de 0,5 s entre acertos do 1.8. Muito usado no PvP, mas é 'use por sua conta e risco'.",
+         tags=["PvP", "Cautela"], nota="Alguns servidores não permitem. Verifique as regras antes de usar."),
+
+    # ============================ PvP & HUD ============================
+    dict(id="animations", nome="OverflowAnimations", cat="pvp", fonte="mr", slug="animations", papel="principal",
+         desc="Traz as animações clássicas do 1.7 (swing, comer, bloco, espada) e outras opções para o 1.8.9. Fork do Animatium feito pela Polyfrost.",
+         tags=["Animações", "1.7"]),
+    dict(id="old-animations-mod", nome="Old Animations Mod", cat="pvp", fonte="cf", slug="old-animations-mod", papel="alternativa",
+         desc="As famosas animações do 1.7 do OrangeMarshall: hits, blocos, comer, arco e muito mais.",
+         tags=["Animações", "1.7"]),
+    dict(id="better-sprinting", nome="Better Sprinting", cat="pvp", fonte="mr", slug="better-sprinting", papel="principal",
+         desc="Controle completo de sprint e sneak: toggle sprint, toggle sneak, sprint dentro de inventários e opções de voo.",
+         tags=["Sprint", "Toggle"]),
+    dict(id="evergreenhud", nome="EvergreenHUD", cat="pvp", fonte="mr", slug="evergreenhud", papel="principal",
+         desc="HUD personalizável com FPS, CPS, keystrokes, armadura, poções, coordenadas, ping e muito mais — tudo em um mod só.",
+         tags=["HUD", "FPS", "CPS"]),
+    dict(id="lunar-keystrokes", nome="Lunar Keystrokes", cat="pvp", fonte="mr", slug="lunar-keystrokes", papel="principal",
+         desc="Mostra as teclas WASD, cliques e espaço na tela com visual estilo Lunar Client; tamanho, cor e posição configuráveis.",
+         tags=["Keystrokes", "HUD"]),
+    dict(id="keystrokes", nome="Canelex Keystrokes Revamp", cat="pvp", fonte="mr", slug="keystrokes", papel="alternativa",
+         desc="Releitura do clássico mod de keystrokes do Canelex: leve, limpo e configurável.",
+         tags=["Keystrokes", "HUD"]),
+    dict(id="cpsdisplay", nome="CPSDisplay", cat="pvp", fonte="mr", slug="cpsdisplay", papel="principal",
+         desc="Exibe os cliques por segundo (CPS) esquerdo e direito, com opções de estilo, cor e posição.",
+         tags=["CPS", "HUD"]),
+    dict(id="freelook", nome="Freelook (Perspective Mod)", cat="pvp", fonte="mr", slug="freelook-oneconfig", papel="principal",
+         desc="Olhe ao redor sem girar o personagem usando uma tecla de freelook, com configuração simples.",
+         tags=["Câmera", "PvP"], nota="Alguns servidores restringem freelook; confira as regras."),
+    dict(id="perspective-mod-redux", nome="Perspective Mod Redux", cat="pvp", fonte="mr", slug="perspective-mod-redux", papel="alternativa",
+         desc="Versão alternativa do Perspective Mod com visão em 360° e ajustes extras.",
+         tags=["Câmera", "PvP"], nota="Alguns servidores restringem freelook; confira as regras."),
+    dict(id="armorstatushud", nome="ArmorStatusHUD", cat="pvp", fonte="cf", slug="armorstatushud", papel="principal",
+         desc="Mostra a durabilidade da armadura e dos itens segurados na tela.",
+         tags=["Armadura", "HUD"], deps=["bspkrscore"]),
+    dict(id="statuseffecthud", nome="StatusEffectHUD", cat="pvp", fonte="cf", slug="statuseffecthud", papel="principal",
+         desc="Exibe os efeitos de poção ativos com o tempo restante ao lado da tela.",
+         tags=["Poções", "HUD"], deps=["bspkrscore"]),
+    dict(id="directionhud", nome="DirectionHUD", cat="pvp", fonte="cf", slug="directionhud", papel="principal",
+         desc="Bússola na tela mostrando a direção para onde você está olhando (N, S, L, O).",
+         tags=["Bússola", "HUD"], deps=["bspkrscore"]),
+    dict(id="bspkrscore", nome="bspkrsCore", cat="pvp", fonte="cf", slug="bspkrscore", papel="dependencia",
+         desc="Biblioteca necessária para o funcionamento do ArmorStatusHUD, StatusEffectHUD e DirectionHUD.",
+         tags=["Dependência"]),
+    dict(id="torohealth", nome="ToroHealth Damage Indicators", cat="pvp", fonte="cf", slug="torohealth-damage-indicators", papel="principal",
+         desc="Mostra a vida da criatura ou jogador que você está olhando, com barra e número.",
+         tags=["Vida", "HUD"]),
+    dict(id="custom-crosshair", nome="Custom Crosshair", cat="pvp", fonte="mr", slug="custom-crosshair", papel="principal",
+         desc="Personalize o crosshair: cor, tamanho, estilo, contorno e até mira dinâmica.",
+         tags=["Crosshair"]),
+    dict(id="polycrosshair", nome="PolyCrosshair", cat="pvp", fonte="mr", slug="crosshair", papel="alternativa",
+         desc="Crosshair extremamente configurável da Polyfrost, com dezenas de estilos e efeitos.",
+         tags=["Crosshair"]),
+
+    # ======================= BEDWARS & SKYWARS =======================
+    dict(id="autogg-reimagined", nome="AutoGG Reimagined", cat="hypixel", fonte="mr", slug="autogg-reimagined", papel="principal",
+         desc="Diz 'gg' automaticamente no fim das partidas do Hypixel; frase, delay e condições totalmente configuráveis.",
+         tags=["AutoGG", "Hypixel", "Skywars", "Bedwars"]),
+    dict(id="autoggplus", nome="AutoGG+", cat="hypixel", fonte="mr", slug="autoggplus", papel="alternativa",
+         desc="Outra opção de AutoGG para Hypixel, com frases e gatilhos personalizáveis.",
+         tags=["AutoGG", "Hypixel"]),
+    dict(id="autotip", nome="AutoTip", cat="hypixel", fonte="mr", slug="autotip", papel="principal",
+         desc="Dá /tip em todos os jogadores online automaticamente para ganhar coins e XP extras no Hypixel.",
+         tags=["AutoTip", "Hypixel"]),
+    dict(id="hyinfo", nome="HyInfo", cat="hypixel", fonte="mr", slug="hyinfo", papel="principal",
+         desc="Mostra nível do Hypixel, estrelas de Bedwars e Skywars e divisão de Duels na tablist e acima dos nomes.",
+         tags=["Stats", "Levelhead", "Bedwars", "Skywars"]),
+    dict(id="bedwars-level-head", nome="BedWars Level Head", cat="hypixel", fonte="mr", slug="bedwars-level-head", papel="alternativa",
+         desc="Fork enxuto do Levelhead focado em mostrar a estrela de Bedwars acima da cabeça dos jogadores.",
+         tags=["Bedwars", "Stats"]),
+    dict(id="nickhider", nome="NickHider", cat="hypixel", fonte="busca", papel="principal", busca="NickHider",
+         desc="Troca os nomes dos jogadores por 'You' (e o seu por outro nome) para gravar vídeos sem expor ninguém.",
+         tags=["Gravação", "Privacidade"]),
+    dict(id="quickplay", nome="QuickPlay", cat="hypixel", fonte="github", papel="principal",
+         repo="https://github.com/QuickPlayMod/QuickPlay", versao="2.0.8", compat="1.8.9",
+         downloadUrl="https://github.com/QuickPlayMod/quickplay/releases/download/2.0.8/Quickplay-1.8.9-2.0.8.jar",
+         arquivo="Quickplay-1.8.9-2.0.8.jar",
+         desc="Entra em Bedwars, Skywars, Duels e outros jogos do Hypixel com um clique, sem decorar comandos /play.",
+         tags=["Hypixel", "Atalhos", "Bedwars", "Skywars"]),
+    dict(id="hytils", nome="Hytils Reborn", cat="hypixel", fonte="mr", slug="hytils", papel="principal",
+         desc="Mod de QoL para Hypixel: esconde spam do chat, melhora a tablist, mensagens de guilda, alertas e dezenas de ajustes.",
+         tags=["Hypixel", "QoL"]),
+    dict(id="chattriggers", nome="ChatTriggers", cat="hypixel", fonte="mr", slug="chattriggers", papel="principal",
+         desc="Plataforma de scripts em JavaScript para Forge 1.8.9: rode módulos prontos (stats, timers, menus) ou crie os seus.",
+         tags=["Scripts", "Hypixel"], nota="Instale apenas módulos legítimos; alguns módulos da comunidade podem ser cheat."),
+    dict(id="bedwar-mod", nome="BedWar Mod", cat="hypixel", fonte="mr", slug="bedwar-mod", papel="principal",
+         desc="Mod completo para Bedwars no Hypixel: estatísticas suas e dos outros, HUDs de recursos, timers e overlays de jogo.",
+         tags=["Bedwars", "Stats", "HUD"]),
+    dict(id="bedwars-mod", nome="Bedwars Mod", cat="hypixel", fonte="mr", slug="bedwars-mod", papel="alternativa",
+         desc="Mod de QoL para Bedwars no Hypixel com melhorias de HUD, mensagens e utilitários.",
+         tags=["Bedwars", "QoL"]),
+    dict(id="compact-bedwars-hud", nome="Compact BedWars HUD", cat="hypixel", fonte="mr", slug="compact-bedwars-hud", papel="principal",
+         desc="HUD compacto de Bedwars com timers de TNT, contagem de recursos e lã, efeitos de kill, mensagens e editor arrastável.",
+         tags=["Bedwars", "HUD"]),
+    dict(id="bwchatstats", nome="Bedwars Chat Stats", cat="hypixel", fonte="mr", slug="bwchatstats", papel="principal",
+         desc="Envia para o chat do seu party as estatísticas dos inimigos (estrelas, FKDR e WLR combinados) no Bedwars.",
+         tags=["Bedwars", "Stats"]),
+    dict(id="statsify", nome="Mellow (Statsify)", cat="hypixel", fonte="mr", slug="statsify", papel="principal",
+         desc="Utilitário de Bedwars: veja estatísticas e tags do Hypixel direto na tablist, sem precisar de API key.",
+         tags=["Bedwars", "Stats"]),
+    dict(id="bwhelper", nome="BWHelper", cat="hypixel", fonte="mr", slug="bwhelper", papel="alternativa",
+         desc="Mostra estatísticas de Bedwars quando seu nick é mencionado nos lobbies e permite consultar jogadores por comando.",
+         tags=["Bedwars", "Stats"]),
+    dict(id="blockoverlay", nome="BlockOverlay", cat="hypixel", fonte="busca", papel="principal", busca="BlockOverlay",
+         desc="Destaca o bloco que você está mirando com um contorno colorido, no estilo dos clientes de PvP.",
+         tags=["Visual", "PvP"]),
+
+    # ========================= SURVIVAL & QoL =========================
+    dict(id="xaeros-minimap", nome="Xaero's Minimap", cat="survival", fonte="mr", slug="xaeros-minimap", papel="principal",
+         desc="Minimapa no canto da tela com terreno, jogadores, mobs e waypoints; um dos mais populares do Minecraft.",
+         tags=["Mapa", "Waypoints"]),
+    dict(id="xaeros-world-map", nome="Xaero's World Map", cat="survival", fonte="mr", slug="xaeros-world-map", papel="principal",
+         desc="Mapa de mundo em tela cheia mostrando tudo que você já explorou; combina perfeitamente com o minimapa do Xaero.",
+         tags=["Mapa"]),
+    dict(id="journeymap", nome="JourneyMap", cat="survival", fonte="cf", slug="journeymap", papel="alternativa",
+         desc="Minimapa e mapa em tela cheia com waypoints, ponto de morte, mapa do servidor e integração com o mundo.",
+         tags=["Mapa", "Waypoints"]),
+    dict(id="voxelmap", nome="VoxelMap-Updated", cat="survival", fonte="mr", slug="voxelmap-updated", papel="alternativa",
+         desc="Minimapa e mapa de mundo com waypoints e visual limpo, em versão atualizada para 1.8.9.",
+         tags=["Mapa"]),
+    dict(id="jei", nome="JEI (Just Enough Items)", cat="survival", fonte="mr", slug="jei", papel="principal",
+         desc="Veja receitas de craft e usos de qualquer item direto no inventário; essencial para survival modado.",
+         tags=["Receitas"]),
+    dict(id="notenoughitems", nome="NotEnoughItems (NEI)", cat="survival", fonte="cf-pagina", papel="alternativa",
+         url="https://www.curseforge.com/minecraft/mc-mods/notenoughitems/files?version=1.8.9", compat="1.8.9",
+         desc="Alternativa clássica ao JEI: receitas, usos, histórico de craft e utilitários de inventário.",
+         tags=["Receitas"], nota="Baixe o arquivo para 1.8.9 na página de arquivos."),
+    dict(id="hwyla", nome="Hwyla", cat="survival", fonte="cf-pagina", papel="principal",
+         url="https://www.curseforge.com/minecraft/mc-mods/hwyla/files?version=1.8.9", compat="1.8.9",
+         desc="Mostra o que você está olhando: nome do bloco, mod de origem, ferramenta necessária e informações do bloco.",
+         tags=["Info", "Survival"], nota="Baixe o arquivo para 1.8.9 na página de arquivos."),
+    dict(id="waila-harvestability", nome="WAILA Harvestability", cat="survival", fonte="cf", slug="waila-harvestability", papel="principal",
+         desc="Complemento do Hwyla/Waila que mostra se a ferramenta atual consegue colher o bloco e qual o nível de mineração.",
+         tags=["Info", "Ferramentas"]),
+    dict(id="inventory-tweaks", nome="Inventory Tweaks", cat="survival", fonte="cf", slug="inventory-tweaks", papel="principal",
+         desc="Organiza e ordena inventários e baús com um clique, substitui ferramentas quebradas e facilita o gerenciamento.",
+         tags=["Inventário"]),
+    dict(id="mouse-tweaks", nome="Mouse Tweaks", cat="survival", fonte="cf", slug="mouse-tweaks", papel="principal",
+         desc="Melhora o arrasto de itens no inventário: move pilhas inteiras, distribui e coleta itens com o mouse.",
+         tags=["Inventário"]),
+    dict(id="veinminer", nome="VeinMiner", cat="survival", fonte="cf", slug="veinminer", papel="principal",
+         desc="Minera a veia inteira de minério (ou corta a árvore inteira) segurando a tecla de ativação.",
+         tags=["Mineração", "Survival"]),
+    dict(id="fast-leaf-decay", nome="Fast Leaf Decay", cat="survival", fonte="cf", slug="fast-leaf-decay", papel="principal",
+         desc="As folhas caem rapidinho depois de cortar a árvore, sem esperar minutos.",
+         tags=["Survival"]),
+    dict(id="dynamic-lights", nome="Dynamic Lights", cat="survival", fonte="cf", slug="dynamic-lights", papel="opcional",
+         desc="Tochas e itens luminosos na mão iluminam o ambiente em tempo real (o OptiFine já tem algo parecido).",
+         tags=["Iluminação"]),
+    dict(id="iron-chests", nome="Iron Chests", cat="survival", fonte="cf", slug="iron-chests", papel="principal",
+         desc="Adiciona baús de ferro, ouro, diamante, obsidiana e outros, com muito mais espaço que o baú comum.",
+         tags=["Armazenamento"]),
+    dict(id="schematica", nome="Schematica", cat="survival", fonte="cf", slug="schematica", papel="principal",
+         desc="Mostra uma 'planta' (schematic) no mundo para você construir com precisão; ótimo para builds grandes.",
+         tags=["Build", "Blueprints"], deps=["lunatriuscore"]),
+    dict(id="lunatriuscore", nome="LunatriusCore", cat="survival", fonte="cf", slug="lunatriuscore", papel="dependencia",
+         desc="Biblioteca necessária para o funcionamento do Schematica.",
+         tags=["Dependência"]),
+    dict(id="schematica-reloaded", nome="Schematica Reloaded", cat="survival", fonte="mr", slug="schematica", papel="alternativa",
+         desc="Fork do Schematica com recursos modernos, atualizado para 1.8.9.",
+         tags=["Build", "Blueprints"]),
+    dict(id="replaymod", nome="ReplayMod", cat="survival", fonte="mr", slug="replaymod", papel="principal",
+         desc="Grava suas partidas e permite assistir de qualquer ângulo, com câmera livre — perfeito para clipes e edição.",
+         tags=["Gravação", "Clipes"]),
+    dict(id="itemphysic-lite", nome="ItemPhysic Lite", cat="survival", fonte="cf", slug="itemphysic-lite", papel="principal",
+         desc="Itens dropados e na mão ganham física e animações mais bonitas, sem exageros.",
+         tags=["Imersão"]),
+
+    # ========================= VISUAL & ÁUDIO =========================
+    dict(id="polyblur", nome="PolyBlur (Motion Blur)", cat="visual", fonte="mr", slug="polyblur", papel="principal",
+         desc="Aplica motion blur suave na câmera, com várias opções de intensidade e qualidade.",
+         tags=["Câmera", "Efeitos"]),
+    dict(id="fullbrightplus", nome="Fullbright Plus", cat="visual", fonte="mr", slug="fullbrightplus", papel="principal",
+         desc="Deixa o jogo totalmente iluminado (sem escuro em cavernas) e ainda ajuda no desempenho.",
+         tags=["Visibilidade", "FPS"]),
+    dict(id="minecraftcapes", nome="MinecraftCapes", cat="visual", fonte="mr", slug="minecraftcapes", papel="principal",
+         desc="Permite usar capas personalizadas visíveis para qualquer pessoa que também use o mod.",
+         tags=["Cosmético"]),
+    dict(id="chunk-animator", nome="Chunk Animator", cat="visual", fonte="cf", slug="chunk-animator", papel="principal",
+         desc="Anima os chunks surgindo suavemente ao carregar, em vez de aparecerem do nada.",
+         tags=["Imersão", "Chunks"]),
+    dict(id="better-foliage", nome="Better Foliage", cat="visual", fonte="cf", slug="better-foliage", papel="principal",
+         desc="Folhas, grama e árvores mais detalhadas e volumosas, com opções para preservar o FPS.",
+         tags=["Gráficos"]),
+    dict(id="sound-filters", nome="Sound Filters", cat="visual", fonte="cf", slug="sound-filters", papel="principal",
+         desc="Aplica reverberação e abafamento de som conforme o ambiente (cavernas, água, salas fechadas).",
+         tags=["Áudio"]),
+    dict(id="dynamic-surroundings", nome="Dynamic Surroundings", cat="visual", fonte="cf", slug="dynamic-surroundings", papel="principal",
+         desc="Sons e efeitos ambientais: pássaros, vento, passos por material, respiração e muito mais.",
+         tags=["Áudio", "Imersão"]),
+    dict(id="ingame-info-xml", nome="InGame Info XML", cat="visual", fonte="cf", slug="ingame-info-xml", papel="principal",
+         desc="Crie HUDs totalmente personalizados com arquivos XML: FPS, coordenadas, ping, durabilidade, relógio e qualquer dado do jogo.",
+         tags=["HUD", "Customização"]),
+    dict(id="5zig", nome="5zig Reborn", cat="visual", fonte="oficial", papel="principal",
+         url="https://5zigreborn.eu/", versao="1.8.9–1.15.2", compat="1.8.9",
+         desc="HUD clássico e completo com dezenas de módulos: FPS, CPS, coordenadas, armadura, poções, servidor, capas e mais.",
+         tags=["HUD", "All-in-one"], nota="Escolha o download para Minecraft 1.8.9 no site oficial."),
+]
+
+
+# ---------------------------------------------------------------------------
+# HELPERS
+# ---------------------------------------------------------------------------
+
+def http_json(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def http_status(url, method="HEAD", timeout=25):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}, method=method)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, dict(r.headers)
+    except Exception as e:
+        return getattr(e, "code", 0), {}
+
+
+def cdn_cf(file_id, filename):
+    return (f"https://mediafilez.forgecdn.net/files/{file_id // 1000}/{file_id % 1000:03d}/"
+            + urllib.parse.quote(filename))
+
+
+def enriquecer_mr(mod):
+    slug = mod["slug"]
+    p = http_json(f"https://api.modrinth.com/v2/project/{slug}")
+    q = urllib.parse.urlencode({"game_versions": json.dumps(["1.8.9"]), "loaders": json.dumps(["forge"])})
+    vs = http_json(f"https://api.modrinth.com/v2/project/{slug}/version?{q}")
+    if not vs:
+        raise RuntimeError(f"sem versão 1.8.9 forge no Modrinth: {slug}")
+    vs.sort(key=lambda v: v.get("date_published", ""), reverse=True)
+    v = vs[0]
+    arqs = v.get("files") or []
+    arq = next((f for f in arqs if f.get("primary")), arqs[0])
+    mod.update({
+        "fonte": "modrinth", "fonteNome": "Modrinth", "slug": slug, "projectId": p["id"],
+        "url": f"https://modrinth.com/mod/{slug}",
+        "icon": p.get("icon_url"), "versao": v.get("version_number"), "arquivo": arq.get("filename"),
+        "downloadUrl": arq.get("url"), "compat": "1.8.9", "downloads": p.get("downloads", 0),
+    })
+    if not mod.get("nota") and v.get("version_type") == "alpha":
+        mod["nota"] = "Versão alpha no Modrinth; teste antes de usar em partidas importantes."
+    return mod
+
+
+def enriquecer_cf(mod, dados=None):
+    slug = mod["slug"]
+    if dados is None:
+        dados = http_json(f"https://api.cfwidget.com/minecraft/mc-mods/{slug}")
+    files = [f for f in (dados.get("files") or []) if (f.get("name") or "").lower().endswith(".jar")]
+    exatos = [f for f in files if "1.8.9" in (f.get("versions") or [])]
+    compativeis = [f for f in files if any(v in ("1.8.8", "1.8") for v in (f.get("versions") or []))]
+    if exatos:
+        escolhido, compat = max(exatos, key=lambda f: f.get("uploaded_at") or ""), "1.8.9"
+    elif compativeis:
+        escolhido, compat = max(compativeis, key=lambda f: f.get("uploaded_at") or ""), "1.8.x"
+    else:
+        raise RuntimeError(f"sem arquivo 1.8.x no CurseForge (cfwidget): {slug}")
+    fid, nome = escolhido["id"], escolhido["name"]
+    url = cdn_cf(fid, nome)
+    status, headers = http_status(url, "HEAD")
+    if status != 200:
+        # Alguns CDNs recusam HEAD; tenta um GET de 1 byte.
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-0"})
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                status = r.status
+        except Exception as e:
+            status = getattr(e, "code", 0)
+    mod.update({
+        "fonte": "curseforge", "fonteNome": "CurseForge", "slug": slug,
+        "url": f"https://www.curseforge.com/minecraft/mc-mods/{slug}",
+        "icon": dados.get("thumbnail"), "versao": escolhido.get("version"), "arquivo": nome,
+        "display": escolhido.get("display"), "fileId": fid, "compat": compat,
+        "downloadUrl": url if status == 200 else None,
+    })
+    if status != 200:
+        mod["url"] = f"https://www.curseforge.com/minecraft/mc-mods/{slug}/files/{fid}"
+        mod["fonte"] = "cf-pagina"
+        mod["fonteNome"] = "CurseForge"
+        mod.setdefault("nota", "O download direto não pôde ser verificado; baixe pela página do arquivo.")
+    elif compat != "1.8.9":
+        base = f"Build {mod.get('versao')} para Minecraft {compat} — compatível com 1.8.9 na prática, mas não é um build 1.8.9 oficial."
+        mod["nota"] = (mod.get("nota") + " " + base) if mod.get("nota") else base
+    if not mod.get("nota") and compat == "1.8.9":
+        pass
+    return mod
+
+
+def enriquecer_github(mod):
+    repo = mod.get("repo")
+    mod.setdefault("fonteNome", "GitHub")
+    if repo:
+        mod.setdefault("url", repo)
+    if mod.get("downloadUrl"):
+        status, _ = http_status(mod["downloadUrl"], "HEAD")
+        if status != 200:
+            print(f"  ! AVISO: download GitHub não verificado ({status}): {mod['downloadUrl']}")
+    return mod
+
+
+def enriquecer_pagina(mod):
+    if mod["fonte"] == "cf-pagina":
+        mod.setdefault("fonteNome", "CurseForge")
+        if not mod.get("versao"):
+            try:
+                d = http_json(f"https://api.cfwidget.com/minecraft/mc-mods/{mod['url'].split('/mc-mods/')[1].split('/')[0]}")
+                mod["icon"] = d.get("thumbnail")
+            except Exception:
+                pass
+    elif mod["fonte"] == "oficial":
+        mod.setdefault("fonteNome", "Site oficial")
+    elif mod["fonte"] == "busca":
+        q = urllib.parse.quote(mod["busca"])
+        mod["url"] = ("https://www.curseforge.com/minecraft/search?class=mc-mods&version=1.8.9&search=" + q)
+        mod["fonteNome"] = "CurseForge (busca)"
+        mod.setdefault("compat", "1.8.9")
+        mod.setdefault("nota", "A página de busca já vem filtrada para 1.8.9; escolha o arquivo 1.8.9 do mod.")
+    return mod
+
+
+def main():
+    saida = []
+    erros = []
+    for i, base in enumerate(MODS, 1):
+        mod = dict(base)
+        mod.setdefault("nota", "")
+        mod.setdefault("papel", "principal")
+        mod.setdefault("compat", "1.8.9")
+        mod.setdefault("deps", [])
+        mod.setdefault("downloadUrl", None)
+        try:
+            fonte = mod["fonte"]
+            if fonte == "mr":
+                enriquecer_mr(mod)
+            elif fonte == "cf":
+                enriquecer_cf(mod)
+            elif fonte == "github":
+                enriquecer_github(mod)
+            else:
+                enriquecer_pagina(mod)
+        except Exception as e:
+            erros.append((mod["id"], repr(e)))
+            print(f"[{i:02}] ERRO {mod['id']}: {e}")
+            mod["fonteNome"] = mod.get("fonteNome") or mod["fonte"]
+            mod.setdefault("url", "")
+        saida.append(mod)
+        direto = "direto" if mod.get("downloadUrl") else "página"
+        print(f"[{i:02}] {mod['id']:24} {mod['fonte']:10} {mod.get('compat',''):6} {direto:7} v={mod.get('versao','')} | {mod.get('arquivo','')}")
+        time.sleep(0.05)
+
+    meta = {
+        "nome": "NOVA",
+        "versao": "1.8.9",
+        "edicao": "Forge",
+        "geradoEm": date.today().isoformat(),
+        "total": len(saida),
+        "categorias": CATEGORIAS,
+        "forge": {
+            "versao": "1.8.9",
+            "url": "https://files.minecraftforge.net/net/minecraftforge/forge/index_1.8.9.html",
+            "recomendado": "14.23.5.2859 / 2860",
+        },
+        "pastaMods": r"%APPDATA%\.minecraft\mods",
+    }
+    dados = {"meta": meta, "mods": saida}
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
+    SAIDA.write_text("// Gerado automaticamente por ferramentas/gerar_dados.py — não edite à mão.\n"
+                     "window.CATALOGO = " + json.dumps(dados, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+    diretos = sum(1 for m in saida if m.get("downloadUrl"))
+    print(f"\nOK: {len(saida)} mods | {diretos} com download direto | {len(saida) - diretos} abrem página | erros: {len(erros)}")
+    print("Arquivo:", SAIDA)
+
+
+if __name__ == "__main__":
+    main()
