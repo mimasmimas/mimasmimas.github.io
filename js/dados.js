@@ -5,9 +5,9 @@ window.CATALOGO = {
     "versao": "1.8.9",
     "edicao": "Forge",
     "geradoEm": "2026-12-20",
-    "total": 96,
+    "total": 123,
     "totalMods": 88,
-    "totalTexturas": 8,
+    "totalTexturas": 35,
     "categorias": [
       {
         "id": "desempenho",
@@ -46,8 +46,8 @@ window.CATALOGO = {
       },
       {
         "id": "texturas",
-        "nome": "Texturas 16x",
-        "descricao": "Pacotes de textura 16x para PvP, Bedwars e Skywars.",
+        "nome": "Texturas PvP",
+        "descricao": "Pacotes de textura 8x, 16x e 32x para PvP, Bedwars e Skywars.",
         "cor": "#fb923c",
         "icone": "palette"
       }
@@ -59,7 +59,8 @@ window.CATALOGO = {
     },
     "pastaMods": "%APPDATA%\\.minecraft\\mods",
     "pastaResourcepacks": "%APPDATA%\\.minecraft\\resourcepacks",
-    "texturasFonte": "https://minecraft.pl/pt-br/texturas-pvp/1-8-9"
+    "texturasFonte": "https://minecraft.pl/pt-br/texturas-pvp/1-8-9",
+    "texturasFontePvprp": "https://pvprp.com/"
   },
   "mods": [
     {
@@ -106,7 +107,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/YknNc5nN/28c08fdc63482c25735ec6a2ee965347dfdadd4d_96.webp",
       "versao": "1.10.4",
       "arquivo": "PolyPatcher-1.8.9-forge-1.10.4.jar",
-      "downloads": 1265551
+      "downloads": 1265560
     },
     {
       "id": "foamfix",
@@ -130,7 +131,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/jupr7Bf5/64add3680442efc10fe427bb28d63b657bceda4d_96.webp",
       "versao": "0.6.3a",
       "arquivo": "foamfix-0.6.3a-anarchy-1.8.x.jar",
-      "downloads": 1420401
+      "downloads": 1420430
     },
     {
       "id": "betterfps",
@@ -333,7 +334,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4Hfmgaef/bc0c125f61b7ceb61d2c679f50fb5624edd383ef_96.webp",
       "versao": "v2.2.5",
       "arquivo": "OverflowAnimations-1.8.9-forge-2.2.5.jar",
-      "downloads": 1988611
+      "downloads": 1989196
     },
     {
       "id": "old-animations-mod",
@@ -383,7 +384,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/fyBGPUFt/6b33541894ba4d5c767ba2070b4557a804374f28_96.webp",
       "versao": "2.3.0",
       "arquivo": "BetterSprinting-1.8.9-v2.3.0.jar",
-      "downloads": 49535
+      "downloads": 49536
     },
     {
       "id": "evergreenhud",
@@ -409,7 +410,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1yIQcc2b/f93cb465efcfb2db1624238ccc659a280c8c07e7_96.webp",
       "versao": "v2.1.7",
       "arquivo": "EvergreenHUD-1.8.9-forge-2.1.7.jar",
-      "downloads": 1809462
+      "downloads": 1809886
     },
     {
       "id": "lunar-keystrokes",
@@ -434,7 +435,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/cJ6JMWV6/aa0d2dbc80ce1f81a75b21d521423a71b9c5baaa_96.webp",
       "versao": "3.1.1",
       "arquivo": "[1.8.9] Lunar Keystrokes Mod v3.1.1.jar",
-      "downloads": 133509
+      "downloads": 133514
     },
     {
       "id": "keystrokes",
@@ -459,7 +460,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/G2Hmyf0G/b4314e547cd3a50b699f7c3dfdf0ae3721120f59_96.webp",
       "versao": "v1.0.0",
       "arquivo": "Keystrokes-1.8.9-forge-1.0.0.jar",
-      "downloads": 514665
+      "downloads": 514671
     },
     {
       "id": "cpsdisplay",
@@ -484,7 +485,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/CplYGlnU/eba0009cd1878769288e186fcca2f3d718cd85da.png",
       "versao": "2.2.2",
       "arquivo": "cpsdisplay-mc1.8.9-2.2.2.jar",
-      "downloads": 76239
+      "downloads": 76241
     },
     {
       "id": "freelook",
@@ -509,7 +510,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/S1v2ASLQ/46d96f160097847f738716bd6bb5a55f439bb1ff_96.webp",
       "versao": "0.1.6+1.8.9-forge",
       "arquivo": "Freelook-0.1.6+1.8.9-forge.jar",
-      "downloads": 676285
+      "downloads": 676722
     },
     {
       "id": "perspective-mod-redux",
@@ -534,7 +535,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/GwyFsKOX/2b5bde4b04cdf8f875bbd3244bc700171a9b0873_96.webp",
       "versao": "forge-1.8.9-0.0.4",
       "arquivo": "PerspectiveModRedux-1.8.9-0.0.4.jar",
-      "downloads": 251036
+      "downloads": 251039
     },
     {
       "id": "armorstatushud",
@@ -688,7 +689,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/EyIYXPak/696fbe238063730cd077ce1f630c5919613ab05a_96.webp",
       "versao": "1.0.2",
       "arquivo": "CustomCrosshair-1.8.9-forge-1.0.2.jar",
-      "downloads": 17800
+      "downloads": 17801
     },
     {
       "id": "polycrosshair",
@@ -712,7 +713,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/obfJASPU/946767c37f555f736d5a8aebbf29ba819a83a5c4_96.webp",
       "versao": "v1.0.3",
       "arquivo": "PolyCrosshair-1.8.9-forge-1.0.3.jar",
-      "downloads": 989496
+      "downloads": 990783
     },
     {
       "id": "betterhurtcam",
@@ -737,7 +738,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/DQKdq5re/4bc482e2fdeaae392a39013721d3f06e0e645f0a_96.webp",
       "versao": "2.2.0",
       "arquivo": "BetterHurtCam-2.2.0.jar",
-      "downloads": 217445
+      "downloads": 217468
     },
     {
       "id": "damagetint",
@@ -763,7 +764,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/6zatK8W5/b87a0d357e458f1a5a6bc904d95f179fe75a4de2_96.webp",
       "versao": "v3.3.0",
       "arquivo": "DamageTint-1.8.9-forge-3.3.0.jar",
-      "downloads": 1056725
+      "downloads": 1057893
     },
     {
       "id": "polysprint",
@@ -789,7 +790,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/i9xRThb3/38a52b70f685a97461b82f15ee7d784f2f07e64e_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolySprint-1.8.9-forge-1.0.2.jar",
-      "downloads": 2244809
+      "downloads": 2245203
     },
     {
       "id": "vanillahud",
@@ -815,7 +816,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/pWXJaKrX/b84b1b6024006e54b2496c12689eaa7ad6d630c2_96.webp",
       "versao": "v2.2.12",
       "arquivo": "VanillaHUD-1.8.9-forge-2.2.12.jar",
-      "downloads": 2509176
+      "downloads": 2509599
     },
     {
       "id": "custom-crosshair-mod",
@@ -840,7 +841,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/o1tyE5vJ/c923dde353a2cf5b28ca9e7000de1a90f7826d99_96.webp",
       "versao": "v1.5.1-forge-mc1.8.9",
       "arquivo": "custom-crosshair-mod-v1.5.1-forge-mc1.8.9.jar",
-      "downloads": 1649304
+      "downloads": 1649376
     },
     {
       "id": "sidebar-mod",
@@ -957,7 +958,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9CZeE10L/a878afae66cacab675afe05028f35fe303367161_96.webp",
       "versao": "1.2.1",
       "arquivo": "AutoGG_Reimagined-1.8.9-forge-1.2.1.jar",
-      "downloads": 156601
+      "downloads": 156607
     },
     {
       "id": "autoggplus",
@@ -1007,7 +1008,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/EEPqpfzu/547ed46b520396355f20d35b8621d5bd13a9bb62_96.webp",
       "versao": "1.0.0+1.8.9-forge",
       "arquivo": "AutoTip-1.0.0+1.8.9-forge.jar",
-      "downloads": 2829
+      "downloads": 2830
     },
     {
       "id": "hyinfo",
@@ -1034,7 +1035,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4dNGXeZO/92cdc1f803b729b648ed541003fb6c95d960da4b_96.webp",
       "versao": "3.0.0-1.8.9_forge",
       "arquivo": "HyInfo-3.0.0-1.8.9_forge.jar",
-      "downloads": 217074
+      "downloads": 217100
     },
     {
       "id": "bedwars-level-head",
@@ -1128,7 +1129,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/nF6YaBfO/5de4ce522bbc4af9229018cbaeefb117ec458648.png",
       "versao": "v1.7.5",
       "arquivo": "Hytils Reborn-1.8.9-forge-1.7.5.jar",
-      "downloads": 1704063
+      "downloads": 1704074
     },
     {
       "id": "chattriggers",
@@ -1179,7 +1180,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "0.1.7.Pre.1",
       "arquivo": "BedWar-0.1.7.Pre.1.jar",
-      "downloads": 106431
+      "downloads": 106434
     },
     {
       "id": "bedwars-mod",
@@ -1204,7 +1205,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xKBWmkv4/62d336d07ff91fd039782d6322059bd87ad39a20_96.webp",
       "versao": "0.2.5.3",
       "arquivo": "Bedwars_Mod-1.8.9-forge-0.2.5.3.jar",
-      "downloads": 43259
+      "downloads": 43260
     },
     {
       "id": "compact-bedwars-hud",
@@ -1229,7 +1230,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/dyYPMRpk/57f298be08cfb4d465890bd73c6cd7ef215299fb_96.webp",
       "versao": "1.3.2",
       "arquivo": "compact-bedwars-hud-1.8.9-forge-1.3.2.jar",
-      "downloads": 6811
+      "downloads": 6812
     },
     {
       "id": "bwchatstats",
@@ -1279,7 +1280,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "7.1.4",
       "arquivo": "Mellow-1.8.9-forge-7.1.4.jar",
-      "downloads": 9418
+      "downloads": 9419
     },
     {
       "id": "bwhelper",
@@ -1349,7 +1350,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1bokaNcj/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "21.10.41_Forge_1.8.9",
       "arquivo": "Xaeros_Minimap_21.10.41_Forge_1.8.9.jar",
-      "downloads": 125589831
+      "downloads": 125594674
     },
     {
       "id": "xaeros-world-map",
@@ -1373,7 +1374,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/NcUtCpym/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "1.14.1.31_Forge_1.8.9",
       "arquivo": "XaerosWorldMap_1.14.1.31_Forge_1.8.9.jar",
-      "downloads": 110427449
+      "downloads": 110431880
     },
     {
       "id": "journeymap",
@@ -1422,7 +1423,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/wkzK5379/403b4940c2d9dba16a5dfa8f4434cdc40ae5a4f4_96.webp",
       "versao": "1.8.9-1.17.1",
       "arquivo": "voxelmap-forge-1.8.9-1.17.1.jar",
-      "downloads": 1409498
+      "downloads": 1409520
     },
     {
       "id": "jei",
@@ -1446,7 +1447,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/u6dRKJwZ/4a3f18ac0d096c9f8e9176984c44be4e58f94c89_96.webp",
       "versao": "2.28.18.187",
       "arquivo": "jei_1.8.9-2.28.18.187.jar",
-      "downloads": 89852483
+      "downloads": 89856250
     },
     {
       "id": "notenoughitems",
@@ -1756,7 +1757,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/Nv2fQJo5/icon.png",
       "versao": "1.8.9-2.6.24",
       "arquivo": "replaymod-1.8.9-2.6.24.jar",
-      "downloads": 19943065
+      "downloads": 19943472
     },
     {
       "id": "itemphysic-lite",
@@ -1895,7 +1896,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xT45UG5o/68ac3b1c917d52f6d402e115d9d4d26b8c9e3d86_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolyBlur-1.8.9-forge-1.0.2.jar",
-      "downloads": 1173684
+      "downloads": 1173978
     },
     {
       "id": "fullbrightplus",
@@ -1944,7 +1945,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9gNVPfzw/555075def0264b02c919785bbfb4decbe9478919_96.webp",
       "versao": "forge-1.8.9-1.1.3",
       "arquivo": "MinecraftCapes Forge 1.8.9-1.1.3.jar",
-      "downloads": 890995
+      "downloads": 891031
     },
     {
       "id": "chunk-animator",
@@ -2113,7 +2114,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/m3kNp1iP/e88114ecb0b5c606f90ac630f526ca3a3d69a84a_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolyTime-1.8.9-forge-1.0.2.jar",
-      "downloads": 1021887
+      "downloads": 1022185
     },
     {
       "id": "timechanger",
@@ -2209,7 +2210,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/J4jAWReY/e4cd512ab4be69262b1689d07579c5526fd8ace1_96.webp",
       "versao": "1.0.0",
       "res": "16x",
-      "downloads": 56445,
+      "downloads": 56446,
       "arquivoOriginal": "Dysfunctional's PvP Resource Pack.zip"
     },
     {
@@ -2268,7 +2269,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/wtui0Wh2/a0b8627caec8c7017682900432876ece35d820f0_96.webp",
       "versao": "1.0",
       "res": "16x",
-      "downloads": 43013,
+      "downloads": 43015,
       "arquivoOriginal": "!          §5Pxrple §d[16x] .zip"
     },
     {
@@ -2384,7 +2385,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1dcpCUxP/cb16611cf124c09ec2abf9d039971454115c7087_96.webp",
       "versao": "Original",
       "res": "16x",
-      "downloads": 6061,
+      "downloads": 6062,
       "arquivoOriginal": "!  §5Dragonfruit §f[§d16x§f].zip"
     },
     {
@@ -2415,6 +2416,756 @@ window.CATALOGO = {
       "res": "16x",
       "downloads": 8446,
       "arquivoOriginal": "§5 §KA §2 Creelay PVP§5 §KA §8 [§4V2§8].zip"
+    },
+    {
+      "id": "bombies-180k-16x",
+      "pid": "6858",
+      "nome": "Bombies 180k 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "Tory",
+      "arquivo": "Bombies 180k [16x].zip",
+      "desc": "Pacote 16x do Tory com espadas de diamante ciano curtas, pérolas do End combinando e hotbar escura com detalhes ciano. Tem céus personalizados separados para dia, pôr do sol e noite.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Espadas curtas",
+        "Céu personalizado",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Tory/6858/zip/%21%20%20%20%20%20%20%20%20%20%C2%A7b%C2%A7lBombies%20%C2%A78%5B%C2%A7f180k%C2%A78%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=6858",
+      "icon": "img/texturas/6858.png",
+      "downloads": 527409
+    },
+    {
+      "id": "bombies-80k-16x",
+      "pid": "240",
+      "nome": "Bombies 80k 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "Tory",
+      "arquivo": "Bombies 80k [16x].zip",
+      "desc": "A versão 80k do Bombies: espadas de diamante ciano, pérolas do End verdes e hotbar escura com borda azul. Os céus personalizados trazem camadas de nuvens, pôr do sol e estrelas. A variante com espadas curtas também está no catálogo.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Tory/240/zip/%21%20%20%20%20%20%20%20%20%20%C2%A7bBombies%20%C2%A78%5B%C2%A7f80k%C2%A78%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=240",
+      "icon": "img/texturas/240.png",
+      "downloads": 416830
+    },
+    {
+      "id": "midnight-16x",
+      "pid": "1132",
+      "nome": "midnight 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "Zuxt e looshy",
+      "arquivo": "midnight 16x.zip",
+      "desc": "Tema escuro e noturno de Zuxt com looshy: céu e lua personalizados, texturas CTM, GUI e fonte próprias e animações. Um dos pacotes 16x mais baixados do PVPRP.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Tema escuro",
+        "Céu personalizado"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Zuxt/1132/zip/%21%20%20%20%20%20%C2%A79midnight%20%C2%A78%5B%C2%A7f16%C2%A79x%C2%A78%5D%C2%A7f.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=1132",
+      "icon": "img/texturas/1132.png",
+      "downloads": 242576
+    },
+    {
+      "id": "ranked-bedwars-16x",
+      "pid": "683",
+      "nome": "Ranked Bedwars 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "Tory",
+      "arquivo": "Ranked Bedwars [16x].zip",
+      "desc": "Feito para Bedwars ranqueado: espadas de diamante ciano curvadas, pérolas do End combinando, hotbar escura com contorno ciano, lãs coloridas e céus personalizados.",
+      "tags": [
+        "16x",
+        "Bedwars",
+        "PvP",
+        "Céu personalizado",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Tory/683/zip/%21%20%20%20%20%20%20%20%20%20%C2%A73%C2%A7lR%C2%A7b%C2%A7lB%C2%A73%C2%A7lW%20%C2%A78%5B%C2%A7f16x%C2%A78%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=683",
+      "icon": "img/texturas/683.png",
+      "downloads": 224470
+    },
+    {
+      "id": "fruitful-chifruit-100k-16x",
+      "pid": "1258",
+      "nome": "FruitFul! Chifruit 100k 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "InkKat_",
+      "arquivo": "FruitFul Chifruit 100k [16x].zip",
+      "desc": "Pacote comemorativo de 100k downloads da Chifruit (InkKat_): tema frutado em ciano e azul, texturas totalmente personalizadas, espadas inclinadas, lãs, céu personalizado e animações.",
+      "tags": [
+        "16x",
+        "Bedwars",
+        "Skywars",
+        "PvP",
+        "Céu personalizado",
+        "Ciano"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/ScriptArchiver/1258/zip/%21%20%20%20%20%20%20%20%20%C2%A73FruitFul%20%C2%A78%5B%C2%A7f16x%C2%A78%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=1258",
+      "icon": "img/texturas/1258.png",
+      "downloads": 212989
+    },
+    {
+      "id": "cropfault-16x",
+      "pid": "1173",
+      "nome": "CropFault 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "Boss Bunny",
+      "arquivo": "CropFault [16x].zip",
+      "desc": "Feito por Boss Bunny (com desat) para os 300k do trycs: mais de 2.000 texturas CTM, céus personalizados, fonte e GUI próprias, lãs e animações — visual colorido para PvP e Bedwars.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Bedwars",
+        "Céu personalizado"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Boss%20Bunny/1173/zip/%C2%A7bcrop%C2%A7ffault%20%C2%A78%5B%C2%A7f16x%C2%A78%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=1173",
+      "icon": "img/texturas/1173.png",
+      "downloads": 200959
+    },
+    {
+      "id": "bombies-80k-short-swords-16x",
+      "pid": "241",
+      "nome": "Bombies 80k - short swords 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "Tory",
+      "arquivo": "Bombies 80k - short swords [16x].zip",
+      "desc": "A versão 80k do Bombies com espadas curtas, que ocupam menos a tela e deixam a mira mais livre. Mantém as pérolas verdes, a hotbar azul e os céus personalizados do pacote original.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Espadas curtas",
+        "Céu personalizado",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Tory/241/zip/%21%20%20%20%20%20%20%20%20%20%C2%A7bBombies%20%C2%A78%5B%C2%A7f80k%C2%A78%5D%20-%20short.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=241",
+      "icon": "img/texturas/241.png",
+      "downloads": 198369
+    },
+    {
+      "id": "azura-16x",
+      "pid": "884",
+      "nome": "azura 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "keno",
+      "arquivo": "azura [16x].zip",
+      "desc": "Pacote de keno (feito para Specular) com tema azul-turquesa: mais de mil texturas CTM, céu personalizado, 32 texturas de lã, GUI e fonte próprias, animações e pinturas novas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "Ciano"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/keno/884/zip/%21%20%20%20%20%20%C2%A73azura%20%C2%A78%5B%C2%A7f16x%C2%A78%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=884",
+      "icon": "img/texturas/884.png",
+      "downloads": 182259
+    },
+    {
+      "id": "lunar-16x",
+      "pid": "232",
+      "nome": "Lunar 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "Tory",
+      "arquivo": "Lunar [16x].zip",
+      "desc": "Tema noturno e lunar do Tory: céu e luar personalizados, texturas CTM, 64 texturas de lã, GUI e fonte próprias, animações e pinturas novas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Tema lunar",
+        "Céu personalizado"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Tory/232/zip/%21%20%20%20%20%20%20%20Lunar%20%5B%C2%A7816x%C2%A7f%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=232",
+      "icon": "img/texturas/232.png",
+      "downloads": 174734
+    },
+    {
+      "id": "vaporwave-16x",
+      "pid": "451",
+      "nome": "Vaporwave 16x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "16x",
+      "autor": "MrKrqbs",
+      "arquivo": "Vaporwave [16x].zip",
+      "desc": "Estética vaporwave em laranja, roxo e rosa: céu personalizado com sol e montanhas em neon, 256 texturas CTM, fonte própria, GUI e animações — e ajuda no FPS.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Bedwars",
+        "Skywars",
+        "Céu personalizado",
+        "Vaporwave"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/MrKrqbs/451/zip/%21%20%20%20%20%20%20%20%20%20%C2%A76Vap%C2%A7corw%C2%A75ave%20%C2%A71%5B%C2%A7f16x%C2%A71%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=451",
+      "icon": "img/texturas/451.png",
+      "downloads": 153131
+    },
+    {
+      "id": "bedwars-v2-32x",
+      "pid": "535",
+      "nome": "Bedwars v2 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "Tory",
+      "arquivo": "Bedwars v2 [32x].zip",
+      "desc": "Versão 2 do pacote de Bedwars do Tory em 32x: espadas de diamante azul-claro, pérolas do End em forma de anel, lãs 32x detalhadas, hotbar escura, interface azul e céus personalizados.",
+      "tags": [
+        "32x",
+        "Bedwars",
+        "PvP",
+        "Céu personalizado",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Tory/535/zip/%21%20%20%20%20%20%20%20%20%20%C2%A7b%C2%A7lBedwars%20%C2%A78%5B%C2%A7f32x%C2%A78%5D%20%C2%A78%5B%C2%A7bv2%C2%A78%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=535",
+      "icon": "img/texturas/535.png",
+      "downloads": 135409
+    },
+    {
+      "id": "ranked-32x",
+      "pid": "313",
+      "nome": "Ranked 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "Mek",
+      "arquivo": "Ranked [32x].zip",
+      "desc": "Pacote 32x do Mek para partidas ranqueadas: mais de 1.800 texturas CTM, céu personalizado, fonte e GUI próprias e animações.",
+      "tags": [
+        "32x",
+        "Ranked",
+        "PvP",
+        "Céu personalizado"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Mek/313/zip/%21%20%20%20%20%20%C2%A7bRanked%C2%A77%5B%C2%A7f32x%C2%A77%5D%C2%A7f.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=313",
+      "icon": "img/texturas/313.png",
+      "downloads": 105510
+    },
+    {
+      "id": "ranked-black-white-32x",
+      "pid": "380",
+      "nome": "Ranked (Black & White) 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "Mek",
+      "arquivo": "Ranked [32x] - Black & White.zip",
+      "desc": "A versão preto e branco do Ranked 32x do Mek: o mesmo conjunto de texturas e CTM do pacote original, com paleta monocromática de alto contraste.",
+      "tags": [
+        "32x",
+        "Ranked",
+        "PvP",
+        "Preto e branco"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Mek/380/zip/%21%20%20%20%20%20%C2%A78Ranked%C2%A77%5B%C2%A7f32x%C2%A77%5D%C2%A7f%20-%20Black%20%26%20White.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=380",
+      "icon": "img/texturas/380.png",
+      "downloads": 96845
+    },
+    {
+      "id": "nebula-32x",
+      "pid": "9301",
+      "nome": "nebula 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "looshy",
+      "arquivo": "nebula [32x].zip",
+      "desc": "Feito por looshy para os 300k do intel: tema espacial em azul e ciano, espadas finas, mais de 1.800 texturas CTM, céu personalizado, lãs e animações. Muito usado em Bridge, Ranked e Skywars.",
+      "tags": [
+        "32x",
+        "PvP",
+        "Bedwars",
+        "Bridge",
+        "Skywars",
+        "Espadas finas",
+        "Céu personalizado"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/looshy/9301/zip/%21%20%20%20%20%20%20%C2%A7bnebu%C2%A73l%C2%A7ba%20%C2%A78%5B%C2%A7f32%C2%A75x%C2%A78%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=9301",
+      "icon": "img/texturas/9301.png",
+      "downloads": 75641
+    },
+    {
+      "id": "rossweisse-32x",
+      "pid": "12579",
+      "nome": "Rossweisse 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "Akqme",
+      "arquivo": "Rossweisse [32x].zip",
+      "desc": "Pacote temático de anime do Akqme: mais de 2.500 texturas CTM, texturas animadas, céu personalizado, fonte e GUI próprias. É um dos arquivos mais pesados do catálogo (72 MB).",
+      "tags": [
+        "32x",
+        "Anime",
+        "Bedwars",
+        "Bridge",
+        "Céu personalizado",
+        "Animado"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Akqme/12579/zip/%21%20%C2%A75Ross%C2%A7fweisse.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=12579",
+      "icon": "img/texturas/12579.png",
+      "downloads": 71777
+    },
+    {
+      "id": "scope-revamp-32x",
+      "pid": "168",
+      "nome": "Scope Revamp 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "iSparkton",
+      "arquivo": "Scope Revamp [32x].zip",
+      "desc": "Releitura do clássico Scope em 32x: espadas de diamante finas com cabo preto e prateado, pérolas do End azuis, hotbar preta e céu personalizado.",
+      "tags": [
+        "32x",
+        "PvP",
+        "Céu personalizado",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/iSparkton/168/zip/%21%20%C2%A73Scope%20%C2%A7832x%20%C2%A77Revamp.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=168",
+      "icon": "img/texturas/168.png",
+      "downloads": 66041
+    },
+    {
+      "id": "marin-kitagawa-32x",
+      "pid": "4931",
+      "nome": "Marin Kitagawa 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "Akqme",
+      "direto": false,
+      "desc": "Pacote temático da Marin Kitagawa (Sono Bisque Doll) feito por Akqme: visual de anime com texturas animadas, céu personalizado, itens e GUI temáticos para Bedwars e PvP.",
+      "tags": [
+        "32x",
+        "Anime",
+        "Bedwars",
+        "PvP",
+        "Céu personalizado",
+        "Animado"
+      ],
+      "nota": "A página do PVPRP entrega um arquivo .txt com links do MediaFire; escolha o link \"Pack 1.7.10-1.8.9\".",
+      "tipo": "textura",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": null,
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=4931",
+      "icon": "img/texturas/4931.png",
+      "downloads": 64489
+    },
+    {
+      "id": "simply-bombies-200k-32x",
+      "pid": "10803",
+      "nome": "simply (bombies 200k) 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "looshy",
+      "arquivo": "simply (bombies 200k) [32x].zip",
+      "desc": "Feito por looshy para os 200k do Tory (Bombies): tema azul e ciano com espadas finas, mais de 1.900 texturas CTM, céu personalizado, lãs e foco em FPS. Muito usado em Bridge e Ranked.",
+      "tags": [
+        "32x",
+        "PvP",
+        "Bedwars",
+        "Bridge",
+        "Ranked",
+        "Espadas finas",
+        "Céu personalizado",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/looshy/10803/zip/%21%20%20%20%20%C2%A7bsimply%20%C2%A7f32%C2%A73x.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=10803",
+      "icon": "img/texturas/10803.png",
+      "downloads": 62893
+    },
+    {
+      "id": "thelasteve-5k-32x",
+      "pid": "1403",
+      "nome": "TheLaSteve's 5k Pack 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "barbei",
+      "arquivo": "TheLaSteves 5k Pack [32x].zip",
+      "desc": "Pacote comemorativo de 5k do barbei em 32x: céu personalizado, texturas CTM, fonte e GUI próprias, animações e até sons personalizados.",
+      "tags": [
+        "32x",
+        "PvP",
+        "Céu personalizado",
+        "Sons personalizados"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/barbei/1403/zip/%21%20%20%20%C2%A7cTheLa%C2%A74Steves%20%C2%A78~5%C2%A7cK~.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=1403",
+      "icon": "img/texturas/1403.png",
+      "downloads": 59976
+    },
+    {
+      "id": "laze-32x",
+      "pid": "311",
+      "nome": "lazE 32x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "32x",
+      "autor": "looshy e Zuxt",
+      "arquivo": "lazE [32x].zip",
+      "desc": "Feito por looshy e Zuxt em 32x: mais de 1.800 texturas CTM, texturas CIT para itens, céu personalizado, fonte e GUI próprias, lãs e animações.",
+      "tags": [
+        "32x",
+        "PvP",
+        "Céu personalizado"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/Zuxt/311/zip/%21%20%20%20%20%C2%A77laz%C2%A7bE%20%C2%A7f32%C2%A77x%C2%A7f.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=311",
+      "icon": "img/texturas/311.png",
+      "downloads": 56274
+    },
+    {
+      "id": "zion-8x",
+      "pid": "715",
+      "nome": "Zion & 8x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "8x",
+      "autor": "Chr7st",
+      "direto": false,
+      "desc": "O pacote 8x mais baixado do PVPRP: tema de céu noturno com céu e nuvens personalizados, 25 sons novos, GUI própria, partículas e texturas animadas — tudo em 8x para renderizar rápido e liberar FPS.",
+      "tags": [
+        "8x",
+        "PvP",
+        "Céu noturno",
+        "Sons personalizados"
+      ],
+      "nota": "O .zip oficial vem com uma pasta dentro (o pack.mcmeta não fica na raiz). Baixe pela página do PVPRP, extraia e coloque a pasta \"Zion 8x - Night Sky\" em resourcepacks.",
+      "tipo": "textura",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": null,
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=715",
+      "icon": "img/texturas/715.png",
+      "downloads": 16500
+    },
+    {
+      "id": "zoomed-8x",
+      "pid": "1111",
+      "nome": "Zoomed [] 8x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "8x",
+      "autor": "SpacyLmao e Retrø",
+      "arquivo": "Zoomed [8x].zip",
+      "desc": "Pacote 8x de Retrø e SpacyLmao com visual ciano e azul: 170 texturas CTM, fonte e GUI próprias, animações, partículas e pinturas novas.",
+      "tags": [
+        "8x",
+        "PvP",
+        "Ciano"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador para apoiar o autor.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/SpacyLmao/1111/zip/bZoomed%20%C2%A73%5B%C2%A7b8x%C2%A73%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=1111",
+      "icon": "img/texturas/1111.png",
+      "downloads": 8396
+    },
+    {
+      "id": "god-pack-8-8x",
+      "pid": "13924",
+      "nome": "God Pack 8 8x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "8x",
+      "autor": "TakYz",
+      "direto": false,
+      "desc": "Pacote 8x focado em FPS e leveza: 372 texturas de blocos, 46 de itens, GUI e armaduras em 8x para computadores fracos rodarem o jogo com mais fluidez.",
+      "tags": [
+        "8x",
+        "FPS",
+        "PvP"
+      ],
+      "nota": "O download é um arquivo .7z: baixe pela página do PVPRP, extraia com 7-Zip ou WinRAR e coloque a pasta extraída (\"God Pack [FPS] 8x8\") em resourcepacks.",
+      "tipo": "textura",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": null,
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=13924",
+      "icon": "img/texturas/13924.png",
+      "downloads": 8075
+    },
+    {
+      "id": "default-edit-300kb-8x",
+      "pid": "18776",
+      "nome": "Default Edit (menos de 300 KB) 8x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "8x",
+      "autor": "darioxkkj",
+      "arquivo": "Default Edit [8x].zip",
+      "desc": "Edição do visual padrão em 8x com menos de 300 KB: lãs, espadas curtas, céu personalizado, overlay, fonte e GUI próprias — leve, rápido de baixar e feito para ganhar FPS.",
+      "tags": [
+        "8x",
+        "Default Edit",
+        "Bedwars",
+        "Skywars",
+        "Céu personalizado",
+        "FPS"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/darioxkkj/18776/zip/bDefault%C2%A77%20Edit%20%C2%A7f%5B%208x%20%5D%20.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=18776",
+      "icon": "img/texturas/18776.png",
+      "downloads": 2670
+    },
+    {
+      "id": "vaes-8x",
+      "pid": "691",
+      "nome": "Vaes 8x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "8x",
+      "autor": "toileh",
+      "arquivo": "Vaes 8x.zip",
+      "desc": "Pacote 8x do toileh com 22 texturas de céu personalizado, dezenas de texturas CTM, colormap e lightmap próprios, GUI, fonte e animações.",
+      "tags": [
+        "8x",
+        "PvP",
+        "Céu personalizado"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/toileh/691/zip/3Vaes%208x.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=691",
+      "icon": "img/texturas/691.png",
+      "downloads": 1155
+    },
+    {
+      "id": "netran-8x",
+      "pid": "20158",
+      "nome": "NeTrAn 8x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "8x",
+      "autor": "momaas",
+      "arquivo": "NeTrAn [8x].zip",
+      "desc": "Pacote 8x do momaas focado em FPS para Bedwars, Bridge e Ranked: edição do default com espadas longas, lãs, céu personalizado e GUI própria.",
+      "tags": [
+        "8x",
+        "Bedwars",
+        "Bridge",
+        "Ranked",
+        "Default Edit",
+        "Céu personalizado",
+        "FPS"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/momaas/20158/zip/5NeTrAn%20%5B8x%5D.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=20158",
+      "icon": "img/texturas/20158.png",
+      "downloads": 618
+    },
+    {
+      "id": "huh-8x",
+      "pid": "18800",
+      "nome": "Huh 8x",
+      "cat": "texturas",
+      "fonte": "pvprp",
+      "res": "8x",
+      "autor": "PVPRP",
+      "arquivo": "Huh 8x.zip",
+      "desc": "Pacote 8x de PvP para Bedwars e Duels com visual minimalista em preto e verde, 64 texturas de lã, fonte e GUI próprias e pinturas novas — pensado para aumentar o FPS.",
+      "tags": [
+        "8x",
+        "Bedwars",
+        "Duels",
+        "PvP",
+        "FPS"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://pvprp.com/assets/packs/PVPRP/18800/zip/Huh%208x.zip",
+      "fonteNome": "PVPRP",
+      "url": "https://pvprp.com/pack?p=18800",
+      "icon": "img/texturas/18800.png",
+      "downloads": 196
     }
   ]
 };

@@ -5,10 +5,13 @@ Fontes:
   - Modrinth (API pública, sem chave): ícone, versão 1.8.9 Forge e URL de download.
   - CurseForge via cfwidget.com (API pública): ícone, arquivo 1.8.9 e URL direta do CDN.
   - GitHub Releases / páginas oficiais: links fixos.
+  - PVPRP (páginas públicas dos packs): texturas 8x/16x/32x, .zip oficial e downloads.
 
 Uso:  python ferramentas/gerar_dados.py
 """
+import html
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -34,7 +37,7 @@ CATEGORIAS = [
      "cor": "#34d399", "icone": "pickaxe"},
     {"id": "visual", "nome": "Visual & Áudio", "descricao": "Gráficos, som, motion blur e HUDs personalizados.",
      "cor": "#a78bfa", "icone": "sparkles"},
-    {"id": "texturas", "nome": "Texturas 16x", "descricao": "Pacotes de textura 16x para PvP, Bedwars e Skywars.",
+    {"id": "texturas", "nome": "Texturas PvP", "descricao": "Pacotes de textura 8x, 16x e 32x para PvP, Bedwars e Skywars.",
      "cor": "#fb923c", "icone": "palette"},
 ]
 
@@ -406,6 +409,136 @@ TEXTURAS = [
 
 
 # ---------------------------------------------------------------------------
+# TEXTURAS PvP 8x, 16x e 32x — pacotes mais baixados do PVPRP (https://pvprp.com)
+# com tag de versão 1.8, ordenados por downloads (o PVPRP não tem pacotes 36x).
+# fonte: "pvprp" — o gerador consulta a página do pack, confere a versão 1.8 e o
+# .zip oficial (downloadUrl) com HEAD. "direto": False marca os que precisam ser
+# baixados pela página (arquivo .7z, .txt com links externos ou .zip com pasta
+# extra). O PVPRP não envia cabeçalho CORS: o navegador salva o .zip com o nome
+# original do servidor (com códigos §); o instalador .ps1 usa o campo "arquivo".
+# Ícones locais em img/texturas/<pid>.png (pack.png ou banner do pack).
+# ---------------------------------------------------------------------------
+TEXTURAS_PVPRP = [
+    # ---------------------------- 16x ----------------------------
+    dict(id="bombies-180k-16x", pid="6858", nome="Bombies 180k 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="Tory", arquivo="Bombies 180k [16x].zip",
+         desc="Pacote 16x do Tory com espadas de diamante ciano curtas, pérolas do End combinando e hotbar escura com detalhes ciano. Tem céus personalizados separados para dia, pôr do sol e noite.",
+         tags=["16x", "PvP", "Espadas curtas", "Céu personalizado", "Azul"]),
+    dict(id="bombies-80k-16x", pid="240", nome="Bombies 80k 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="Tory", arquivo="Bombies 80k [16x].zip",
+         desc="A versão 80k do Bombies: espadas de diamante ciano, pérolas do End verdes e hotbar escura com borda azul. Os céus personalizados trazem camadas de nuvens, pôr do sol e estrelas. A variante com espadas curtas também está no catálogo.",
+         tags=["16x", "PvP", "Céu personalizado", "Azul"]),
+    dict(id="midnight-16x", pid="1132", nome="midnight 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="Zuxt e looshy", arquivo="midnight 16x.zip",
+         desc="Tema escuro e noturno de Zuxt com looshy: céu e lua personalizados, texturas CTM, GUI e fonte próprias e animações. Um dos pacotes 16x mais baixados do PVPRP.",
+         tags=["16x", "PvP", "Tema escuro", "Céu personalizado"]),
+    dict(id="ranked-bedwars-16x", pid="683", nome="Ranked Bedwars 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="Tory", arquivo="Ranked Bedwars [16x].zip",
+         desc="Feito para Bedwars ranqueado: espadas de diamante ciano curvadas, pérolas do End combinando, hotbar escura com contorno ciano, lãs coloridas e céus personalizados.",
+         tags=["16x", "Bedwars", "PvP", "Céu personalizado", "Azul"]),
+    dict(id="fruitful-chifruit-100k-16x", pid="1258", nome="FruitFul! Chifruit 100k 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="InkKat_", arquivo="FruitFul Chifruit 100k [16x].zip",
+         desc="Pacote comemorativo de 100k downloads da Chifruit (InkKat_): tema frutado em ciano e azul, texturas totalmente personalizadas, espadas inclinadas, lãs, céu personalizado e animações.",
+         tags=["16x", "Bedwars", "Skywars", "PvP", "Céu personalizado", "Ciano"]),
+    dict(id="cropfault-16x", pid="1173", nome="CropFault 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="Boss Bunny", arquivo="CropFault [16x].zip",
+         desc="Feito por Boss Bunny (com desat) para os 300k do trycs: mais de 2.000 texturas CTM, céus personalizados, fonte e GUI próprias, lãs e animações — visual colorido para PvP e Bedwars.",
+         tags=["16x", "PvP", "Bedwars", "Céu personalizado"]),
+    dict(id="bombies-80k-short-swords-16x", pid="241", nome="Bombies 80k - short swords 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="Tory", arquivo="Bombies 80k - short swords [16x].zip",
+         desc="A versão 80k do Bombies com espadas curtas, que ocupam menos a tela e deixam a mira mais livre. Mantém as pérolas verdes, a hotbar azul e os céus personalizados do pacote original.",
+         tags=["16x", "PvP", "Espadas curtas", "Céu personalizado", "Azul"]),
+    dict(id="azura-16x", pid="884", nome="azura 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="keno", arquivo="azura [16x].zip",
+         desc="Pacote de keno (feito para Specular) com tema azul-turquesa: mais de mil texturas CTM, céu personalizado, 32 texturas de lã, GUI e fonte próprias, animações e pinturas novas.",
+         tags=["16x", "PvP", "Céu personalizado", "Ciano"]),
+    dict(id="lunar-16x", pid="232", nome="Lunar 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="Tory", arquivo="Lunar [16x].zip",
+         desc="Tema noturno e lunar do Tory: céu e luar personalizados, texturas CTM, 64 texturas de lã, GUI e fonte próprias, animações e pinturas novas.",
+         tags=["16x", "PvP", "Tema lunar", "Céu personalizado"]),
+    dict(id="vaporwave-16x", pid="451", nome="Vaporwave 16x", cat="texturas", fonte="pvprp", res="16x",
+         autor="MrKrqbs", arquivo="Vaporwave [16x].zip",
+         desc="Estética vaporwave em laranja, roxo e rosa: céu personalizado com sol e montanhas em neon, 256 texturas CTM, fonte própria, GUI e animações — e ajuda no FPS.",
+         tags=["16x", "PvP", "Bedwars", "Skywars", "Céu personalizado", "Vaporwave"]),
+
+    # ---------------------------- 32x ----------------------------
+    dict(id="bedwars-v2-32x", pid="535", nome="Bedwars v2 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="Tory", arquivo="Bedwars v2 [32x].zip",
+         desc="Versão 2 do pacote de Bedwars do Tory em 32x: espadas de diamante azul-claro, pérolas do End em forma de anel, lãs 32x detalhadas, hotbar escura, interface azul e céus personalizados.",
+         tags=["32x", "Bedwars", "PvP", "Céu personalizado", "Azul"]),
+    dict(id="ranked-32x", pid="313", nome="Ranked 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="Mek", arquivo="Ranked [32x].zip",
+         desc="Pacote 32x do Mek para partidas ranqueadas: mais de 1.800 texturas CTM, céu personalizado, fonte e GUI próprias e animações.",
+         tags=["32x", "Ranked", "PvP", "Céu personalizado"]),
+    dict(id="ranked-black-white-32x", pid="380", nome="Ranked (Black & White) 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="Mek", arquivo="Ranked [32x] - Black & White.zip",
+         desc="A versão preto e branco do Ranked 32x do Mek: o mesmo conjunto de texturas e CTM do pacote original, com paleta monocromática de alto contraste.",
+         tags=["32x", "Ranked", "PvP", "Preto e branco"]),
+    dict(id="nebula-32x", pid="9301", nome="nebula 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="looshy", arquivo="nebula [32x].zip",
+         desc="Feito por looshy para os 300k do intel: tema espacial em azul e ciano, espadas finas, mais de 1.800 texturas CTM, céu personalizado, lãs e animações. Muito usado em Bridge, Ranked e Skywars.",
+         tags=["32x", "PvP", "Bedwars", "Bridge", "Skywars", "Espadas finas", "Céu personalizado"]),
+    dict(id="rossweisse-32x", pid="12579", nome="Rossweisse 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="Akqme", arquivo="Rossweisse [32x].zip",
+         desc="Pacote temático de anime do Akqme: mais de 2.500 texturas CTM, texturas animadas, céu personalizado, fonte e GUI próprias. É um dos arquivos mais pesados do catálogo (72 MB).",
+         tags=["32x", "Anime", "Bedwars", "Bridge", "Céu personalizado", "Animado"]),
+    dict(id="scope-revamp-32x", pid="168", nome="Scope Revamp 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="iSparkton", arquivo="Scope Revamp [32x].zip",
+         desc="Releitura do clássico Scope em 32x: espadas de diamante finas com cabo preto e prateado, pérolas do End azuis, hotbar preta e céu personalizado.",
+         tags=["32x", "PvP", "Céu personalizado", "Azul"]),
+    dict(id="marin-kitagawa-32x", pid="4931", nome="Marin Kitagawa 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="Akqme", direto=False,
+         desc="Pacote temático da Marin Kitagawa (Sono Bisque Doll) feito por Akqme: visual de anime com texturas animadas, céu personalizado, itens e GUI temáticos para Bedwars e PvP.",
+         tags=["32x", "Anime", "Bedwars", "PvP", "Céu personalizado", "Animado"],
+         nota="A página do PVPRP entrega um arquivo .txt com links do MediaFire; escolha o link \"Pack 1.7.10-1.8.9\"."),
+    dict(id="simply-bombies-200k-32x", pid="10803", nome="simply (bombies 200k) 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="looshy", arquivo="simply (bombies 200k) [32x].zip",
+         desc="Feito por looshy para os 200k do Tory (Bombies): tema azul e ciano com espadas finas, mais de 1.900 texturas CTM, céu personalizado, lãs e foco em FPS. Muito usado em Bridge e Ranked.",
+         tags=["32x", "PvP", "Bedwars", "Bridge", "Ranked", "Espadas finas", "Céu personalizado", "Azul"]),
+    dict(id="thelasteve-5k-32x", pid="1403", nome="TheLaSteve's 5k Pack 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="barbei", arquivo="TheLaSteves 5k Pack [32x].zip",
+         desc="Pacote comemorativo de 5k do barbei em 32x: céu personalizado, texturas CTM, fonte e GUI próprias, animações e até sons personalizados.",
+         tags=["32x", "PvP", "Céu personalizado", "Sons personalizados"]),
+    dict(id="laze-32x", pid="311", nome="lazE 32x", cat="texturas", fonte="pvprp", res="32x",
+         autor="looshy e Zuxt", arquivo="lazE [32x].zip",
+         desc="Feito por looshy e Zuxt em 32x: mais de 1.800 texturas CTM, texturas CIT para itens, céu personalizado, fonte e GUI próprias, lãs e animações.",
+         tags=["32x", "PvP", "Céu personalizado"]),
+
+    # ---------------------------- 8x ----------------------------
+    dict(id="zion-8x", pid="715", nome="Zion & 8x", cat="texturas", fonte="pvprp", res="8x",
+         autor="Chr7st", direto=False,
+         desc="O pacote 8x mais baixado do PVPRP: tema de céu noturno com céu e nuvens personalizados, 25 sons novos, GUI própria, partículas e texturas animadas — tudo em 8x para renderizar rápido e liberar FPS.",
+         tags=["8x", "PvP", "Céu noturno", "Sons personalizados"],
+         nota="O .zip oficial vem com uma pasta dentro (o pack.mcmeta não fica na raiz). Baixe pela página do PVPRP, extraia e coloque a pasta \"Zion 8x - Night Sky\" em resourcepacks."),
+    dict(id="zoomed-8x", pid="1111", nome="Zoomed [] 8x", cat="texturas", fonte="pvprp", res="8x",
+         autor="SpacyLmao e Retrø", arquivo="Zoomed [8x].zip",
+         desc="Pacote 8x de Retrø e SpacyLmao com visual ciano e azul: 170 texturas CTM, fonte e GUI próprias, animações, partículas e pinturas novas.",
+         tags=["8x", "PvP", "Ciano"]),
+    dict(id="god-pack-8-8x", pid="13924", nome="God Pack 8 8x", cat="texturas", fonte="pvprp", res="8x",
+         autor="TakYz", direto=False,
+         desc="Pacote 8x focado em FPS e leveza: 372 texturas de blocos, 46 de itens, GUI e armaduras em 8x para computadores fracos rodarem o jogo com mais fluidez.",
+         tags=["8x", "FPS", "PvP"],
+         nota="O download é um arquivo .7z: baixe pela página do PVPRP, extraia com 7-Zip ou WinRAR e coloque a pasta extraída (\"God Pack [FPS] 8x8\") em resourcepacks."),
+    dict(id="default-edit-300kb-8x", pid="18776", nome="Default Edit (menos de 300 KB) 8x", cat="texturas", fonte="pvprp", res="8x",
+         autor="darioxkkj", arquivo="Default Edit [8x].zip",
+         desc="Edição do visual padrão em 8x com menos de 300 KB: lãs, espadas curtas, céu personalizado, overlay, fonte e GUI próprias — leve, rápido de baixar e feito para ganhar FPS.",
+         tags=["8x", "Default Edit", "Bedwars", "Skywars", "Céu personalizado", "FPS"]),
+    dict(id="vaes-8x", pid="691", nome="Vaes 8x", cat="texturas", fonte="pvprp", res="8x",
+         autor="toileh", arquivo="Vaes 8x.zip",
+         desc="Pacote 8x do toileh com 22 texturas de céu personalizado, dezenas de texturas CTM, colormap e lightmap próprios, GUI, fonte e animações.",
+         tags=["8x", "PvP", "Céu personalizado"]),
+    dict(id="netran-8x", pid="20158", nome="NeTrAn 8x", cat="texturas", fonte="pvprp", res="8x",
+         autor="momaas", arquivo="NeTrAn [8x].zip",
+         desc="Pacote 8x do momaas focado em FPS para Bedwars, Bridge e Ranked: edição do default com espadas longas, lãs, céu personalizado e GUI própria.",
+         tags=["8x", "Bedwars", "Bridge", "Ranked", "Default Edit", "Céu personalizado", "FPS"]),
+    dict(id="huh-8x", pid="18800", nome="Huh 8x", cat="texturas", fonte="pvprp", res="8x",
+         autor="PVPRP", arquivo="Huh 8x.zip",
+         desc="Pacote 8x de PvP para Bedwars e Duels com visual minimalista em preto e verde, 64 texturas de lã, fonte e GUI próprias e pinturas novas — pensado para aumentar o FPS.",
+         tags=["8x", "Bedwars", "Duels", "PvP", "FPS"]),
+]
+
+
+# ---------------------------------------------------------------------------
 # HELPERS
 # ---------------------------------------------------------------------------
 
@@ -472,7 +605,7 @@ def enriquecer_rp(mod):
         "tipo": "textura", "fonte": "modrinth", "fonteNome": "Modrinth", "slug": slug, "projectId": p["id"],
         "url": f"https://modrinth.com/resourcepack/{slug}",
         "icon": p.get("icon_url"), "versao": v.get("version_number"),
-        "arquivo": mod.get("arquivo") or arq.get("filename"), "res": "16x",
+        "arquivo": mod.get("arquivo") or arq.get("filename"), "res": mod.get("res") or "16x",
         "downloadUrl": url if status == 200 else None, "compat": "1.8.9",
         "downloads": p.get("downloads", 0), "arquivoOriginal": arq.get("filename"),
     })
@@ -480,6 +613,75 @@ def enriquecer_rp(mod):
         mod["url"] = f"https://modrinth.com/resourcepack/{slug}/versions"
         mod["nota"] = (mod.get("nota") + " " if mod.get("nota") else "") + \
             "O download direto não pôde ser verificado; baixe pela página de versões."
+    return mod
+
+
+PVPRP_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
+NOTA_PVPRP = ("Arquivo .zip hospedado no PVPRP; a página do PVPRP pede para visitar o canal do criador "
+              "para apoiar o autor.")
+
+
+def http_text(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": PVPRP_UA, "Accept-Language": "en-US,en;q=0.9"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def limpar_html(s):
+    s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s or "", flags=re.S | re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def pvprp_download_ok(url, timeout=25):
+    for metodo, extra in (("HEAD", {}), ("GET", {"Range": "bytes=0-3"})):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": PVPRP_UA, **extra}, method=metodo)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                if r.status in (200, 206):
+                    return True
+        except Exception:
+            continue
+    return False
+
+
+def enriquecer_pvprp(mod):
+    """Textura do PVPRP: lê a página do pack, confere a tag 1.8 e o .zip oficial (downloadUrl)."""
+    pid = str(mod["pid"])
+    url_pagina = f"https://pvprp.com/pack?p={pid}"
+    mod.update({
+        "tipo": "textura", "fonte": "pvprp", "fonteNome": "PVPRP", "compat": "1.8.9",
+        "url": url_pagina, "icon": f"img/texturas/{pid}.png", "downloadUrl": None,
+    })
+    try:
+        h = http_text(url_pagina)
+    except Exception as e:
+        print(f"  ! AVISO: página do PVPRP não verificada ({pid}): {e}")
+        return mod
+    m = re.search(r'title="([\d,]+) total downloads"', h)
+    if m:
+        mod["downloads"] = int(m.group(1).replace(",", ""))
+    j = h.find("class='pack-tags-list'")
+    tags_html = h[j:j + 6000] if j >= 0 else ""
+    versoes = [v for v, _ in re.findall(r"search\?v=([^'\"&]+)'[^>]*class='pack-tags'>([^<]+)</a>", tags_html)]
+    if versoes and "1.8" not in versoes:
+        print(f"  ! AVISO: pack {pid} do PVPRP não lista a versão 1.8: {versoes}")
+    if "Support the Creator" in h and not mod.get("nota"):
+        mod["nota"] = NOTA_PVPRP
+    if not mod.get("direto", True):
+        return mod
+    m = re.search(r'attr\("href",\s*"(assets/packs/[^"]+)"\)', h)
+    dl_path = m.group(1).split("?d=")[0] if m else ""
+    dl_url = "https://pvprp.com/" + dl_path if dl_path else ""
+    if not dl_url.lower().endswith(".zip"):
+        print(f"  ! AVISO: pack {pid} do PVPRP não tem .zip pronto ({dl_path or 'sem link'})")
+        return mod
+    if pvprp_download_ok(dl_url):
+        mod["downloadUrl"] = dl_url
+        mod["arquivo"] = mod.get("arquivo") or urllib.parse.unquote(dl_path.split("/")[-1])
+    else:
+        print(f"  ! AVISO: download do PVPRP não verificado: {dl_url}")
     return mod
 
 
@@ -562,7 +764,8 @@ def enriquecer_pagina(mod):
 def main():
     saida = []
     erros = []
-    for i, base in enumerate(MODS + TEXTURAS, 1):
+    total_texturas = len(TEXTURAS) + len(TEXTURAS_PVPRP)
+    for i, base in enumerate(MODS + TEXTURAS + TEXTURAS_PVPRP, 1):
         mod = dict(base)
         mod.setdefault("tipo", "mod")
         mod.setdefault("nota", "")
@@ -576,6 +779,8 @@ def main():
                 enriquecer_mr(mod)
             elif fonte == "rp":
                 enriquecer_rp(mod)
+            elif fonte == "pvprp":
+                enriquecer_pvprp(mod)
             elif fonte == "cf":
                 enriquecer_cf(mod)
             elif fonte == "github":
@@ -599,7 +804,7 @@ def main():
         "geradoEm": date.today().isoformat(),
         "total": len(saida),
         "totalMods": len(MODS),
-        "totalTexturas": len(TEXTURAS),
+        "totalTexturas": total_texturas,
         "categorias": CATEGORIAS,
         "forge": {
             "versao": "1.8.9",
@@ -609,13 +814,14 @@ def main():
         "pastaMods": r"%APPDATA%\.minecraft\mods",
         "pastaResourcepacks": r"%APPDATA%\.minecraft\resourcepacks",
         "texturasFonte": "https://minecraft.pl/pt-br/texturas-pvp/1-8-9",
+        "texturasFontePvprp": "https://pvprp.com/",
     }
     dados = {"meta": meta, "mods": saida}
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text("// Gerado automaticamente por ferramentas/gerar_dados.py — não edite à mão.\n"
                      "window.CATALOGO = " + json.dumps(dados, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
     diretos = sum(1 for m in saida if m.get("downloadUrl"))
-    print(f"\nOK: {len(saida)} itens ({len(MODS)} mods + {len(TEXTURAS)} texturas) | {diretos} com download direto | {len(saida) - diretos} abrem página | erros: {len(erros)}")
+    print(f"\nOK: {len(saida)} itens ({len(MODS)} mods + {total_texturas} texturas) | {diretos} com download direto | {len(saida) - diretos} abrem página | erros: {len(erros)}")
     print("Arquivo:", SAIDA)
 
 

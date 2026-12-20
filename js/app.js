@@ -399,8 +399,8 @@
     linhas.push('# ============================================================================');
     linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador automatico de mods e texturas`);
     linhas.push(`# Gerado em ${fmtData(META.geradoEm)} pelo site ${META.nome || 'NOVA'} ${META.versao || '1.8.9'}`);
-    linhas.push(`# ${modsDiretos.length} mods vao para .minecraft\\mods | ${texturas.length} texturas 16x vao para .minecraft\\resourcepacks`);
-    linhas.push(`# ${manuais.length} mods abrem pagina para baixar (lista no final)`);
+    linhas.push(`# ${modsDiretos.length} mods vao para .minecraft\\mods | ${texturas.length} texturas (8x, 16x e 32x) vao para .minecraft\\resourcepacks`);
+    linhas.push(`# ${manuais.length} itens (mods e texturas) abrem pagina para baixar (lista no final)`);
     linhas.push('# Como usar: clique com o botao direito neste arquivo > Executar com PowerShell');
     linhas.push('# ============================================================================');
     linhas.push('');
@@ -467,7 +467,7 @@
     linhas.push(manuaisPs.join(',\r\n'));
     linhas.push(')');
     linhas.push('Write-Host ""');
-    linhas.push('Write-Host "Baixe manualmente estes mods (abrem a pagina indicada):" -ForegroundColor Yellow');
+    linhas.push('Write-Host "Baixe manualmente estes itens (mods e texturas; abrem a pagina indicada):" -ForegroundColor Yellow');
     linhas.push('foreach ($m in $manuais) { Write-Host ("  - " + $m.nome + ": " + $m.url) }');
     linhas.push('');
     linhas.push('Write-Host ""');
@@ -500,9 +500,9 @@
     }
     const listaTex = $('#modalListaTexturas');
     if (listaTex) {
-      const texturas = listaTexturas();
+      const texturas = listaTexturas().filter(temDownloadDireto);
       listaTex.innerHTML = texturas.map((m) => `
-        <li><span>${esc(m.nome)}</span><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">Modrinth ↗</a></li>
+        <li><span>${esc(m.nome)}</span><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.fonteNome || 'Modrinth')} ↗</a></li>
       `).join('');
       listaTex.hidden = texturas.length === 0;
     }
