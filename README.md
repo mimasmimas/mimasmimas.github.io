@@ -11,7 +11,7 @@ desempenho, PvP & HUD, Bedwars & Skywars, Survival & QoL, Visual & Áudio e Text
 - **102 itens com download direto** (70 mods + 32 texturas, via Modrinth, CDN do CurseForge, GitHub e PVPRP) e **21 itens que abrem uma página para download manual** (18 mods e 3 texturas — página oficial, tópico do autor, página arquivada, vídeo de apresentação ou página do PVPRP).
 - A lista de mods foi ampliada com os mods do pacote **Mods SATT** (1.8.9) que ainda não estavam no catálogo; os repetidos foram ignorados.
 - A categoria **Texturas PvP** reúne 35 pacotes de textura para 1.8.9: 8 pacotes 16x do ranking do [minecraft.pl](https://minecraft.pl/pt-br/texturas-pvp/1-8-9) (download direto pelo Modrinth) e 27 pacotes selecionados entre os mais baixados do [PVPRP](https://pvprp.com/) com versão 1.8 (7 de 8x, 10 de 16x e 10 de 32x — o PVPRP não tem pacotes 36x), com ícones locais em `img/texturas/`.
-- Link **Análise** no menu do topo (ao lado de Mods) e seção `#analise`: baixa o script `analisar-pc-nova-1.8.9.ps1`, gerado no navegador com o catálogo completo. Ele roda **100% localmente no PC do visitante** (nada é enviado pela internet): mostra Windows, RAM, CPU, GPU, Java, Forge 1.8.9, pastas `.minecraft\mods` e `resourcepacks`, fala os nomes dos 88 mods recomendados pelo site (instalados x faltando, por categoria), confere dependências e dá dicas conforme o PC. No final pergunta se o visitante quer instalar os mods recomendados que faltam (com download direto) + **1 textura aleatória** (sorteada com `Get-Random` entre as 32 diretas), sem sobrescrever nada, e lista os manuais com links.
+- Link **Nova Launcher** no menu do topo (ao lado de Mods) e seção `#analise`: promove o **Nova Launcher** (`downloads/NovaLauncher.exe`, ~18,5 MB, SHA-256 publicado na página e em `downloads/NovaLauncher.exe.sha256`), um programa para Windows 10/11 que analisa o PC, encontra o `.minecraft` e as instâncias de launchers (oficial, CurseForge, Prism/MultiMC, GDLauncher), deixa escolher a instância Forge 1.8.9, identifica as pastas `mods` e `resourcepacks` e traz uma loja com os 123 itens do catálogo para baixar direto no app (sem passar pelo site), sem sobrescrever arquivos. Baixar o launcher é opcional. Na mesma seção, dentro de um `<details>`, fica o analisador alternativo em PowerShell (`analisar-pc-nova-1.8.9.ps1`), gerado no navegador com o catálogo completo: roda 100% localmente, mostra Windows, RAM, CPU, GPU, Java, Forge 1.8.9 e as pastas do Minecraft, fala os nomes dos 88 mods recomendados (instalados x faltando, por categoria), confere dependências e dá dicas; se o visitante responder `S`, instala os mods que faltam (com download direto) + **1 textura aleatória** (sorteada com `Get-Random` entre as 32 diretas), sem sobrescrever nada, e lista os manuais com links.
 - Botão **Baixar todos** que gera um instalador PowerShell (`instalar-mods-nova-1.8.9.ps1`): baixa os 70 mods para `%APPDATA%\.minecraft\mods` e **1 textura sorteada aleatoriamente entre as 32 diretas** (8x, 16x e 32x) para `%APPDATA%\.minecraft\resourcepacks`; os 21 itens manuais aparecem listados no final. O download tem cerca de 105 MB em média (70 mods ≈ 88 MB + 1 textura ≈ 17 MB).
 - Página de instalação, avisos e FAQ. Nenhum cheat é incluído.
 
@@ -34,9 +34,21 @@ site-189/
 ├── js/dados.js             # catálogo gerado (não editar à mão)
 ├── js/app.js               # filtros, cards, downloads, instalador .ps1 e analisador do PC (.ps1)
 ├── img/texturas/           # ícones (256x256) das texturas do PVPRP
+├── img/launcher.png        # captura da interface do Nova Launcher usada na seção Nova Launcher
+├── downloads/
+│   ├── NovaLauncher.exe    # executável publicado (Windows 10/11, 64 bits)
+│   └── NovaLauncher.exe.sha256
+├── launcher/               # código-fonte do Nova Launcher (Python + pywebview + PyInstaller)
+│   ├── nova_launcher.py    # entrada do app (janela, --selftest e --smoke)
+│   ├── backend/            # hardware, minecraft, analise, catalogo, chaves, downloads, api
+│   ├── ui/                 # interface (index.html, style.css, app.js, fontes e ícones das texturas)
+│   ├── catalogo.json       # catálogo embutido no exe (gerado a partir de js/dados.js)
+│   ├── nova.ico            # ícone do executável
+│   └── tools/              # gerar_assets.py (catálogo/ícones/fontes) e gerar_icone.py
 ├── favicon.svg
 ├── robots.txt
 ├── .nojekyll               # GitHub Pages: evita processamento do Jekyll
+├── .gitignore              # ignora launcher/build, launcher/dist e __pycache__
 ├── servir.py               # servidor local de teste
 └── ferramentas/gerar_dados.py  # regenera js/dados.js a partir das APIs oficiais
 ```
@@ -49,6 +61,57 @@ python ferramentas/gerar_dados.py
 
 O script consulta a API pública do Modrinth, o cfwidget (CurseForge), o GitHub e as páginas públicas dos packs do PVPRP
 (e verifica cada URL direta do CDN e do PVPRP) antes de gerar `js/dados.js`. Requer apenas Python 3 e internet.
+
+## Nova Launcher
+
+O **Nova Launcher** (`downloads/NovaLauncher.exe`) é o programa para Windows que acompanha o site — baixar o launcher é opcional. Ele embute o catálogo completo (`launcher/catalogo.json`, gerado a partir de `js/dados.js`) e funciona assim:
+
+- **Início**: mostra o hardware (Windows, RAM, CPU, GPU, Java e a resolução de textura recomendada), encontra o `.minecraft` e as instâncias (launcher oficial + `launcher_profiles.json`, CurseForge, Prism/MultiMC, GDLauncher e pastas adicionadas pelo usuário) e destaca as que têm **Forge 1.8.9**. Para cada instância mostra as pastas `mods` e `resourcepacks` (criando-as se não existirem).
+- **Análise do PC**: compara os arquivos da instância com o catálogo (88 mods e 35 texturas) e mostra o que já está instalado, o que falta, dependências faltando, texturas recomendadas para o PC e dicas.
+- **Loja de mods**: busca, filtros, ordenação e cards dos 123 itens; itens com download direto baixam para `mods` ou `resourcepacks` da instância selecionada sem sobrescrever nada, e os manuais abrem a página oficial. O botão de pacote baixa os mods recomendados que faltam + 1 textura recomendada.
+- **Fontes**: somente as URLs oficiais do catálogo (Modrinth, CurseForge CDN, GitHub e PVPRP) e as páginas oficiais (Forge, Minecraft, site). Configuração em `%APPDATA%\NovaLauncher\config.json` e log em `%APPDATA%\NovaLauncher\nova_launcher.log`.
+
+### Rodar a partir do código
+
+```powershell
+python -m pip install pywebview pyinstaller
+python launcher\nova_launcher.py
+python launcher\nova_launcher.py --selftest launcher_selftest.json
+python launcher\nova_launcher.py --smoke launcher_smoke.json --smoke-espera 1.5
+```
+
+O `--selftest` confere catálogo, UI, imagens, fontes e chaves de reconhecimento de arquivos; o `--smoke` abre a janela de verdade, espera a interface ficar pronta e grava um JSON com o estado (tela ativa, instâncias, itens etc.).
+
+### Gerar o executável
+
+O `NovaLauncher.exe` é um onefile do PyInstaller (18,5 MB, sem assinatura digital — por isso o site avisa do SmartScreen). A partir da pasta `site-189`:
+
+```powershell
+$raiz = (Get-Location).Path
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name NovaLauncher `
+  --icon "$raiz\launcher\nova.ico" `
+  --distpath "$raiz\launcher\dist" --workpath "$raiz\launcher\build" --specpath "$raiz\launcher\build" `
+  --add-data "$raiz\launcher\ui;ui" --add-data "$raiz\launcher\catalogo.json;." `
+  "$raiz\launcher\nova_launcher.py"
+Copy-Item launcher\dist\NovaLauncher.exe downloads\NovaLauncher.exe -Force
+```
+
+Os caminhos em `--add-data` precisam ser absolutos (com `--specpath` em `launcher\build`, caminhos relativos quebram). Depois de copiar, gere o `.sha256` e confira se o hash exibido na seção `#analise` do `index.html` é o mesmo:
+
+```powershell
+$h = (Get-FileHash downloads\NovaLauncher.exe -Algorithm SHA256).Hash.ToLower()
+"$h  NovaLauncher.exe" | Set-Content downloads\NovaLauncher.exe.sha256 -Encoding ascii
+$h
+```
+
+Quando o catálogo do site mudar (`js/dados.js`), regenere `launcher/catalogo.json`, os ícones das texturas e as fontes antes do build (e, se o logo mudar, o ícone):
+
+```powershell
+python launcher\tools\gerar_assets.py
+python launcher\tools\gerar_icone.py
+```
+
+A captura `img/launcher.png` (1280x830) mostra a interface real do app com dados de exemplo (hardware e caminhos fictícios) para ilustrar a seção Nova Launcher no site.
 
 ## Publicar no GitHub Pages
 
@@ -72,6 +135,7 @@ gh api -X POST repos/mimasmimas/mimasmimas.github.io/pages -f "source[branch]=ma
 - Os scripts `.ps1` gerados pelo site usam `System.Net.WebClient` para baixar os arquivos (e não `Invoke-WebRequest -OutFile`): no Windows PowerShell 5.1 o `-OutFile` falha com `[` e `]` no nome do arquivo, comuns nas texturas do PVPRP e em alguns mods.
 - O Windows bloqueia scripts `.ps1` baixados por padrão (política de execução `Restricted`): clicar em "Abrir" no arquivo ou usar "Executar com PowerShell" abre uma janela que fecha na hora com erro. Por isso o site orienta a abrir o Windows PowerShell e colar o comando com `-ExecutionPolicy Bypass`, que libera só aquele script: `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\analisar-pc-nova-1.8.9.ps1"` (e o equivalente para `instalar-mods-nova-1.8.9.ps1`). O botão "Copiar comando" copia esse comando.
 - O analisador `analisar-pc-nova-1.8.9.ps1` e o instalador `instalar-mods-nova-1.8.9.ps1` não ficam hospedados no repositório: são gerados no navegador a partir de `js/dados.js` e baixados como arquivos de texto. A análise roda offline; a rede só é usada se o visitante responder `S` para instalar os mods que faltam + 1 textura aleatória.
+- O programa `downloads/NovaLauncher.exe` é o único executável hospedado no repositório (com o hash em `downloads/NovaLauncher.exe.sha256`). Ele não tem certificado de assinatura digital (que é pago), então o SmartScreen do Windows pode avisar que o programa não é reconhecido: o site orienta a clicar em "Mais informações" → "Executar assim mesmo" e mostra o SHA-256 para conferência com `Get-FileHash "$env:USERPROFILE\Downloads\NovaLauncher.exe" -Algorithm SHA256`. O código-fonte fica em `launcher/`. Baixar o launcher é opcional: o site, o instalador `.ps1` e o analisador `.ps1` continuam funcionando sozinhos.
 - A página do PVPRP costuma pedir para visitar o canal do criador para apoiar o autor; o link direto do catálogo usa o `.zip` oficial hospedado no PVPRP sem esse passo.
 - Mods marcados como **1.8.x** (ArmorStatusHUD, StatusEffectHUD, DirectionHUD, bspkrsCore e Dynamic Lights) são builds para 1.8 usados no 1.8.9 na prática, mas não são builds 1.8.9 oficiais.
 - **HitDelayFix** e **Freelook** podem ser restritos em alguns servidores — o uso é por conta e risco do jogador.

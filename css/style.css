@@ -509,6 +509,57 @@ p { margin: 0; }
 .analise-relatorio-corpo .r-info { color: var(--ciano); }
 .analise-relatorio-corpo .r-fraco { color: var(--fraco); }
 
+/* Nova Launcher */
+.launcher-card .instalador-lista { margin-bottom: 16px; }
+.launcher-hash {
+  display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: center;
+  margin-top: 14px; padding: 10px 11px 10px 12px; border-radius: 12px;
+  background: #070c16; border: 1px solid var(--borda);
+}
+.launcher-hash-rotulo {
+  grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .09em; text-transform: uppercase; color: var(--suave);
+}
+.launcher-hash-rotulo .ic { width: 13px; height: 13px; color: var(--lime); }
+.launcher-sha { font-size: .65rem; line-height: 1.5; color: var(--texto-2); overflow-wrap: anywhere; word-break: break-all; }
+.launcher-hash .copiar-btn { align-self: center; }
+
+.launcher-shot {
+  margin: 26px 0 0; border-radius: 18px; overflow: hidden;
+  background: #070c16; border: 1px solid var(--borda); box-shadow: var(--sombra);
+}
+.launcher-shot img { display: block; width: 100%; height: auto; }
+.launcher-shot figcaption {
+  padding: 12px 18px 14px; border-top: 1px solid var(--borda);
+  font-size: .8rem; color: var(--suave); line-height: 1.55;
+}
+.launcher-shot figcaption code { color: var(--lime); }
+
+.aviso-card p + p { margin-top: 8px; }
+.aviso-card .copiar-caixa { margin: 10px 0 4px; }
+.aviso-card .copiar-caixa code { color: var(--lime); }
+
+.analise-ps1 {
+  margin-top: 26px; border-radius: 18px; overflow: hidden;
+  background: rgba(13, 20, 35, .62); border: 1px solid var(--borda);
+  transition: border-color .2s;
+}
+.analise-ps1[open] { border-color: rgba(56, 189, 248, .3); }
+.analise-ps1 > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 19px 22px; cursor: pointer; list-style: none;
+}
+.analise-ps1 > summary::-webkit-details-marker { display: none; }
+.analise-ps1 > summary b {
+  display: block; font-family: var(--fonte-titulo); font-size: 1.08rem; letter-spacing: -.01em; color: var(--texto);
+}
+.analise-ps1 > summary small { display: block; margin-top: 4px; font-size: .83rem; color: var(--suave); line-height: 1.5; }
+.analise-ps1 > summary > .ic { width: 20px; height: 20px; color: var(--suave); transition: transform .2s, color .2s; flex: none; }
+.analise-ps1[open] > summary > .ic { transform: rotate(180deg); color: var(--lime); }
+.analise-ps1-corpo { padding: 20px 22px 24px; border-top: 1px solid var(--borda); }
+.analise-ps1-corpo .analise-relatorio { margin-top: 20px; }
+.analise-ps1-corpo .aviso-card { margin-top: 20px; }
+
 /* ---------------------------------------------------------------- FAQ */
 .faq-lista { display: grid; gap: 10px; }
 .faq-lista details {

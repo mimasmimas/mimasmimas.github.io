@@ -1,0 +1,6 @@
+# Nova Launcher — artefatos de build (o executável publicado fica em downloads/NovaLauncher.exe)
+launcher/build/
+launcher/dist/
+__pycache__/
+*.pyc
+*.pyo
