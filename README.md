@@ -1,6 +1,8 @@
 # NOVA 1.8.9 — site do modpack
 
-🌐 **Site publicado:** https://souzarenatocar-cyber.github.io/nova-189/
+🌐 **Site publicado:** https://mimasmimas.github.io/
+
+Repositório: https://github.com/mimasmimas/mimasmimas.github.io
 
 Site estático (HTML + CSS + JavaScript, sem build) com o catálogo de **69 mods para Minecraft 1.8.9 Forge**:
 desempenho, PvP & HUD, Bedwars & Skywars, Survival & QoL e Visual & Áudio.
@@ -46,15 +48,15 @@ antes de gerar `js/dados.js`. Requer apenas Python 3 e internet.
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório público (ex.: `nova-189`) e envie o conteúdo desta pasta para a branch `main`.
+1. Crie um repositório público chamado `<organizacao>.github.io` (aqui: `mimasmimas.github.io`, na organização `mimasmimas`) e envie o conteúdo desta pasta para a branch `main`.
 2. No GitHub: **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `/ (root)` → Save**.
-3. Em alguns minutos o site fica em `https://<seu-usuario>.github.io/nova-189/`.
+3. Em alguns minutos o site fica na raiz: `https://<organizacao>.github.io/` (aqui: `https://mimasmimas.github.io/`).
 
 Ou, com o GitHub CLI autenticado:
 
 ```powershell
-gh repo create nova-189 --public --source . --push
-gh api -X POST repos/:owner/nova-189/pages -f "source[branch]=main" -f "source[path]=/"
+gh repo create mimasmimas.github.io --public --source . --push
+gh api -X POST repos/mimasmimas/mimasmimas.github.io/pages -f "source[branch]=main" -f "source[path]=/"
 ```
 
 ## Avisos
