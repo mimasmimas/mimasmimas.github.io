@@ -404,7 +404,8 @@
     linhas.push(`# ${modsDiretos.length} mods vao para .minecraft\\mods | 1 textura sorteada (entre ${texturasDiretas.length}: 8x, 16x e 32x) vai para .minecraft\\resourcepacks`);
     linhas.push(`# Textura sorteada: ${texturaSorteada.nome} (${texturaSorteada.arquivo})`);
     linhas.push(`# ${manuais.length} itens (mods e texturas) abrem pagina para baixar (lista no final)`);
-    linhas.push('# Como usar: clique com o botao direito neste arquivo > Executar com PowerShell');
+    linhas.push('# Como usar: abra o Windows PowerShell e rode o comando abaixo (o arquivo fica em Downloads):');
+    linhas.push('#   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\\Downloads\\instalar-mods-nova-1.8.9.ps1"');
     linhas.push('# ============================================================================');
     linhas.push('');
     linhas.push("$ErrorActionPreference = 'Continue'");
@@ -498,7 +499,7 @@
     toast(`Instalador gerado: 70 mods + textura ${textura.nome} (sorteada)`);
   }
 
-  const COMANDO_PS1 = 'powershell -ExecutionPolicy Bypass -File .\\instalar-mods-nova-1.8.9.ps1';
+  const COMANDO_PS1 = 'powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\\Downloads\\instalar-mods-nova-1.8.9.ps1"';
 
   // ------------------------------------------------------------------ análise do PC (.ps1)
   const RESOLUCAO_RE = /(?<![0-9])(?:8|16|32|64|128|256|512)x(?![0-9a-z])/gi;
@@ -568,7 +569,8 @@
     linhas.push(`# Le o PC localmente e mostra os nomes dos ${mods.length} mods recomendados pelo site (instalados x faltando).`);
     linhas.push(`# Se voce responder S, baixa os mods recomendados que faltam (${modsDiretos.length} com download direto) + 1 textura aleatoria.`);
     linhas.push('# Nada e enviado para a internet; a rede so e usada se voce responder S.');
-    linhas.push('# Como usar: clique com o botao direito neste arquivo > Executar com PowerShell');
+    linhas.push('# Como usar: abra o Windows PowerShell e rode o comando abaixo (o arquivo fica em Downloads):');
+    linhas.push('#   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\\Downloads\\analisar-pc-nova-1.8.9.ps1"');
     linhas.push('# ============================================================================');
     linhas.push('');
 
@@ -929,7 +931,7 @@ try { [void](Read-Host) } catch { }`;
     toast('Analisador gerado: analisar-pc-nova-1.8.9.ps1');
   }
 
-  const COMANDO_ANALISE_PS1 = 'powershell -ExecutionPolicy Bypass -File .\\analisar-pc-nova-1.8.9.ps1';
+  const COMANDO_ANALISE_PS1 = 'powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\\Downloads\\analisar-pc-nova-1.8.9.ps1"';
 
   // ------------------------------------------------------------------ modal
   function abrirModal() {

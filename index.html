@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261220d">
+  <link rel="stylesheet" href="css/style.css?v=20261220e">
 </head>
 <body>
 
@@ -246,11 +246,12 @@
             <span class="passo-num">2</span>
             <div>
               <h3>Execute no seu PC</h3>
-              <p>Abra a pasta Downloads, clique com o botão direito em <code>analisar-pc-nova-1.8.9.ps1</code> e escolha <b>Executar com PowerShell</b>. Ou abra o PowerShell na pasta e rode:</p>
+              <p>Abra o <b>Windows PowerShell</b> (menu Iniciar → digite <b>PowerShell</b> → Windows PowerShell), cole o comando abaixo e tecle Enter. Ele roda o arquivo que você baixou em Downloads, sem precisar mexer em nenhuma configuração do Windows:</p>
               <div class="copiar-caixa">
-                <code>powershell -ExecutionPolicy Bypass -File .\analisar-pc-nova-1.8.9.ps1</code>
-                <button class="copiar-btn" type="button" data-copiar="powershell -ExecutionPolicy Bypass -File .\analisar-pc-nova-1.8.9.ps1" aria-label="Copiar comando do analisador"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar</span></button>
+                <code>powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\analisar-pc-nova-1.8.9.ps1"</code>
+                <button class="copiar-btn" type="button" data-copiar="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$env:USERPROFILE\Downloads\analisar-pc-nova-1.8.9.ps1&quot;" aria-label="Copiar comando do analisador"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar</span></button>
               </div>
+              <p class="dica">Não clique em “Abrir” no arquivo baixado: o Windows bloqueia scripts <code>.ps1</code> por padrão e a janela fecha na hora. Se você salvou em outra pasta, troque <code>Downloads</code> pelo caminho certo.</p>
             </div>
           </li>
           <li class="passo revelar">
@@ -287,7 +288,7 @@
           <span class="analise-bolinha"></span><span class="analise-bolinha"></span><span class="analise-bolinha"></span>
           <span class="analise-relatorio-titulo">analisar-pc-nova-1.8.9.ps1 — exemplo de relatório</span>
         </div>
-        <pre class="analise-relatorio-corpo"><code><span class="r-fraco">PS C:\Users\voce\Downloads&gt; powershell -ExecutionPolicy Bypass -File .\analisar-pc-nova-1.8.9.ps1</span>
+        <pre class="analise-relatorio-corpo"><code><span class="r-fraco">PS C:\Users\voce&gt; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\analisar-pc-nova-1.8.9.ps1"</span>
 
 <span class="r-fraco">================================================================</span>
   <span class="r-info">NOVA 1.8.9 - ANALISE DO SEU PC</span>
@@ -461,7 +462,7 @@ Ative a textura CropFault 16x em Opcoes &gt; Pacotes de recursos no jogo.</code>
         </details>
         <details>
           <summary>O que é a Análise do PC e ela é segura? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
-          <p>A <b>Análise</b> é um script do PowerShell (<code>analisar-pc-nova-1.8.9.ps1</code>) gerado pelo próprio site com o catálogo completo. Ele roda localmente no seu computador: mostra Windows, RAM, CPU, GPU e Java, confere o Forge 1.8.9 e as pastas <code>mods</code> e <code>resourcepacks</code>, fala os nomes dos 88 mods recomendados pelo site — os que já estão instalados e os que faltam, separados por categoria —, checa as dependências e dá dicas conforme o seu PC. Nada é enviado para a internet: o script só acessa a rede se você responder <b>S</b> para instalar os mods que faltam + 1 textura aleatória. Como é um arquivo de texto, você pode abrir no Bloco de Notas para conferir antes de executar.</p>
+          <p>A <b>Análise</b> é um script do PowerShell (<code>analisar-pc-nova-1.8.9.ps1</code>) gerado pelo próprio site com o catálogo completo. Ele roda localmente no seu computador: mostra Windows, RAM, CPU, GPU e Java, confere o Forge 1.8.9 e as pastas <code>mods</code> e <code>resourcepacks</code>, fala os nomes dos 88 mods recomendados pelo site — os que já estão instalados e os que faltam, separados por categoria —, checa as dependências e dá dicas conforme o seu PC. Nada é enviado para a internet: o script só acessa a rede se você responder <b>S</b> para instalar os mods que faltam + 1 textura aleatória. Como é um arquivo de texto, você pode abrir no Bloco de Notas para conferir antes de executar. Para rodar, abra o <b>Windows PowerShell</b> e cole o comando mostrado na seção Análise — clicar em “Abrir” no arquivo baixado não funciona, porque o Windows bloqueia scripts <code>.ps1</code> por padrão.</p>
         </details>
         <details>
           <summary>Tem algum cheat no pacote? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
@@ -552,8 +553,8 @@ Ative a textura CropFault 16x em Opcoes &gt; Pacotes de recursos no jogo.</code>
     </div>
 
     <div class="modal-comando">
-      <span>Depois de baixar, abra a pasta Downloads, clique com o botão direito no arquivo e escolha <b>Executar com PowerShell</b>. Ou rode:</span>
-      <code>powershell -ExecutionPolicy Bypass -File .\instalar-mods-nova-1.8.9.ps1</code>
+      <span>Depois de baixar, abra o <b>Windows PowerShell</b> (menu Iniciar → digite <b>PowerShell</b>), cole o comando e tecle Enter. Ele roda o arquivo salvo em Downloads; clicar em “Abrir” no arquivo não funciona, porque o Windows bloqueia scripts <b>.ps1</b> por padrão.</span>
+      <code>powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\instalar-mods-nova-1.8.9.ps1"</code>
     </div>
 
     <div class="modal-secoes">
@@ -574,7 +575,7 @@ Ative a textura CropFault 16x em Opcoes &gt; Pacotes de recursos no jogo.</code>
 
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
 
-<script src="js/dados.js?v=20261220d"></script>
-<script src="js/app.js?v=20261220d"></script>
+<script src="js/dados.js?v=20261220e"></script>
+<script src="js/app.js?v=20261220e"></script>
 </body>
 </html>
