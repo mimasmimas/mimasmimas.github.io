@@ -480,6 +480,35 @@ p { margin: 0; }
 .aviso-card p { font-size: .86rem; color: var(--texto-2); line-height: 1.6; }
 .aviso-card b { color: var(--texto); }
 
+/* ---------------------------------------------------------------- análise */
+.secao-analise .instalador-card {
+  border-color: rgba(56, 189, 248, .28);
+  background: linear-gradient(165deg, rgba(56, 189, 248, .14), rgba(182, 243, 74, .05) 40%, rgba(12, 19, 33, .96) 74%);
+}
+.secao-analise .instalador-brilho { background: radial-gradient(circle, rgba(56, 189, 248, .32), transparent 68%); }
+.analise-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.analise-acoes .btn { margin-top: 0; }
+.analise-relatorio {
+  margin-top: 26px; border-radius: 18px; overflow: hidden;
+  background: #070c16; border: 1px solid var(--borda); box-shadow: var(--sombra);
+}
+.analise-relatorio-topo {
+  display: flex; align-items: center; gap: 7px; padding: 11px 16px;
+  border-bottom: 1px solid var(--borda); background: rgba(255, 255, 255, .025);
+}
+.analise-bolinha { width: 9px; height: 9px; border-radius: 50%; background: rgba(148, 163, 184, .3); }
+.analise-bolinha:first-child { background: var(--lime); }
+.analise-relatorio-titulo { margin-left: 8px; font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; color: var(--suave); }
+.analise-relatorio-corpo {
+  margin: 0; padding: 18px 20px 20px; overflow-x: auto;
+  font-family: var(--mono); font-size: .76rem; line-height: 1.65; color: var(--texto-2);
+}
+.analise-relatorio-corpo code { font-size: inherit; white-space: pre; }
+.analise-relatorio-corpo .r-ok { color: var(--lime); }
+.analise-relatorio-corpo .r-alerta { color: #fcd34d; }
+.analise-relatorio-corpo .r-info { color: var(--ciano); }
+.analise-relatorio-corpo .r-fraco { color: var(--fraco); }
+
 /* ---------------------------------------------------------------- FAQ */
 .faq-lista { display: grid; gap: 10px; }
 .faq-lista details {
@@ -615,6 +644,7 @@ p { margin: 0; }
   .flutuante-1 { right: 0; top: -12px; }
   .flutuante-2 { left: 0; bottom: -12px; }
   .passo { padding: 16px; gap: 13px; }
+  .analise-relatorio-corpo { font-size: .68rem; padding: 14px 14px 16px; }
   .mod-rodape { flex-wrap: wrap; }
   .mod-acoes { width: 100%; }
   .mod-acoes .btn:not(.btn-icone) { flex: 1; }

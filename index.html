@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NOVA 1.8.9 — Mods e Texturas 8x, 16x e 32x para Bedwars, Skywars, PvP e Survival</title>
-  <meta name="description" content="Catálogo aberto com 88 mods e 35 texturas 8x, 16x e 32x para Minecraft 1.8.9 Forge: desempenho, PvP, HUD, Bedwars, Skywars, Survival e pacotes de textura. Download direto e instalador automático. Sem cheats.">
+  <meta name="description" content="Catálogo aberto com 88 mods e 35 texturas 8x, 16x e 32x para Minecraft 1.8.9 Forge: desempenho, PvP, HUD, Bedwars, Skywars, Survival e pacotes de textura. Análise do PC, download direto e instalador automático com 1 textura sorteada. Sem cheats.">
   <meta name="theme-color" content="#05070d">
   <meta property="og:title" content="NOVA 1.8.9 — Mods e Texturas 8x, 16x e 32x para Bedwars, Skywars, PvP e Survival">
-  <meta property="og:description" content="88 mods e 35 texturas 8x, 16x e 32x para Minecraft 1.8.9 Forge com download direto, instalador automático e catálogo pesquisável. 100% gratuito e sem cheats.">
+  <meta property="og:description" content="88 mods e 35 texturas 8x, 16x e 32x para Minecraft 1.8.9 Forge com análise do PC, download direto, instalador automático com 1 textura sorteada e catálogo pesquisável. 100% gratuito e sem cheats.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261220c">
+  <link rel="stylesheet" href="css/style.css?v=20261220d">
 </head>
 <body>
 
@@ -68,6 +68,7 @@
 
     <nav class="nav" id="nav" aria-label="Navegação principal">
       <a href="#mods">Mods</a>
+      <a href="#analise">Análise</a>
       <a href="#instalacao">Instalação</a>
       <a href="#faq">FAQ</a>
       <button class="btn btn-primario btn-sm" type="button" data-abrir-todos>
@@ -92,12 +93,15 @@
         <h1>O pacote completo para <span class="grad">Bedwars, Skywars, PvP</span> e Survival.</h1>
         <p class="hero-sub">
           <b id="statModsHero">88</b> mods e <b id="statTexturasHero">35</b> texturas 8x, 16x e 32x escolhidos a dedo, com download direto verificado,
-          instalador automático e catálogo pesquisável. FPS, HUD, estatísticas, qualidade de vida e pacotes de textura —
+          análise do PC, instalador automático com 1 textura sorteada e catálogo pesquisável. FPS, HUD, estatísticas, qualidade de vida e pacotes de textura —
           <b>sem nenhum cheat</b>.
         </p>
         <div class="hero-acoes">
           <a class="btn btn-primario btn-lg" href="#mods">
             <svg class="ic"><use href="#i-package"/></svg> Explorar os mods
+          </a>
+          <a class="btn btn-secundario btn-lg" href="#analise">
+            <svg class="ic"><use href="#i-search"/></svg> Analisar meu PC
           </a>
           <button class="btn btn-secundario btn-lg" type="button" data-abrir-todos>
             <svg class="ic"><use href="#i-download"/></svg> Baixar todos
@@ -212,6 +216,151 @@
     </div>
   </section>
 
+  <!-- ===================== ANÁLISE ===================== -->
+  <section class="secao secao-analise" id="analise" aria-labelledby="tituloAnalise">
+    <div class="container">
+      <div class="secao-cabecalho revelar">
+        <span class="sobre">Análise do PC</span>
+        <h2 id="tituloAnalise">O analisador vê o seu PC e diz quais mods recomendados do site você já tem</h2>
+        <p>Como o site é estático, quem lê o seu computador é um script do PowerShell gerado aqui com o catálogo completo: ele roda <b>100% no seu PC</b>, mostra Windows, RAM, CPU, GPU, Java, Forge 1.8.9 e as pastas do Minecraft, fala os nomes dos <b>88</b> mods recomendados pelo site — instalados e faltando — e, se você quiser, instala os que faltam + <b>1 textura aleatória</b> para você usar.</p>
+      </div>
+
+      <div class="instalacao-grid">
+        <ol class="passos">
+          <li class="passo revelar">
+            <span class="passo-num">1</span>
+            <div>
+              <h3>Baixe o analisador</h3>
+              <p>É um arquivo de texto <code>analisar-pc-nova-1.8.9.ps1</code> gerado na hora com o catálogo completo: <b id="analiseMods">88</b> mods (<b id="analiseModsDiretos">70</b> com download direto) e <b id="analiseTexturas">35</b> texturas (<b id="analiseTexturasDiretas">32</b> com download direto). Você pode abrir no Bloco de Notas para conferir tudo antes de executar.</p>
+              <div class="analise-acoes">
+                <button class="btn btn-primario" type="button" id="btnBaixarAnalise" data-baixar-analise>
+                  <svg class="ic"><use href="#i-search"/></svg> Baixar analisador (.ps1)
+                </button>
+                <button class="btn btn-secundario" type="button" id="btnCopiarComandoAnalise">
+                  <svg class="ic"><use href="#i-terminal"/></svg> Copiar comando
+                </button>
+              </div>
+            </div>
+          </li>
+          <li class="passo revelar">
+            <span class="passo-num">2</span>
+            <div>
+              <h3>Execute no seu PC</h3>
+              <p>Abra a pasta Downloads, clique com o botão direito em <code>analisar-pc-nova-1.8.9.ps1</code> e escolha <b>Executar com PowerShell</b>. Ou abra o PowerShell na pasta e rode:</p>
+              <div class="copiar-caixa">
+                <code>powershell -ExecutionPolicy Bypass -File .\analisar-pc-nova-1.8.9.ps1</code>
+                <button class="copiar-btn" type="button" data-copiar="powershell -ExecutionPolicy Bypass -File .\analisar-pc-nova-1.8.9.ps1" aria-label="Copiar comando do analisador"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar</span></button>
+              </div>
+            </div>
+          </li>
+          <li class="passo revelar">
+            <span class="passo-num">3</span>
+            <div>
+              <h3>Veja o resultado e escolha instalar</h3>
+              <p>No fim da análise o script fala os nomes de todos os mods recomendados pelo site: os que <b>já estão instalados</b> no seu PC e os que <b>faltam</b>, separados por categoria, com a checagem das dependências (bspkrsCore e LunatriusCore) e dicas conforme a sua RAM, o Java e o Forge.</p>
+              <p>Se você responder <b>S</b>, ele baixa os mods recomendados que faltam (os de download direto) e sorteia <b>1 textura aleatória</b> entre as 32 diretas para colocar em <code>resourcepacks</code>, sem sobrescrever nada. Os itens que abrem página para baixar aparecem listados com o link no final.</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="instalador-card revelar">
+          <div class="instalador-brilho" aria-hidden="true"></div>
+          <span class="sobre">Privacidade</span>
+          <h3>Nada sai do seu PC</h3>
+          <p>A análise roda localmente: o script só <b>lê</b> informações do sistema e das pastas do Minecraft. Nenhum dado é enviado para o site ou para terceiros, e a internet só é usada se você responder <b>S</b> para instalar os mods e a textura.</p>
+          <ul class="instalador-lista">
+            <li><svg class="ic"><use href="#i-check"/></svg> Mostra Windows, RAM, CPU, GPU e Java</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> Confere Forge 1.8.9, <code>mods</code> e <code>resourcepacks</code></li>
+            <li><svg class="ic"><use href="#i-check"/></svg> Fala os nomes dos mods recomendados instalados e dos que faltam</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> Checa dependências e dá dicas para o seu PC</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> Instala os mods que faltam + 1 textura aleatória se você disser S</li>
+          </ul>
+          <button class="btn btn-primario btn-bloco" type="button" data-baixar-analise>
+            <svg class="ic"><use href="#i-download"/></svg> Baixar analisador (.ps1)
+          </button>
+          <p class="instalador-obs">Windows · PowerShell · roda offline até você responder S</p>
+        </aside>
+      </div>
+
+      <div class="analise-relatorio revelar" aria-label="Exemplo de relatório do analisador">
+        <div class="analise-relatorio-topo" aria-hidden="true">
+          <span class="analise-bolinha"></span><span class="analise-bolinha"></span><span class="analise-bolinha"></span>
+          <span class="analise-relatorio-titulo">analisar-pc-nova-1.8.9.ps1 — exemplo de relatório</span>
+        </div>
+        <pre class="analise-relatorio-corpo"><code><span class="r-fraco">PS C:\Users\voce\Downloads&gt; powershell -ExecutionPolicy Bypass -File .\analisar-pc-nova-1.8.9.ps1</span>
+
+<span class="r-fraco">================================================================</span>
+  <span class="r-info">NOVA 1.8.9 - ANALISE DO SEU PC</span>
+<span class="r-fraco">================================================================</span>
+
+<span class="r-info">[1/4 Computador]</span>
+  Sistema:  Windows 10 Pro (64 bits)
+  RAM:      16 GB
+  CPU:      Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz
+  GPU:      NVIDIA GeForce GTX 1660
+  Java:     java version "1.8.0_411" (Java 8 - ok)
+
+<span class="r-info">[2/4 Minecraft]</span>
+  Pasta:    C:\Users\voce\AppData\Roaming\.minecraft (encontrada)
+  Forge:    1.8.9-forge1.8.9-14.23.5.2859 (encontrado)
+  Arquivos: 4 mod(s) .jar em mods | 2 textura(s) .zip em resourcepacks
+
+<span class="r-info">[3/4 Dependencias e dicas]</span>
+  Dependencias: ok
+  Dica: RAM otima - pode usar texturas 16x e 32x e alocar 3 a 4 GB para o Minecraft.
+
+<span class="r-info">[4/4 Mods recomendados pelo site NOVA 1.8.9]</span>
+
+  <span class="r-ok">Ja instalados no seu PC (4 de 88):</span>
+    <span class="r-ok">[OK] OptiFine</span>
+    <span class="r-ok">[OK] PolyPatcher</span>
+    <span class="r-ok">[OK] FoamFix</span>
+    <span class="r-ok">[OK] bspkrsCore</span>
+
+  <span class="r-alerta">Faltando (84 de 88):</span>
+    <span class="r-info">Desempenho:</span>
+      - BetterFps (download direto)
+      - FPS Reducer (download direto)
+      - FastCraft (abre pagina para baixar)
+      ...
+    <span class="r-info">PvP &amp; HUD:</span>
+      - OverflowAnimations (download direto)
+      - Old Animations Mod (alternativa, download direto)
+      ...
+
+  <span class="r-ok">Texturas instaladas (2 de 35):</span>
+    <span class="r-ok">[OK] Bombies 180k 16x</span>
+    <span class="r-ok">[OK] midnight 16x</span>
+    Faltam 33 texturas do site (voce pode baixar 1 textura aleatoria no final).
+
+<span class="r-fraco">================================================================</span>
+  <span class="r-info">RESULTADO DA ANALISE</span>
+<span class="r-fraco">================================================================</span>
+  Voce ja tem 4 dos 88 mods recomendados pelo site.
+  Faltam 84: 67 com download direto e 17 que abrem pagina para baixar.
+
+Deseja instalar agora os 67 mods recomendados que faltam + 1 textura aleatoria? (S/N) <span class="r-ok">S</span>
+
+[baixando]  BetterFps ...
+[baixando]  FPS Reducer ...
+...
+<span class="r-alerta">[textura]   CropFault 16x (16x) ...</span>
+<span class="r-ok">[ok] Textura sorteada para voce: CropFault 16x -&gt; C:\Users\voce\AppData\Roaming\.minecraft\resourcepacks\CropFault [16x].zip</span>
+
+Concluido: 68 baixados, 0 ja existiam, 0 falhas.
+Ative a textura CropFault 16x em Opcoes &gt; Pacotes de recursos no jogo.</code></pre>
+      </div>
+
+      <div class="aviso-card revelar">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <div>
+          <h3>Por que a análise é feita por um script?</h3>
+          <p>Nenhum site consegue ler arquivos do seu computador sozinho — e você não deve confiar em um site que tente isso. Por isso o analisador é um arquivo <code>.ps1</code> de texto aberto, gerado no seu navegador com a lista de mods do catálogo: você baixa, confere se quiser e executa localmente. Ele não instala programas, não envia dados e só baixa arquivos das mesmas URLs oficiais do catálogo (Modrinth, CurseForge, GitHub e PVPRP) se você responder <b>S</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== INSTALAÇÃO ===================== -->
   <section class="secao secao-instalacao" id="instalacao" aria-labelledby="tituloInstalacao">
     <div class="container">
@@ -235,7 +384,7 @@
             <span class="passo-num">2</span>
             <div>
               <h3>Baixe os mods</h3>
-              <p>Use o <b>instalador automático</b> (baixa <b id="passoMods">70</b> mods e <b id="passoTexturas">32</b> texturas 8x, 16x e 32x de fontes verificadas e coloca cada um na pasta certa) ou baixe um por um clicando em <b>Baixar</b> nos cards.</p>
+              <p>Use o <b>instalador automático</b> (baixa <b id="passoMods">70</b> mods e sorteia <b id="passoTexturas">1</b> textura 8x, 16x ou 32x para você, de fontes verificadas, colocando cada um na pasta certa) ou baixe um por um clicando em <b>Baixar</b> nos cards.</p>
               <button class="btn btn-primario btn-sm" type="button" data-abrir-todos><svg class="ic"><use href="#i-download"/></svg> Abrir instalador</button>
             </div>
           </li>
@@ -269,10 +418,10 @@
           <div class="instalador-brilho" aria-hidden="true"></div>
           <span class="sobre">Mais rápido</span>
           <h3>Instalador automático</h3>
-          <p>Gera um script do PowerShell que baixa todos os itens com download direto, verifica a pasta e ainda lista os que precisam ser baixados manualmente.</p>
+          <p>Gera um script do PowerShell que baixa todos os mods com download direto, sorteia 1 textura para você, verifica a pasta e ainda lista os que precisam ser baixados manualmente.</p>
           <ul class="instalador-lista">
             <li><svg class="ic"><use href="#i-check"/></svg> <b id="instMods">70</b> mods baixados direto das fontes verificadas para <code>mods</code></li>
-            <li><svg class="ic"><use href="#i-check"/></svg> <b id="instTexturas">32</b> texturas 8x, 16x e 32x baixadas para <code>resourcepacks</code></li>
+            <li><svg class="ic"><use href="#i-check"/></svg> <b id="instTexturas">1</b> textura sorteada entre as 32 (8x, 16x e 32x) baixada para <code>resourcepacks</code></li>
             <li><svg class="ic"><use href="#i-check"/></svg> Cria as pastas se não existirem</li>
             <li><svg class="ic"><use href="#i-check"/></svg> Não sobrescreve arquivos que já estão lá</li>
             <li><svg class="ic"><use href="#i-check"/></svg> Mostra no final a lista dos itens manuais (mods e texturas)</li>
@@ -280,7 +429,7 @@
           <button class="btn btn-primario btn-bloco" type="button" data-abrir-todos>
             <svg class="ic"><use href="#i-download"/></svg> Baixar instalador (.ps1)
           </button>
-          <p class="instalador-obs">Windows · PowerShell · nenhuma instalação extra · ~640 MB no total</p>
+          <p class="instalador-obs">Windows · PowerShell · nenhuma instalação extra · ~105 MB em média (1 textura sorteada)</p>
         </aside>
       </div>
 
@@ -311,6 +460,10 @@
           <p>Cada botão de download direto aponta para o CDN oficial do Modrinth, CurseForge ou GitHub (Releases ou arquivo indicado no card) — e, nas texturas, para o arquivo <code>.zip</code> oficial hospedado no PVPRP. Os links são verificados na geração do catálogo e o instalador usa exatamente essas URLs. Ainda assim, baixe apenas se confiar na fonte e mantenha o bom senso.</p>
         </details>
         <details>
+          <summary>O que é a Análise do PC e ela é segura? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>A <b>Análise</b> é um script do PowerShell (<code>analisar-pc-nova-1.8.9.ps1</code>) gerado pelo próprio site com o catálogo completo. Ele roda localmente no seu computador: mostra Windows, RAM, CPU, GPU e Java, confere o Forge 1.8.9 e as pastas <code>mods</code> e <code>resourcepacks</code>, fala os nomes dos 88 mods recomendados pelo site — os que já estão instalados e os que faltam, separados por categoria —, checa as dependências e dá dicas conforme o seu PC. Nada é enviado para a internet: o script só acessa a rede se você responder <b>S</b> para instalar os mods que faltam + 1 textura aleatória. Como é um arquivo de texto, você pode abrir no Bloco de Notas para conferir antes de executar.</p>
+        </details>
+        <details>
           <summary>Tem algum cheat no pacote? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
           <p>Não. Nada de KillAura, AimBot, ESP, Tracers, X-Ray, Reach, AutoClicker, Fly ou Scaffold. O foco é desempenho, HUD, estatísticas, qualidade de vida e visual — coisas que não estragam a partida dos outros.</p>
         </details>
@@ -324,11 +477,11 @@
         </details>
         <details>
           <summary>Por que o arquivo baixado do PVPRP tem códigos estranhos no nome? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
-          <p>O PVPRP não libera o download direto para outros sites (sem cabeçalho CORS), então o navegador salva o <code>.zip</code> com o nome original do servidor, que traz códigos de cor do Minecraft (§), espaços e sinais como <code>!</code>. O arquivo é o mesmo <code>.zip</code> oficial e funciona normalmente no 1.8.9 — se quiser, renomeie depois. O instalador automático já salva todas as texturas com nomes limpos.</p>
+          <p>O PVPRP não libera o download direto para outros sites (sem cabeçalho CORS), então o navegador salva o <code>.zip</code> com o nome original do servidor, que traz códigos de cor do Minecraft (§), espaços e sinais como <code>!</code>. O arquivo é o mesmo <code>.zip</code> oficial e funciona normalmente no 1.8.9 — se quiser, renomeie depois. O instalador automático já salva a textura sorteada com nome limpo.</p>
         </details>
         <details>
           <summary>Como instalar as texturas? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
-          <p>Baixe o arquivo <code>.zip</code> e coloque em <code>%APPDATA%\.minecraft\resourcepacks</code> sem descompactar (o instalador automático já faz isso). No jogo, abra <b>Opções → Pacotes de recursos</b>, passe o pacote para a coluna da direita e clique em <b>Concluído</b>. Pacotes com céu personalizado, CTM ou desfoque de movimento pedem o <b>OptiFine</b>. As texturas 8x ajudam a ganhar FPS; as 32x têm mais detalhes e pesam mais.</p>
+          <p>Baixe o arquivo <code>.zip</code> e coloque em <code>%APPDATA%\.minecraft\resourcepacks</code> sem descompactar (o instalador automático baixa 1 textura sorteada e já faz isso; o analisador também pode sortear 1 textura para você). No jogo, abra <b>Opções → Pacotes de recursos</b>, passe o pacote para a coluna da direita e clique em <b>Concluído</b>. Pacotes com céu personalizado, CTM ou desfoque de movimento pedem o <b>OptiFine</b>. As texturas 8x ajudam a ganhar FPS; as 32x têm mais detalhes e pesam mais.</p>
         </details>
         <details>
           <summary>Qual versão do Minecraft e do Java eu preciso? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
@@ -340,7 +493,7 @@
         </details>
         <details>
           <summary>Posso usar só alguns mods? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
-          <p>Sim. Baixe apenas o que quiser pelos cards. Só lembre das dependências: <b>bspkrsCore</b> para ArmorStatusHUD, StatusEffectHUD e DirectionHUD, e <b>LunatriusCore</b> para o Schematica. Mods marcados como <b>Alternativa</b> fazem a mesma coisa que outro do pacote — escolha um dos dois. O instalador automático baixa todos os 102 itens com download direto de uma vez (cerca de 640 MB, a maior parte em texturas 32x); se a conexão for limitada, baixe só os cards que quiser.</p>
+          <p>Sim. Baixe apenas o que quiser pelos cards. Só lembre das dependências: <b>bspkrsCore</b> para ArmorStatusHUD, StatusEffectHUD e DirectionHUD, e <b>LunatriusCore</b> para o Schematica. Mods marcados como <b>Alternativa</b> fazem a mesma coisa que outro do pacote — escolha um dos dois. O instalador automático baixa os 70 mods com download direto + 1 textura sorteada entre as 32 (cerca de 105 MB em média); se a conexão for limitada, use o <a href="#analise" style="color:var(--ciano)">analisador</a> para baixar só os mods que faltam ou baixe só os cards que quiser.</p>
         </details>
       </div>
     </div>
@@ -362,6 +515,7 @@
     <div class="rodape-col">
       <h4>Site</h4>
       <a href="#mods">Catálogo de mods</a>
+      <a href="#analise">Análise do PC</a>
       <a href="#instalacao">Como instalar</a>
       <a href="#faq">Perguntas frequentes</a>
     </div>
@@ -385,8 +539,8 @@
   <div class="modal-caixa">
     <button class="modal-fechar" type="button" data-fechar-modal aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
     <span class="sobre">Instalador automático</span>
-    <h2 id="modalTitulo">Baixar todos os mods e texturas</h2>
-    <p class="modal-sub">O script baixa os <b id="modalMods">70</b> mods para <code>%APPDATA%\.minecraft\mods</code>, as <b id="modalTexturas">32</b> texturas (8x, 16x e 32x) para <code>%APPDATA%\.minecraft\resourcepacks</code> e mostra no final os <b id="modalManuais">21</b> itens que precisam ser baixados manualmente (mods e texturas).</p>
+    <h2 id="modalTitulo">Baixar todos os mods + 1 textura sorteada</h2>
+    <p class="modal-sub">O script baixa os <b id="modalMods">70</b> mods para <code>%APPDATA%\.minecraft\mods</code>, sorteia <b id="modalTexturas">1</b> textura entre as 32 com download direto (8x, 16x e 32x) para <code>%APPDATA%\.minecraft\resourcepacks</code> e mostra no final os <b id="modalManuais">21</b> itens que precisam ser baixados manualmente (mods e texturas).</p>
 
     <div class="modal-acoes">
       <button class="btn btn-primario" type="button" id="btnBaixarPs1">
@@ -404,8 +558,8 @@
 
     <div class="modal-secoes">
       <div>
-        <h3><svg class="ic"><use href="#i-check"/></svg> Download direto (<span id="modalListaDiretos">102</span>)</h3>
-        <p class="modal-obs">Modrinth, CurseForge CDN, GitHub e PVPRP. Os mods vão para <code>mods</code> e as texturas <code>.zip</code> para <code>resourcepacks</code>; o script não sobrescreve arquivos que já existem e salva as texturas do PVPRP com nomes limpos. O download completo tem cerca de 640 MB.</p>
+        <h3><svg class="ic"><use href="#i-check"/></svg> Fontes com download direto (<span id="modalListaDiretos">102</span>)</h3>
+        <p class="modal-obs">O instalador baixa os 70 mods e sorteia 1 das 32 texturas diretas — cerca de 105 MB em média (a maior parte em texturas 32x). A lista abaixo mostra todas as fontes diretas do catálogo (Modrinth, CurseForge CDN, GitHub e PVPRP). Os mods vão para <code>mods</code> e a textura <code>.zip</code> para <code>resourcepacks</code>; o script não sobrescreve arquivos que já existem e salva a textura do PVPRP com nome limpo. Para escolher outra textura, use os cards da categoria <b>Texturas PvP</b>.</p>
         <ul class="modal-lista modal-lista-texturas" id="modalListaTexturas"></ul>
       </div>
       <div>
@@ -420,7 +574,7 @@
 
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
 
-<script src="js/dados.js?v=20261220c"></script>
-<script src="js/app.js?v=20261220c"></script>
+<script src="js/dados.js?v=20261220d"></script>
+<script src="js/app.js?v=20261220d"></script>
 </body>
 </html>

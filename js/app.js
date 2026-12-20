@@ -105,10 +105,11 @@
     const set = (id, valor) => { const el = document.getElementById(id); if (el) el.textContent = valor; };
     set('statTotal', total); set('statDiretos', diretos); set('statCategorias', CATS.length);
     set('statModsHero', mods); set('statTexturasHero', texturas);
-    set('instDiretos', diretos); set('instMods', modsDiretos); set('instTexturas', texturasDiretas);
-    set('passoMods', modsDiretos); set('passoTexturas', texturasDiretas);
-    set('modalDiretos', diretos); set('modalMods', modsDiretos); set('modalTexturas', texturasDiretas); set('modalManuais', manuais);
+    set('instDiretos', diretos); set('instMods', modsDiretos); set('instTexturas', 1);
+    set('passoMods', modsDiretos); set('passoTexturas', 1);
+    set('modalDiretos', diretos); set('modalMods', modsDiretos); set('modalTexturas', 1); set('modalManuais', manuais);
     set('modalListaDiretos', diretos); set('modalListaManuais', manuais);
+    set('analiseMods', mods); set('analiseTexturas', texturas); set('analiseModsDiretos', modsDiretos); set('analiseTexturasDiretas', texturasDiretas);
     set('rodapeGerado', `Catálogo atualizado em ${fmtData(META.geradoEm)}`);
     set('modalData', fmtData(META.geradoEm));
     set('ano', new Date().getFullYear());
@@ -393,13 +394,15 @@
   function gerarPs1() {
     const diretos = listaDiretos();
     const modsDiretos = diretos.filter((m) => !ehTextura(m));
-    const texturas = diretos.filter(ehTextura);
+    const texturasDiretas = diretos.filter(ehTextura);
+    const texturaSorteada = texturasDiretas[Math.floor(Math.random() * texturasDiretas.length)];
     const manuais = listaManuais();
     const linhas = [];
     linhas.push('# ============================================================================');
-    linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador automatico de mods e texturas`);
+    linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador automatico de mods + 1 textura sorteada`);
     linhas.push(`# Gerado em ${fmtData(META.geradoEm)} pelo site ${META.nome || 'NOVA'} ${META.versao || '1.8.9'}`);
-    linhas.push(`# ${modsDiretos.length} mods vao para .minecraft\\mods | ${texturas.length} texturas (8x, 16x e 32x) vao para .minecraft\\resourcepacks`);
+    linhas.push(`# ${modsDiretos.length} mods vao para .minecraft\\mods | 1 textura sorteada (entre ${texturasDiretas.length}: 8x, 16x e 32x) vai para .minecraft\\resourcepacks`);
+    linhas.push(`# Textura sorteada: ${texturaSorteada.nome} (${texturaSorteada.arquivo})`);
     linhas.push(`# ${manuais.length} itens (mods e texturas) abrem pagina para baixar (lista no final)`);
     linhas.push('# Como usar: clique com o botao direito neste arquivo > Executar com PowerShell');
     linhas.push('# ============================================================================');
@@ -413,10 +416,18 @@
     linhas.push('if (-not (Test-Path -LiteralPath $destino)) { New-Item -ItemType Directory -Path $destino -Force | Out-Null }');
     linhas.push('if (-not (Test-Path -LiteralPath $destinoRp)) { New-Item -ItemType Directory -Path $destinoRp -Force | Out-Null }');
     linhas.push('');
+    // WebClient: o Invoke-WebRequest -OutFile do PowerShell 5.1 falha com "[" e "]" no nome do arquivo.
+    linhas.push('function Save-Arquivo([string]$url, [string]$caminho) {');
+    linhas.push('  $wc = New-Object System.Net.WebClient');
+    linhas.push("  $wc.Headers.Add('User-Agent', 'NOVA-189-Installer/1.0')");
+    linhas.push('  try { $wc.DownloadFile($url, $caminho) } finally { $wc.Dispose() }');
+    linhas.push('}');
+    linhas.push('');
     linhas.push('Write-Host ""');
-    linhas.push(`Write-Host "${(META.nome || 'NOVA')} ${META.versao || '1.8.9'} - instalador de mods e texturas" -ForegroundColor Green`);
+    linhas.push(`Write-Host "${(META.nome || 'NOVA')} ${META.versao || '1.8.9'} - instalador de mods + 1 textura sorteada" -ForegroundColor Green`);
     linhas.push('Write-Host "Mods:     $destino"');
     linhas.push('Write-Host "Texturas: $destinoRp"');
+    linhas.push('Write-Host ' + ps('Textura sorteada: ' + texturaSorteada.nome) + ' -ForegroundColor Magenta');
     linhas.push('Write-Host ""');
     linhas.push('');
     linhas.push('$itens = @(');
@@ -426,11 +437,12 @@
       const arquivo = m.arquivo || (m.slug ? m.slug + '.jar' : m.id + '.jar');
       itensPs.push(`  @{ nome = ${ps(m.nome)}; arquivo = ${ps(arquivo)}; url = ${ps(url)}; pasta = 'mods' }`);
     });
-    texturas.forEach((m) => {
+    {
+      const m = texturaSorteada;
       const url = m.downloadUrl || '';
       const arquivo = m.arquivo || (m.slug ? m.slug + '.zip' : m.id + '.zip');
       itensPs.push(`  @{ nome = ${ps(m.nome)}; arquivo = ${ps(arquivo)}; url = ${ps(url)}; pasta = 'resourcepacks' }`);
-    });
+    }
     linhas.push(itensPs.join(',\r\n'));
     linhas.push(')');
     linhas.push('');
@@ -445,7 +457,7 @@
     linhas.push('  }');
     linhas.push('  try {');
     linhas.push('    Write-Host ("[baixando]  " + $item.nome + " ...") -ForegroundColor Cyan');
-    linhas.push("    Invoke-WebRequest -Uri $item.url -OutFile $caminho -UseBasicParsing -Headers @{ 'User-Agent' = 'NOVA-189-Installer/1.0' }");
+    linhas.push('    Save-Arquivo $item.url $caminho');
     linhas.push("    if ((Get-Item -LiteralPath $caminho).Length -lt 1000) { throw 'arquivo muito pequeno' }");
     linhas.push('    $ok++');
     linhas.push('  } catch {');
@@ -474,19 +486,450 @@
     linhas.push('Write-Host "Pronto! Abra o perfil Forge 1.8.9 no launcher. Pressione Enter para sair."');
     linhas.push('[void](Read-Host)');
     linhas.push('');
-    return '\uFEFF' + linhas.join('\r\n');
+    return { texto: '\uFEFF' + linhas.join('\r\n'), textura: texturaSorteada };
   }
 
   function baixarInstalador() {
-    const texto = gerarPs1();
+    const { texto, textura } = gerarPs1();
     const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     dispararDownload(url, 'instalar-mods-nova-1.8.9.ps1');
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    toast('Instalador gerado: instalar-mods-nova-1.8.9.ps1');
+    toast(`Instalador gerado: 70 mods + textura ${textura.nome} (sorteada)`);
   }
 
   const COMANDO_PS1 = 'powershell -ExecutionPolicy Bypass -File .\\instalar-mods-nova-1.8.9.ps1';
+
+  // ------------------------------------------------------------------ análise do PC (.ps1)
+  const RESOLUCAO_RE = /(?<![0-9])(?:8|16|32|64|128|256|512)x(?![0-9a-z])/gi;
+
+  const normalizarChave = (s) => normalizar(s)
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(RESOLUCAO_RE, ' ')
+    .replace(/[^a-z0-9]/g, '');
+
+  const chaveDoArquivoDeMod = (m) => {
+    if (!m || !m.arquivo) return '';
+    let base = String(m.arquivo).replace(/\.(jar|zip)$/i, '');
+    base = base.replace(/\[[^\]]*\]/g, ' ').replace(RESOLUCAO_RE, ' ');
+    base = normalizar(base).replace(/^\d+(?:[._]\d+)+[._\-]*/, '');
+    const tokens = base.match(/[a-z0-9]+/g) || [];
+    let chave = '';
+    for (const tk of tokens) {
+      if (/^[a-z]+$/.test(tk)) chave += tk; else break;
+    }
+    return chave || normalizarChave(base);
+  };
+
+  // Chaves dos mods que abrem página (sem arquivo no catálogo) e apelidos de nomes alternativos.
+  const CHAVES_MOD = {
+    optifine: ['optifine'], fastcraft: ['fastcraft'], memoryfix: ['memoryfix'], hitdelayfix: ['hitdelayfix'],
+    torohealth: ['torohealth'], pingtag: ['pingtag'], 'powns-coords-hud': ['powns'], oldanimationsmod: ['oldanimations'],
+    nickhider: ['nickhider'], blockoverlay: ['blockoverlay'], notenoughitems: ['notenoughitems'], hwyla: ['hwyla'],
+    betterdrop: ['betterdrop'], fastrecraft: ['fastrecraft'], 'fyus-waypoints': ['fyus'], 'sound-filters': ['soundfilters'],
+    '5zig': ['5zig'], fastchat: ['fastchat'],
+  };
+  const CHAVES_EXTRAS = {
+    armorstatushud: ['armorstatushud'], statuseffecthud: ['statuseffecthud'], directionhud: ['directionhud'],
+    bspkrscore: ['bspkrscore'], statsify: ['statsify'], texfix: ['texfix'], voxelmap: ['voxelmap'],
+    minecraftcapes: ['minecraftcapes'], ctjs: ['chattriggers'], tcpnodelaymod: ['tcpnodelay'],
+    'autogg-reimagined': ['autogg'],
+  };
+  const CHAVES_OVERRIDE = {
+    'schematica-reloaded': ['schematicamc', 'schematicareloaded'],
+  };
+
+  const chavesDoMod = (m) => {
+    if (CHAVES_MOD[m.id]) return CHAVES_MOD[m.id].slice();
+    if (CHAVES_OVERRIDE[m.id]) return CHAVES_OVERRIDE[m.id].slice();
+    const lista = [];
+    const base = chaveDoArquivoDeMod(m);
+    if (base) lista.push(base);
+    (CHAVES_EXTRAS[m.id] || []).forEach((k) => { if (!lista.includes(k)) lista.push(k); });
+    return lista;
+  };
+
+  const chaveDaTextura = (t) => {
+    const nome = t.arquivo || (t.nome + '.zip');
+    return normalizarChave(String(nome).replace(/\.(zip|jar)$/i, ''));
+  };
+
+  const ordemCategoria = (id) => { const i = CATS.findIndex((c) => c.id === id); return i < 0 ? 99 : i; };
+
+  function gerarAnalisePs1() {
+    const mods = MODS.filter((m) => !ehTextura(m)).slice()
+      .sort((a, b) => ordemCategoria(a.cat) - ordemCategoria(b.cat));
+    const texturas = listaTexturas();
+    const modsDiretos = mods.filter(temDownloadDireto);
+    const linhas = [];
+    linhas.push('# ============================================================================');
+    linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - analisador do PC e instalador dos mods recomendados`);
+    linhas.push(`# Gerado em ${fmtData(META.geradoEm)} pelo site ${META.nome || 'NOVA'} ${META.versao || '1.8.9'}`);
+    linhas.push(`# Le o PC localmente e mostra os nomes dos ${mods.length} mods recomendados pelo site (instalados x faltando).`);
+    linhas.push(`# Se voce responder S, baixa os mods recomendados que faltam (${modsDiretos.length} com download direto) + 1 textura aleatoria.`);
+    linhas.push('# Nada e enviado para a internet; a rede so e usada se voce responder S.');
+    linhas.push('# Como usar: clique com o botao direito neste arquivo > Executar com PowerShell');
+    linhas.push('# ============================================================================');
+    linhas.push('');
+
+    const linhasMods = mods.map((m) => {
+      const direto = temDownloadDireto(m);
+      const url = direto ? (m.downloadUrl || '') : (m.url || '');
+      const arquivo = direto ? (m.arquivo || (m.slug ? m.slug + '.jar' : m.id + '.jar')) : '';
+      const chaves = chavesDoMod(m);
+      const deps = Array.isArray(m.deps) ? m.deps : [];
+      return `  @{ id = ${ps(m.id)}; nome = ${ps(m.nome)}; cat = ${ps(m.cat)}; papel = ${ps(m.papel || 'principal')}; direto = ${direto ? '$true' : '$false'}; chaves = @(${chaves.map(ps).join(', ')}); arquivo = ${ps(arquivo)}; url = ${ps(url)}; deps = @(${deps.map(ps).join(', ')}) }`;
+    });
+    const linhasTex = texturas.map((t) => {
+      const direto = temDownloadDireto(t);
+      const url = direto ? (t.downloadUrl || '') : (t.url || '');
+      const arquivo = direto ? (t.arquivo || (t.slug ? t.slug + '.zip' : t.id + '.zip')) : '';
+      return `  @{ nome = ${ps(t.nome)}; chaves = @(${ps(chaveDaTextura(t))}); direto = ${direto ? '$true' : '$false'}; arquivo = ${ps(arquivo)}; url = ${ps(url)}; fonte = ${ps(t.fonteNome || '')}; res = ${ps(t.res || '')} }`;
+    });
+
+    const corpo = String.raw`$ErrorActionPreference = 'Continue'
+$ProgressPreference = 'SilentlyContinue'
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
+
+$mcDir = Join-Path $env:APPDATA '.minecraft'
+$modsDir = Join-Path $mcDir 'mods'
+$rpDir = Join-Path $mcDir 'resourcepacks'
+
+$nomesCat = @{
+  desempenho = 'Desempenho'
+  pvp = 'PvP & HUD'
+  hypixel = 'Bedwars & Skywars'
+  survival = 'Survival & QoL'
+  visual = 'Visual & Audio'
+}
+
+function Write-Titulo([string]$texto) {
+  Write-Host ""
+  Write-Host ("=" * 64) -ForegroundColor DarkGray
+  Write-Host ("  " + $texto) -ForegroundColor Cyan
+  Write-Host ("=" * 64) -ForegroundColor DarkGray
+}
+
+function Write-Secao([string]$texto) {
+  Write-Host ""
+  Write-Host ("[" + $texto + "]") -ForegroundColor Green
+}
+
+function Save-Arquivo([string]$url, [string]$caminho) {
+  $wc = New-Object System.Net.WebClient
+  $wc.Headers.Add('User-Agent', 'NOVA-189-Analise/1.0')
+  try { $wc.DownloadFile($url, $caminho) } finally { $wc.Dispose() }
+}
+
+function Get-CimSeguro([string]$classe) {
+  try { return @(Get-CimInstance -ClassName $classe -ErrorAction Stop) } catch { }
+  try { return @(Get-WmiObject -Class $classe -ErrorAction Stop) } catch { }
+  return @()
+}
+
+$script:Sep = [string][char]0x00A7
+
+function Get-Chave([string]$texto) {
+  if ([string]::IsNullOrWhiteSpace($texto)) { return '' }
+  $t = $texto.ToLowerInvariant()
+  $t = [regex]::Replace($t, [regex]::Escape($script:Sep) + '.', ' ')
+  $t = [regex]::Replace($t, '^\d+(?:[._]\d+)+[._\-]*', '')
+  $t = [regex]::Replace($t, '\[[^\]]*\]', ' ')
+  $t = [regex]::Replace($t, '(?<![0-9])(?:8|16|32|64|128|256|512)x(?![0-9a-z])', ' ')
+  $t = [regex]::Replace($t, '[^a-z0-9]', '')
+  return $t
+}
+
+function Find-Match($itens, [string]$arquivo) {
+  $n = Get-Chave ([System.IO.Path]::GetFileNameWithoutExtension($arquivo))
+  if (-not $n) { return $null }
+  $melhor = $null
+  $melhorScore = 0
+  foreach ($item in $itens) {
+    foreach ($k in @($item.chaves)) {
+      $k = [string]$k
+      if (-not $k) { continue }
+      $score = 0
+      if ($n -eq $k) { $score = 1000 + $k.Length }
+      elseif ($k.Length -ge 3 -and $n.StartsWith($k)) { $score = 200 + $k.Length }
+      elseif ($k.Length -ge 8 -and $k.StartsWith($n)) { $score = 100 + $n.Length }
+      if ($score -gt $melhorScore) { $melhorScore = $score; $melhor = $item }
+    }
+  }
+  return $melhor
+}
+
+Write-Titulo "NOVA 1.8.9 - ANALISE DO SEU PC"
+
+Write-Secao "1/4 Computador"
+$os = @(Get-CimSeguro 'Win32_OperatingSystem') | Select-Object -First 1
+$cpu = @(Get-CimSeguro 'Win32_Processor') | Select-Object -First 1
+$gpus = @(Get-CimSeguro 'Win32_VideoController')
+
+$sistema = 'Windows'
+$ramGB = 0
+if ($os) {
+  $sistema = ([string]$os.Caption).Trim()
+  if ($os.OSArchitecture) { $sistema = $sistema + ' (' + [string]$os.OSArchitecture + ')' }
+  try { $ramGB = [math]::Round(([double]$os.TotalVisibleMemorySize / 1048576), 1) } catch { $ramGB = 0 }
+}
+Write-Host ("  Sistema:  " + $sistema)
+if ($ramGB -gt 0) { Write-Host ("  RAM:      " + $ramGB + " GB") } else { Write-Host "  RAM:      nao foi possivel ler" }
+if ($cpu -and $cpu.Name) { Write-Host ("  CPU:      " + ([string]$cpu.Name).Trim()) } else { Write-Host "  CPU:      nao foi possivel ler" }
+$nomesGpu = @()
+foreach ($g in $gpus) { if ($g.Name) { $nomesGpu += ([string]$g.Name).Trim() } }
+if ($nomesGpu.Count -gt 0) { Write-Host ("  GPU:      " + ($nomesGpu -join ', ')) } else { Write-Host "  GPU:      nao foi possivel ler" }
+
+$javaExe = $null
+$cmdJava = Get-Command java -ErrorAction SilentlyContinue
+if ($cmdJava) { $javaExe = $cmdJava.Source }
+if (-not $javaExe) {
+  $bases = @()
+  if ($env:ProgramFiles) { $bases += (Join-Path $env:ProgramFiles 'Java') }
+  $pf86 = [Environment]::GetEnvironmentVariable('ProgramFiles(x86)')
+  if ($pf86) { $bases += (Join-Path $pf86 'Java') }
+  foreach ($base in $bases) {
+    if (-not (Test-Path -LiteralPath $base)) { continue }
+    $cands = @(Get-ChildItem -LiteralPath $base -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(jre|jdk)1\.8' } | Sort-Object Name -Descending)
+    foreach ($c in $cands) {
+      $p = Join-Path $c.FullName 'bin\java.exe'
+      if (Test-Path -LiteralPath $p) { $javaExe = $p; break }
+    }
+    if ($javaExe) { break }
+  }
+}
+$javaInfo = ''
+$javaOk = $false
+if ($javaExe) {
+  try {
+    $saidaJava = @(& $javaExe -version 2>&1 | ForEach-Object { $_.ToString() })
+    if ($saidaJava.Count -gt 0) { $javaInfo = ([string]$saidaJava[0]).Trim() }
+    if ($javaInfo -match '1\.8\.') { $javaOk = $true }
+  } catch { }
+}
+if ($javaInfo) {
+  $javaTag = ' (recomendado: Java 8)'
+  if ($javaOk) { $javaTag = ' (Java 8 - ok)' }
+  Write-Host ("  Java:     " + $javaInfo + $javaTag)
+} else {
+  Write-Host "  Java:     nao encontrado no PATH (instale o Java 8)" -ForegroundColor Yellow
+}
+
+Write-Secao "2/4 Minecraft"
+$mcExiste = Test-Path -LiteralPath $mcDir
+if ($mcExiste) { Write-Host ("  Pasta:    " + $mcDir + " (encontrada)") } else { Write-Host ("  Pasta:    " + $mcDir + " (nao encontrada)") -ForegroundColor Yellow }
+
+$forge = @()
+$versionsDir = Join-Path $mcDir 'versions'
+if (Test-Path -LiteralPath $versionsDir) {
+  $forge = @(Get-ChildItem -LiteralPath $versionsDir -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '1\.8\.9' -and $_.Name -match 'forge' } | Sort-Object Name)
+}
+if ($forge.Count -gt 0) {
+  $nomesForge = @($forge | ForEach-Object { $_.Name }) -join ', '
+  Write-Host ("  Forge:    " + $nomesForge + " (encontrado)") -ForegroundColor Green
+} else {
+  Write-Host "  Forge:    1.8.9 nao encontrado em .minecraft\versions (instale o Forge 1.8.9)" -ForegroundColor Yellow
+}
+
+$arquivosMods = @()
+if (Test-Path -LiteralPath $modsDir) {
+  $arquivosMods = @(Get-ChildItem -LiteralPath $modsDir -Filter '*.jar' -File -ErrorAction SilentlyContinue | Sort-Object Name)
+}
+$arquivosRp = @()
+if (Test-Path -LiteralPath $rpDir) {
+  $arquivosRp = @(Get-ChildItem -LiteralPath $rpDir -Filter '*.zip' -File -ErrorAction SilentlyContinue | Sort-Object Name)
+}
+Write-Host ("  Arquivos: " + $arquivosMods.Count + " mod(s) .jar em mods | " + $arquivosRp.Count + " textura(s) .zip em resourcepacks")
+
+$instalados = @{}
+$outrosMods = @()
+foreach ($arq in $arquivosMods) {
+  $achado = Find-Match $mods $arq.Name
+  if ($achado -and -not $instalados.ContainsKey($achado.nome)) { $instalados[$achado.nome] = $arq.Name } else { $outrosMods += $arq.Name }
+}
+$texInstaladas = @{}
+foreach ($arq in $arquivosRp) {
+  $achado = Find-Match $texturas $arq.Name
+  if ($achado -and -not $texInstaladas.ContainsKey($achado.nome)) { $texInstaladas[$achado.nome] = $arq.Name }
+}
+
+Write-Secao "3/4 Dependencias e dicas"
+$problemasDep = 0
+foreach ($m in $mods) {
+  if (-not $instalados.ContainsKey($m.nome)) { continue }
+  foreach ($d in @($m.deps)) {
+    $dep = $null
+    foreach ($x in $mods) { if ($x.id -eq $d) { $dep = $x; break } }
+    if ($dep -and -not $instalados.ContainsKey($dep.nome)) {
+      Write-Host ("  [!] " + $m.nome + " precisa de " + $dep.nome + ", que nao esta instalado.") -ForegroundColor Yellow
+      $problemasDep++
+    }
+  }
+}
+if ($problemasDep -eq 0) { Write-Host "  Dependencias: ok" -ForegroundColor Green }
+if ($ramGB -gt 0 -and $ramGB -lt 8) {
+  Write-Host ("  Dica: " + $ramGB + " GB de RAM - prefira texturas 8x e aloque 1 a 2 GB para o Minecraft.") -ForegroundColor Cyan
+} elseif ($ramGB -ge 16) {
+  Write-Host "  Dica: RAM otima - pode usar texturas 16x e 32x e alocar 3 a 4 GB para o Minecraft." -ForegroundColor Cyan
+} elseif ($ramGB -ge 8) {
+  Write-Host "  Dica: RAM boa para 16x - aloque 2 a 3 GB para o Minecraft; 32x funciona, mas pesa mais." -ForegroundColor Cyan
+}
+if (-not $javaOk) { Write-Host "  Dica: instale o Java 8 para o Forge 1.8.9 funcionar." -ForegroundColor Yellow }
+if ($forge.Count -eq 0) { Write-Host "  Dica: instale o Forge 1.8.9: https://files.minecraftforge.net/net/minecraftforge/forge/index_1.8.9.html" -ForegroundColor Yellow }
+
+Write-Secao "4/4 Mods recomendados pelo site NOVA 1.8.9"
+$faltam = @($mods | Where-Object { -not $instalados.ContainsKey($_.nome) })
+$faltamDiretos = @($faltam | Where-Object { $_.direto })
+$faltamManuais = @($faltam | Where-Object { -not $_.direto })
+$jaTenho = $mods.Count - $faltam.Count
+
+Write-Host ""
+Write-Host ("  Ja instalados no seu PC (" + $jaTenho + " de " + $mods.Count + "):") -ForegroundColor Green
+if ($jaTenho -eq 0) { Write-Host "    (nenhum mod do site instalado ainda)" -ForegroundColor DarkGray }
+foreach ($m in $mods) {
+  if ($instalados.ContainsKey($m.nome)) { Write-Host ("    [OK] " + $m.nome) -ForegroundColor Green }
+}
+
+Write-Host ""
+Write-Host ("  Faltando (" + $faltam.Count + " de " + $mods.Count + "):") -ForegroundColor Yellow
+$catAtual = ''
+foreach ($m in $faltam) {
+  if ($m.cat -ne $catAtual) {
+    $catAtual = $m.cat
+    $rotulo = $catAtual
+    if ($nomesCat.ContainsKey($catAtual)) { $rotulo = $nomesCat[$catAtual] }
+    Write-Host ("    " + $rotulo + ":") -ForegroundColor Cyan
+  }
+  $tag = 'abre pagina para baixar'
+  if ($m.direto) { $tag = 'download direto' }
+  if ($m.papel -eq 'alternativa') { $tag = 'alternativa, ' + $tag }
+  if ($m.papel -eq 'dependencia') { $tag = 'dependencia, ' + $tag }
+  if ($m.papel -eq 'opcional') { $tag = 'opcional, ' + $tag }
+  Write-Host ("      - " + $m.nome + " (" + $tag + ")")
+}
+
+Write-Host ""
+Write-Host ("  Texturas instaladas (" + $texInstaladas.Count + " de " + $texturas.Count + "):") -ForegroundColor Green
+if ($texInstaladas.Count -eq 0) { Write-Host "    (nenhuma textura do site instalada ainda)" -ForegroundColor DarkGray }
+foreach ($t in $texturas) {
+  if ($texInstaladas.ContainsKey($t.nome)) { Write-Host ("    [OK] " + $t.nome) -ForegroundColor Green }
+}
+$texFaltam = $texturas.Count - $texInstaladas.Count
+if ($texFaltam -gt 0) { Write-Host ("    Faltam " + $texFaltam + " texturas do site (voce pode baixar 1 textura aleatoria no final).") -ForegroundColor DarkGray }
+
+Write-Titulo "RESULTADO DA ANALISE"
+Write-Host ("  Voce ja tem " + $jaTenho + " dos " + $mods.Count + " mods recomendados pelo site.") -ForegroundColor Green
+Write-Host ("  Faltam " + $faltam.Count + ": " + $faltamDiretos.Count + " com download direto e " + $faltamManuais.Count + " que abrem pagina para baixar.")
+if ($outrosMods.Count -gt 0) {
+  Write-Host ("  Outros .jar na pasta mods (fora do site ou versao repetida): " + $outrosMods.Count) -ForegroundColor DarkGray
+  $limite = [Math]::Min($outrosMods.Count, 8)
+  for ($i = 0; $i -lt $limite; $i++) { Write-Host ("    - " + $outrosMods[$i]) -ForegroundColor DarkGray }
+  if ($outrosMods.Count -gt $limite) { Write-Host "    ..." -ForegroundColor DarkGray }
+}
+
+if ($faltamDiretos.Count -gt 0) {
+  $pergunta = "Deseja instalar agora os " + $faltamDiretos.Count + " mods recomendados que faltam + 1 textura aleatoria? (S/N)"
+} else {
+  $pergunta = "Voce ja tem todos os mods recomendados com download direto. Deseja baixar 1 textura aleatoria para usar? (S/N)"
+}
+Write-Host ""
+Write-Host ($pergunta + " ") -NoNewline -ForegroundColor Cyan
+$resposta = ''
+try { $resposta = [string](Read-Host) } catch { $resposta = 'N' }
+
+if ($resposta -match '^(?i:s|sim|y|yes)') {
+  Write-Host ""
+  Write-Host "Instalando os mods que faltam e 1 textura aleatoria..." -ForegroundColor Cyan
+  foreach ($dir in @($mcDir, $modsDir, $rpDir)) {
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+  }
+  $ok = 0; $pulados = 0; $falhas = @()
+  foreach ($m in $faltamDiretos) {
+    $caminho = Join-Path $modsDir $m.arquivo
+    if (Test-Path -LiteralPath $caminho) {
+      Write-Host ("[ja existe] " + $m.nome + " -> " + $m.arquivo) -ForegroundColor DarkGray
+      $pulados++
+      continue
+    }
+    try {
+      Write-Host ("[baixando]  " + $m.nome + " ...") -ForegroundColor Cyan
+      Save-Arquivo $m.url $caminho
+      if ((Get-Item -LiteralPath $caminho).Length -lt 1000) { throw 'arquivo muito pequeno' }
+      $ok++
+    } catch {
+      if (Test-Path -LiteralPath $caminho) { Remove-Item -LiteralPath $caminho -Force -ErrorAction SilentlyContinue }
+      Write-Host ("[falhou]    " + $m.nome + " - " + $_.Exception.Message) -ForegroundColor Red
+      $falhas += $m
+    }
+  }
+  $texDisponiveis = @($texturas | Where-Object { $_.direto -and -not $texInstaladas.ContainsKey($_.nome) })
+  if ($texDisponiveis.Count -eq 0) { $texDisponiveis = @($texturas | Where-Object { $_.direto }) }
+  $texSorteada = $texDisponiveis | Get-Random
+  if ($texSorteada) {
+    $caminhoTex = Join-Path $rpDir $texSorteada.arquivo
+    if (Test-Path -LiteralPath $caminhoTex) {
+      Write-Host ("[ja existe] textura " + $texSorteada.nome + " -> " + $texSorteada.arquivo) -ForegroundColor DarkGray
+      $pulados++
+    } else {
+      try {
+        Write-Host ("[textura]   " + $texSorteada.nome + " (" + $texSorteada.res + ") ...") -ForegroundColor Magenta
+        Save-Arquivo $texSorteada.url $caminhoTex
+        if ((Get-Item -LiteralPath $caminhoTex).Length -lt 1000) { throw 'arquivo muito pequeno' }
+        $ok++
+        Write-Host ("[ok] Textura sorteada para voce: " + $texSorteada.nome + " -> " + $caminhoTex) -ForegroundColor Green
+      } catch {
+        if (Test-Path -LiteralPath $caminhoTex) { Remove-Item -LiteralPath $caminhoTex -Force -ErrorAction SilentlyContinue }
+        Write-Host ("[falhou]    textura " + $texSorteada.nome + " - " + $_.Exception.Message) -ForegroundColor Red
+        $falhas += $texSorteada
+      }
+    }
+  }
+  Write-Host ""
+  Write-Host ("Concluido: " + $ok + " baixados, " + $pulados + " ja existiam, " + $falhas.Count + " falhas.") -ForegroundColor Green
+  if ($falhas.Count -gt 0) { Write-Host "Rode o analisador de novo para tentar baixar os que falharam." -ForegroundColor Yellow }
+  if ($texSorteada) { Write-Host ("Ative a textura " + $texSorteada.nome + " em Opcoes > Pacotes de recursos no jogo.") -ForegroundColor Green }
+} else {
+  Write-Host ""
+  Write-Host "Tudo bem! Nenhum arquivo foi baixado." -ForegroundColor DarkGray
+}
+
+if ($faltamManuais.Count -gt 0) {
+  Write-Host ""
+  Write-Host "Mods recomendados que abrem pagina para baixar manualmente:" -ForegroundColor Yellow
+  foreach ($m in $faltamManuais) { Write-Host ("  - " + $m.nome + ": " + $m.url) }
+}
+$texManuais = @($texturas | Where-Object { (-not $_.direto) -and (-not $texInstaladas.ContainsKey($_.nome)) })
+if ($texManuais.Count -gt 0) {
+  Write-Host ""
+  Write-Host "Texturas que abrem pagina para baixar manualmente:" -ForegroundColor Yellow
+  foreach ($t in $texManuais) { Write-Host ("  - " + $t.nome + " (" + $t.res + "): " + $t.url) }
+}
+Write-Host ""
+Write-Host "Pronto! Abra o perfil Forge 1.8.9 no launcher. Pressione Enter para sair."
+try { [void](Read-Host) } catch { }`;
+
+    linhas.push('$mods = @(');
+    linhas.push(linhasMods.join(',\r\n'));
+    linhas.push(')');
+    linhas.push('');
+    linhas.push('$texturas = @(');
+    linhas.push(linhasTex.join(',\r\n'));
+    linhas.push(')');
+    linhas.push('');
+    linhas.push(corpo);
+    return '\uFEFF' + linhas.join('\r\n').replace(/\r?\n/g, '\r\n');
+  }
+
+  function baixarAnalisador() {
+    const texto = gerarAnalisePs1();
+    const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    dispararDownload(url, 'analisar-pc-nova-1.8.9.ps1');
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    toast('Analisador gerado: analisar-pc-nova-1.8.9.ps1');
+  }
+
+  const COMANDO_ANALISE_PS1 = 'powershell -ExecutionPolicy Bypass -File .\\analisar-pc-nova-1.8.9.ps1';
 
   // ------------------------------------------------------------------ modal
   function abrirModal() {
@@ -601,6 +1044,16 @@
       btnCmd.addEventListener('click', async () => {
         const ok = await copiarTexto(COMANDO_PS1);
         toast(ok ? 'Comando copiado!' : 'Não deu para copiar. Selecione o comando manualmente.', ok ? 'ok' : 'erro');
+      });
+    }
+
+    // análise do PC
+    $$('[data-baixar-analise]').forEach((b) => b.addEventListener('click', baixarAnalisador));
+    const btnCmdAnalise = $('#btnCopiarComandoAnalise');
+    if (btnCmdAnalise) {
+      btnCmdAnalise.addEventListener('click', async () => {
+        const ok = await copiarTexto(COMANDO_ANALISE_PS1);
+        toast(ok ? 'Comando da análise copiado!' : 'Não deu para copiar. Selecione o comando manualmente.', ok ? 'ok' : 'erro');
       });
     }
 
