@@ -14,7 +14,7 @@
   const catPorId = Object.fromEntries(CATS.map((c) => [c.id, c]));
   const modPorId = Object.fromEntries(MODS.map((m) => [m.id, m]));
   const ICONE_CAT = {
-    desempenho: 'i-bolt', pvp: 'i-target', hypixel: 'i-swords', survival: 'i-pickaxe', visual: 'i-sparkles',
+    desempenho: 'i-bolt', pvp: 'i-target', hypixel: 'i-swords', survival: 'i-pickaxe', visual: 'i-sparkles', texturas: 'i-palette',
   };
 
   const $ = (sel, raiz = document) => raiz.querySelector(sel);
@@ -49,10 +49,13 @@
 
   const temDownloadDireto = (m) => Boolean(m && (m.downloadUrl || m.fonte === 'modrinth'));
 
+  const ehTextura = (m) => Boolean(m && (m.tipo === 'textura' || m.cat === 'texturas'));
   const listaDiretos = () => MODS.filter(temDownloadDireto);
   const listaManuais = () => MODS.filter((m) => !temDownloadDireto(m));
+  const listaTexturas = () => MODS.filter(ehTextura);
 
   const versaoVisivel = (m) => {
+    if (ehTextura(m)) return m && m.res ? String(m.res) : '';
     const v = m && m.versao ? String(m.versao) : '';
     if (!v) return '';
     if (['1.8', '1.8.8', '1.8.9'].includes(v)) return '';
@@ -95,9 +98,16 @@
     const total = MODS.length;
     const diretos = listaDiretos().length;
     const manuais = total - diretos;
+    const texturas = listaTexturas().length;
+    const mods = total - texturas;
+    const modsDiretos = listaDiretos().filter((m) => !ehTextura(m)).length;
+    const texturasDiretas = listaDiretos().filter(ehTextura).length;
     const set = (id, valor) => { const el = document.getElementById(id); if (el) el.textContent = valor; };
-    set('statTotal', total); set('statTotalHero', total); set('statDiretos', diretos);
-    set('instDiretos', diretos); set('modalDiretos', diretos); set('modalManuais', manuais);
+    set('statTotal', total); set('statDiretos', diretos); set('statCategorias', CATS.length);
+    set('statModsHero', mods); set('statTexturasHero', texturas);
+    set('instDiretos', diretos); set('instMods', modsDiretos); set('instTexturas', texturasDiretas);
+    set('passoMods', modsDiretos); set('passoTexturas', texturasDiretas);
+    set('modalDiretos', diretos); set('modalMods', modsDiretos); set('modalTexturas', texturasDiretas); set('modalManuais', manuais);
     set('modalListaDiretos', diretos); set('modalListaManuais', manuais);
     set('rodapeGerado', `Catálogo atualizado em ${fmtData(META.geradoEm)}`);
     set('modalData', fmtData(META.geradoEm));
@@ -115,7 +125,7 @@
         <button class="cat-card" type="button" data-cat="${esc(c.id)}" style="--cor:${esc(c.cor)}">
           <span class="cat-topo">
             <span class="cat-icone"><svg class="ic"><use href="#${icone}"/></svg></span>
-            <span class="cat-qtd">${qtd} mods</span>
+            <span class="cat-qtd">${qtd} ${c.id === 'texturas' ? 'pacotes' : 'mods'}</span>
           </span>
           <h3>${esc(c.nome)}</h3>
           <p>${esc(c.descricao)}</p>
@@ -155,7 +165,7 @@
       if (estado.soDireto && !temDownloadDireto(m)) return false;
       if (!termos.length) return true;
       const alvo = normalizar([
-        m.nome, m.desc, (m.tags || []).join(' '), m.fonteNome, m.id, m.nota, m.compat,
+        m.nome, m.desc, (m.tags || []).join(' '), m.fonteNome, m.id, m.nota, m.compat, m.autor,
       ].join(' '));
       return termos.every((t) => alvo.includes(t));
     });
@@ -185,7 +195,9 @@
       ? '<span class="badge badge-direto">Download direto</span>'
       : '<span class="badge badge-pagina">Abre página oficial</span>');
 
-    const tags = (mod.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+    const tagsLista = (mod.tags || []).slice();
+    if (mod.autor) tagsLista.unshift(`por ${mod.autor}`);
+    const tags = tagsLista.map((t) => `<span class="tag">${esc(t)}</span>`).join('');
 
     let notas = '';
     if (Array.isArray(mod.deps) && mod.deps.length) {
@@ -259,8 +271,8 @@
 
     if (contagem) {
       const filtrosAtivos = estado.busca || estado.cat !== 'todos' || estado.soDireto;
-      contagem.innerHTML = `Mostrando <b>${lista.length}</b> de <b>${MODS.length}</b> mods` +
-        (filtrosAtivos ? ' com os filtros atuais' : ' — todos os mods do pacote');
+      contagem.innerHTML = `Mostrando <b>${lista.length}</b> de <b>${MODS.length}</b> itens` +
+        (filtrosAtivos ? ' com os filtros atuais' : ' — todos os mods e texturas do pacote');
     }
 
     const temFiltro = Boolean(estado.busca || estado.cat !== 'todos' || estado.soDireto || estado.ordem !== 'destaque');
@@ -298,10 +310,26 @@
     setTimeout(() => a.remove(), 1500);
   }
 
+  async function dispararDownloadTextura(url, arquivo) {
+    // O atributo download é ignorado em URLs de outra origem; baixamos como blob para manter o nome limpo.
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const blob = await resp.blob();
+      const objUrl = URL.createObjectURL(blob);
+      dispararDownload(objUrl, arquivo);
+      setTimeout(() => URL.revokeObjectURL(objUrl), 15000);
+    } catch (_) {
+      dispararDownload(url, arquivo);
+    }
+  }
+
   async function resolverModrinth(mod) {
-    if (cacheModrinth.has(mod.slug)) return cacheModrinth.get(mod.slug);
+    const textura = ehTextura(mod);
+    const chave = (textura ? 'rp:' : 'mod:') + mod.slug;
+    if (cacheModrinth.has(chave)) return cacheModrinth.get(chave);
     const gv = encodeURIComponent(JSON.stringify(['1.8.9']));
-    const ld = encodeURIComponent(JSON.stringify(['forge']));
+    const ld = encodeURIComponent(JSON.stringify([textura ? 'minecraft' : 'forge']));
     const resp = await fetch(
       `https://api.modrinth.com/v2/project/${encodeURIComponent(mod.slug)}/version?game_versions=${gv}&loaders=${ld}`,
       { headers: { Accept: 'application/json' } },
@@ -314,8 +342,12 @@
     const arquivos = Array.isArray(v.files) ? v.files : [];
     const arq = arquivos.find((f) => f.primary) || arquivos[0];
     if (!arq || !arq.url) throw new Error('arquivo não encontrado');
-    const res = { url: arq.url, arquivo: arq.filename, versao: v.version_number || '' };
-    cacheModrinth.set(mod.slug, res);
+    const res = {
+      url: arq.url,
+      arquivo: (textura && mod.arquivo) ? mod.arquivo : arq.filename,
+      versao: v.version_number || '',
+    };
+    cacheModrinth.set(chave, res);
     return res;
   }
 
@@ -328,8 +360,9 @@
       if (mod.fonte === 'modrinth' && mod.slug) {
         try {
           const r = await resolverModrinth(mod);
-          dispararDownload(r.url, r.arquivo);
-          toast(`Baixando ${mod.nome}${r.versao ? ' v' + r.versao : ''}…`);
+          if (ehTextura(mod)) await dispararDownloadTextura(r.url, r.arquivo);
+          else dispararDownload(r.url, r.arquivo);
+          toast(`Baixando ${mod.nome}${(!ehTextura(mod) && r.versao) ? ' v' + r.versao : ''}…`);
         } catch (erro) {
           if (mod.downloadUrl) {
             dispararDownload(mod.downloadUrl, mod.arquivo);
@@ -359,38 +392,52 @@
 
   function gerarPs1() {
     const diretos = listaDiretos();
+    const modsDiretos = diretos.filter((m) => !ehTextura(m));
+    const texturas = diretos.filter(ehTextura);
     const manuais = listaManuais();
     const linhas = [];
     linhas.push('# ============================================================================');
-    linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador automatico de mods`);
+    linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador automatico de mods e texturas`);
     linhas.push(`# Gerado em ${fmtData(META.geradoEm)} pelo site ${META.nome || 'NOVA'} ${META.versao || '1.8.9'}`);
-    linhas.push(`# ${diretos.length} mods com download direto | ${manuais.length} mods abrem pagina oficial (lista no final)`);
+    linhas.push(`# ${modsDiretos.length} mods vao para .minecraft\\mods | ${texturas.length} texturas 16x vao para .minecraft\\resourcepacks`);
+    linhas.push(`# ${manuais.length} mods abrem pagina oficial (lista no final)`);
     linhas.push('# Como usar: clique com o botao direito neste arquivo > Executar com PowerShell');
     linhas.push('# ============================================================================');
     linhas.push('');
     linhas.push("$ErrorActionPreference = 'Continue'");
-    linhas.push('$ProgressPreference = \'SilentlyContinue\'');
+    linhas.push("$ProgressPreference = 'SilentlyContinue'");
     linhas.push('try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}');
     linhas.push('');
     linhas.push("$destino = Join-Path $env:APPDATA '.minecraft\\mods'");
-    linhas.push("if (-not (Test-Path -LiteralPath $destino)) { New-Item -ItemType Directory -Path $destino -Force | Out-Null }");
+    linhas.push("$destinoRp = Join-Path $env:APPDATA '.minecraft\\resourcepacks'");
+    linhas.push('if (-not (Test-Path -LiteralPath $destino)) { New-Item -ItemType Directory -Path $destino -Force | Out-Null }');
+    linhas.push('if (-not (Test-Path -LiteralPath $destinoRp)) { New-Item -ItemType Directory -Path $destinoRp -Force | Out-Null }');
     linhas.push('');
     linhas.push('Write-Host ""');
-    linhas.push(`Write-Host "${(META.nome || 'NOVA')} ${META.versao || '1.8.9'} - instalador de mods" -ForegroundColor Green`);
-    linhas.push('Write-Host "Destino: $destino"');
+    linhas.push(`Write-Host "${(META.nome || 'NOVA')} ${META.versao || '1.8.9'} - instalador de mods e texturas" -ForegroundColor Green`);
+    linhas.push('Write-Host "Mods:     $destino"');
+    linhas.push('Write-Host "Texturas: $destinoRp"');
     linhas.push('Write-Host ""');
     linhas.push('');
     linhas.push('$itens = @(');
-    diretos.forEach((m) => {
+    const itensPs = [];
+    modsDiretos.forEach((m) => {
       const url = m.downloadUrl || '';
       const arquivo = m.arquivo || (m.slug ? m.slug + '.jar' : m.id + '.jar');
-      linhas.push(`  @{ nome = ${ps(m.nome)}; arquivo = ${ps(arquivo)}; url = ${ps(url)} },`);
+      itensPs.push(`  @{ nome = ${ps(m.nome)}; arquivo = ${ps(arquivo)}; url = ${ps(url)}; pasta = 'mods' }`);
     });
+    texturas.forEach((m) => {
+      const url = m.downloadUrl || '';
+      const arquivo = m.arquivo || (m.slug ? m.slug + '.zip' : m.id + '.zip');
+      itensPs.push(`  @{ nome = ${ps(m.nome)}; arquivo = ${ps(arquivo)}; url = ${ps(url)}; pasta = 'resourcepacks' }`);
+    });
+    linhas.push(itensPs.join(',\r\n'));
     linhas.push(')');
     linhas.push('');
     linhas.push('$ok = 0; $pulados = 0; $falhas = @()');
     linhas.push('foreach ($item in $itens) {');
-    linhas.push('  $caminho = Join-Path $destino $item.arquivo');
+    linhas.push("  $pastaDestino = if ($item.pasta -eq 'resourcepacks') { $destinoRp } else { $destino }");
+    linhas.push('  $caminho = Join-Path $pastaDestino $item.arquivo');
     linhas.push('  if (Test-Path -LiteralPath $caminho) {');
     linhas.push('    Write-Host ("[ja existe] " + $item.nome + " -> " + $item.arquivo) -ForegroundColor DarkGray');
     linhas.push('    $pulados++');
@@ -416,9 +463,8 @@
     linhas.push('}');
     linhas.push('');
     linhas.push('$manuais = @(');
-    manuais.forEach((m) => {
-      linhas.push(`  @{ nome = ${ps(m.nome)}; url = ${ps(m.url || '')} },`);
-    });
+    const manuaisPs = manuais.map((m) => `  @{ nome = ${ps(m.nome)}; url = ${ps(m.url || '')} }`);
+    linhas.push(manuaisPs.join(',\r\n'));
     linhas.push(')');
     linhas.push('Write-Host ""');
     linhas.push('Write-Host "Baixe manualmente estes mods (abrem a pagina oficial):" -ForegroundColor Yellow');
@@ -451,6 +497,14 @@
       lista.innerHTML = manuais.map((m) => `
         <li><span>${esc(m.nome)}</span><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">abrir página ↗</a></li>
       `).join('');
+    }
+    const listaTex = $('#modalListaTexturas');
+    if (listaTex) {
+      const texturas = listaTexturas();
+      listaTex.innerHTML = texturas.map((m) => `
+        <li><span>${esc(m.nome)}</span><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">Modrinth ↗</a></li>
+      `).join('');
+      listaTex.hidden = texturas.length === 0;
     }
     if (typeof modal.showModal === 'function') {
       if (!modal.open) modal.showModal();

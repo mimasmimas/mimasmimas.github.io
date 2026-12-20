@@ -34,6 +34,8 @@ CATEGORIAS = [
      "cor": "#34d399", "icone": "pickaxe"},
     {"id": "visual", "nome": "Visual & Áudio", "descricao": "Gráficos, som, motion blur e HUDs personalizados.",
      "cor": "#a78bfa", "icone": "sparkles"},
+    {"id": "texturas", "nome": "Texturas 16x", "descricao": "Pacotes de textura 16x para PvP, Bedwars e Skywars.",
+     "cor": "#fb923c", "icone": "palette"},
 ]
 
 # ---------------------------------------------------------------------------
@@ -275,6 +277,52 @@ MODS = [
 
 
 # ---------------------------------------------------------------------------
+# TEXTURAS 16x (resource packs) — lista baseada no ranking de texturas PvP
+# 1.8.9 do minecraft.pl (https://minecraft.pl/pt-br/texturas-pvp/1-8-9).
+# Todos os pacotes são 16x e têm arquivo para 1.8.9 no Modrinth.
+# fonte: "rp" (Modrinth resource pack; loaders=["minecraft"])
+# ---------------------------------------------------------------------------
+TEXTURAS = [
+    dict(id="dysfunctionals-pvp", nome="Dysfunctional's PvP Resource Pack", cat="texturas", fonte="rp",
+         slug="dysfunctionals-pvp-resource-pack", autor="Dysfunctional Entertainment (Hexangle)",
+         arquivo="Dysfunctional's PvP Resource Pack.zip",
+         desc="Texturas do Minecraft 1.14+ portadas para o 1.8.9: espadas curtas, cores mais saturadas nos blocos e ajustes do Vanilla Tweaks.",
+         tags=["16x", "PvP", "Estilo 1.14+"]),
+    dict(id="xe-16x", nome="Xe 16x", cat="texturas", fonte="rp", slug="xenon.",
+         autor="bhop4real", arquivo="Xe 16x.zip",
+         desc="Pacote para Practice (Nodebuff, Boxing, Sumo), Skywars e Bedwars, com duas variantes (Xe e Xe Lite), sons, fonte e GUI novos.",
+         tags=["16x", "Practice", "Bedwars", "Skywars"],
+         nota="O desfoque de movimento só funciona na variante completa e com OptiFine. No Modrinth há versões das duas variantes."),
+    dict(id="pxrple-16x", nome="Pxrple 16x", cat="texturas", fonte="rp", slug="pxrple-16x",
+         autor="Flame packs (ItsFlare)", arquivo="Pxrple 16x.zip",
+         desc="Feito para Bedwars e lutas com fireball: espadas que ocupam menos a tela, céu e hotbar personalizados, poções, maçãs douradas e totens menores.",
+         tags=["16x", "Bedwars", "PvP"]),
+    dict(id="whitenight-pvp", nome="WhiteNight PvP", cat="texturas", fonte="rp", slug="whitenight-pvp",
+         autor="Pitchi", arquivo="WhiteNight PvP.zip",
+         desc="Visual branco e limpo: lã e blocos naturais novos, inventário e hotbar personalizados, sons ao colocar blocos, fogo baixo e itens na mão reduzidos.",
+         tags=["16x", "PvP", "Bedwars"]),
+    dict(id="eclipse-pvp", nome="Eclipse PvP", cat="texturas", fonte="rp", slug="eclipse-pvp",
+         autor="FIRESTAR09_10", arquivo="Eclipse PvP.zip",
+         desc="Tema escuro com diamantes cinza e lã suavizada; ferramentas, armaduras, TNT, vara de pesca, tesoura e fireballs novas, além de GUI, HUD e partículas escuras.",
+         tags=["16x", "PvP", "Tema escuro"]),
+    dict(id="ad-astra-16x", nome="Ad Astra 16x", cat="texturas", fonte="rp", slug="ad_astra",
+         autor="Nayxo", arquivo="Ad Astra 16x.zip",
+         desc="Tema espacial azul com itens pretos e contornos coloridos nos recursos.",
+         tags=["16x", "Bedwars", "Espacial"],
+         nota="O autor criou o pacote combinando os pacotes Bonsai (HoodiePacks) e Devilled (WolfAva)."),
+    dict(id="dragonfruit-16x", nome="Dragonfruit 16x", cat="texturas", fonte="rp", slug="dragonfruit",
+         autor="Nayxo", arquivo="Dragonfruit 16x.zip",
+         desc="Tema roxo inspirado em pitaya, focado em Bedwars e baseado no Bonsai (HoodiePacks). O autor também lançou versões vermelha e amarela.",
+         tags=["16x", "Bedwars", "Tema roxo"]),
+    dict(id="creelay-pvp", nome="Creelay PVP", cat="texturas", fonte="rp", slug="creelay-1.8.9",
+         autor="crelay", arquivo="Creelay PVP.zip",
+         desc="Pacote verde para PvP e Bedwars com barras de metal animadas, espadas curtas, inventário transparente, céu personalizado e texturas novas para os blocos principais do PvP.",
+         tags=["16x", "PvP", "Bedwars"],
+         nota="O projeto foi arquivado no Modrinth: ainda dá para baixar os arquivos, mas não recebe mais atualizações."),
+]
+
+
+# ---------------------------------------------------------------------------
 # HELPERS
 # ---------------------------------------------------------------------------
 
@@ -317,6 +365,38 @@ def enriquecer_mr(mod):
     })
     if not mod.get("nota") and v.get("version_type") == "alpha":
         mod["nota"] = "Versão alpha no Modrinth; teste antes de usar em partidas importantes."
+    return mod
+
+
+def enriquecer_rp(mod):
+    """Resource pack (textura) do Modrinth: versão 1.8.9 com loader 'minecraft'."""
+    slug = mod["slug"]
+    slug_q = urllib.parse.quote(slug, safe="")
+    p = http_json(f"https://api.modrinth.com/v2/project/{slug_q}")
+    q = urllib.parse.urlencode({"game_versions": json.dumps(["1.8.9"]), "loaders": json.dumps(["minecraft"])})
+    vs = http_json(f"https://api.modrinth.com/v2/project/{slug_q}/version?{q}")
+    if not vs:
+        raise RuntimeError(f"sem versão 1.8.9 de resource pack no Modrinth: {slug}")
+    vs.sort(key=lambda v: v.get("date_published", ""), reverse=True)
+    v = vs[0]
+    arqs = v.get("files") or []
+    arq = next((f for f in arqs if f.get("primary")), arqs[0])
+    url = arq.get("url")
+    status, _ = http_status(url, "HEAD")
+    if status not in (200, 206):
+        status = 0
+    mod.update({
+        "tipo": "textura", "fonte": "modrinth", "fonteNome": "Modrinth", "slug": slug, "projectId": p["id"],
+        "url": f"https://modrinth.com/resourcepack/{slug}",
+        "icon": p.get("icon_url"), "versao": v.get("version_number"),
+        "arquivo": mod.get("arquivo") or arq.get("filename"), "res": "16x",
+        "downloadUrl": url if status == 200 else None, "compat": "1.8.9",
+        "downloads": p.get("downloads", 0), "arquivoOriginal": arq.get("filename"),
+    })
+    if status != 200:
+        mod["url"] = f"https://modrinth.com/resourcepack/{slug}/versions"
+        mod["nota"] = (mod.get("nota") + " " if mod.get("nota") else "") + \
+            "O download direto não pôde ser verificado; baixe pela página de versões."
     return mod
 
 
@@ -399,8 +479,9 @@ def enriquecer_pagina(mod):
 def main():
     saida = []
     erros = []
-    for i, base in enumerate(MODS, 1):
+    for i, base in enumerate(MODS + TEXTURAS, 1):
         mod = dict(base)
+        mod.setdefault("tipo", "mod")
         mod.setdefault("nota", "")
         mod.setdefault("papel", "principal")
         mod.setdefault("compat", "1.8.9")
@@ -410,6 +491,8 @@ def main():
             fonte = mod["fonte"]
             if fonte == "mr":
                 enriquecer_mr(mod)
+            elif fonte == "rp":
+                enriquecer_rp(mod)
             elif fonte == "cf":
                 enriquecer_cf(mod)
             elif fonte == "github":
@@ -432,6 +515,8 @@ def main():
         "edicao": "Forge",
         "geradoEm": date.today().isoformat(),
         "total": len(saida),
+        "totalMods": len(MODS),
+        "totalTexturas": len(TEXTURAS),
         "categorias": CATEGORIAS,
         "forge": {
             "versao": "1.8.9",
@@ -439,13 +524,15 @@ def main():
             "recomendado": "14.23.5.2859 / 2860",
         },
         "pastaMods": r"%APPDATA%\.minecraft\mods",
+        "pastaResourcepacks": r"%APPDATA%\.minecraft\resourcepacks",
+        "texturasFonte": "https://minecraft.pl/pt-br/texturas-pvp/1-8-9",
     }
     dados = {"meta": meta, "mods": saida}
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text("// Gerado automaticamente por ferramentas/gerar_dados.py — não edite à mão.\n"
                      "window.CATALOGO = " + json.dumps(dados, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
     diretos = sum(1 for m in saida if m.get("downloadUrl"))
-    print(f"\nOK: {len(saida)} mods | {diretos} com download direto | {len(saida) - diretos} abrem página | erros: {len(erros)}")
+    print(f"\nOK: {len(saida)} itens ({len(MODS)} mods + {len(TEXTURAS)} texturas) | {diretos} com download direto | {len(saida) - diretos} abrem página | erros: {len(erros)}")
     print("Arquivo:", SAIDA)
 
 

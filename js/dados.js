@@ -5,7 +5,9 @@ window.CATALOGO = {
     "versao": "1.8.9",
     "edicao": "Forge",
     "geradoEm": "2026-12-20",
-    "total": 69,
+    "total": 77,
+    "totalMods": 69,
+    "totalTexturas": 8,
     "categorias": [
       {
         "id": "desempenho",
@@ -41,6 +43,13 @@ window.CATALOGO = {
         "descricao": "Gráficos, som, motion blur e HUDs personalizados.",
         "cor": "#a78bfa",
         "icone": "sparkles"
+      },
+      {
+        "id": "texturas",
+        "nome": "Texturas 16x",
+        "descricao": "Pacotes de textura 16x para PvP, Bedwars e Skywars.",
+        "cor": "#fb923c",
+        "icone": "palette"
       }
     ],
     "forge": {
@@ -48,7 +57,9 @@ window.CATALOGO = {
       "url": "https://files.minecraftforge.net/net/minecraftforge/forge/index_1.8.9.html",
       "recomendado": "14.23.5.2859 / 2860"
     },
-    "pastaMods": "%APPDATA%\\.minecraft\\mods"
+    "pastaMods": "%APPDATA%\\.minecraft\\mods",
+    "pastaResourcepacks": "%APPDATA%\\.minecraft\\resourcepacks",
+    "texturasFonte": "https://minecraft.pl/pt-br/texturas-pvp/1-8-9"
   },
   "mods": [
     {
@@ -67,6 +78,7 @@ window.CATALOGO = {
         "Shaders"
       ],
       "nota": "Baixe o arquivo OptiFine_1.8.9_HD_U_M5.jar na página oficial.",
+      "tipo": "mod",
       "deps": [],
       "downloadUrl": null,
       "fonteNome": "Site oficial"
@@ -83,6 +95,7 @@ window.CATALOGO = {
         "FPS",
         "Correções"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -93,7 +106,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/YknNc5nN/28c08fdc63482c25735ec6a2ee965347dfdadd4d_96.webp",
       "versao": "1.10.4",
       "arquivo": "PolyPatcher-1.8.9-forge-1.10.4.jar",
-      "downloads": 1265497
+      "downloads": 1265518
     },
     {
       "id": "foamfix",
@@ -106,6 +119,7 @@ window.CATALOGO = {
       "tags": [
         "Memória"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -116,7 +130,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/jupr7Bf5/64add3680442efc10fe427bb28d63b657bceda4d_96.webp",
       "versao": "0.6.3a",
       "arquivo": "foamfix-0.6.3a-anarchy-1.8.x.jar",
-      "downloads": 1420309
+      "downloads": 1420340
     },
     {
       "id": "betterfps",
@@ -129,6 +143,7 @@ window.CATALOGO = {
       "tags": [
         "FPS"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -153,6 +168,7 @@ window.CATALOGO = {
         "AFK",
         "FPS"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -178,6 +194,7 @@ window.CATALOGO = {
         "Chunks"
       ],
       "nota": "Baixe o arquivo para 1.8.9 na página de arquivos.",
+      "tipo": "mod",
       "deps": [],
       "downloadUrl": null,
       "fonteNome": "CurseForge",
@@ -198,6 +215,7 @@ window.CATALOGO = {
         "Hypixel"
       ],
       "nota": "O repositório não publica release na aba Releases; o download costuma ficar no README.",
+      "tipo": "mod",
       "deps": [],
       "downloadUrl": null,
       "fonteNome": "GitHub"
@@ -218,6 +236,7 @@ window.CATALOGO = {
         "Input",
         "PvP"
       ],
+      "tipo": "mod",
       "nota": "",
       "deps": [],
       "fonteNome": "GitHub",
@@ -236,6 +255,7 @@ window.CATALOGO = {
         "Cautela"
       ],
       "nota": "Alguns servidores não permitem. Verifique as regras antes de usar.",
+      "tipo": "mod",
       "compat": "1.8.9",
       "deps": [],
       "downloadUrl": null,
@@ -254,6 +274,7 @@ window.CATALOGO = {
         "Animações",
         "1.7"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -264,7 +285,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4Hfmgaef/bc0c125f61b7ceb61d2c679f50fb5624edd383ef_96.webp",
       "versao": "v2.2.5",
       "arquivo": "OverflowAnimations-1.8.9-forge-2.2.5.jar",
-      "downloads": 1987836
+      "downloads": 1988093
     },
     {
       "id": "old-animations-mod",
@@ -278,6 +299,7 @@ window.CATALOGO = {
         "Animações",
         "1.7"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -302,6 +324,7 @@ window.CATALOGO = {
         "Sprint",
         "Toggle"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -312,7 +335,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/fyBGPUFt/6b33541894ba4d5c767ba2070b4557a804374f28_96.webp",
       "versao": "2.3.0",
       "arquivo": "BetterSprinting-1.8.9-v2.3.0.jar",
-      "downloads": 49531
+      "downloads": 49532
     },
     {
       "id": "evergreenhud",
@@ -327,6 +350,7 @@ window.CATALOGO = {
         "FPS",
         "CPS"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -337,7 +361,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1yIQcc2b/f93cb465efcfb2db1624238ccc659a280c8c07e7_96.webp",
       "versao": "v2.1.7",
       "arquivo": "EvergreenHUD-1.8.9-forge-2.1.7.jar",
-      "downloads": 1807998
+      "downloads": 1808659
     },
     {
       "id": "lunar-keystrokes",
@@ -351,6 +375,7 @@ window.CATALOGO = {
         "Keystrokes",
         "HUD"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -361,7 +386,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/cJ6JMWV6/aa0d2dbc80ce1f81a75b21d521423a71b9c5baaa_96.webp",
       "versao": "3.1.1",
       "arquivo": "[1.8.9] Lunar Keystrokes Mod v3.1.1.jar",
-      "downloads": 133503
+      "downloads": 133506
     },
     {
       "id": "keystrokes",
@@ -375,6 +400,7 @@ window.CATALOGO = {
         "Keystrokes",
         "HUD"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -385,7 +411,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/G2Hmyf0G/b4314e547cd3a50b699f7c3dfdf0ae3721120f59_96.webp",
       "versao": "v1.0.0",
       "arquivo": "Keystrokes-1.8.9-forge-1.0.0.jar",
-      "downloads": 514628
+      "downloads": 514645
     },
     {
       "id": "cpsdisplay",
@@ -399,6 +425,7 @@ window.CATALOGO = {
         "CPS",
         "HUD"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -409,7 +436,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/CplYGlnU/eba0009cd1878769288e186fcca2f3d718cd85da.png",
       "versao": "2.2.2",
       "arquivo": "cpsdisplay-mc1.8.9-2.2.2.jar",
-      "downloads": 76236
+      "downloads": 76238
     },
     {
       "id": "freelook",
@@ -424,6 +451,7 @@ window.CATALOGO = {
         "PvP"
       ],
       "nota": "Alguns servidores restringem freelook; confira as regras.",
+      "tipo": "mod",
       "compat": "1.8.9",
       "deps": [],
       "downloadUrl": "https://cdn.modrinth.com/data/S1v2ASLQ/versions/3PYYuY2M/Freelook-0.1.6%2B1.8.9-forge.jar",
@@ -433,7 +461,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/S1v2ASLQ/46d96f160097847f738716bd6bb5a55f439bb1ff_96.webp",
       "versao": "0.1.6+1.8.9-forge",
       "arquivo": "Freelook-0.1.6+1.8.9-forge.jar",
-      "downloads": 675042
+      "downloads": 675420
     },
     {
       "id": "perspective-mod-redux",
@@ -448,6 +476,7 @@ window.CATALOGO = {
         "PvP"
       ],
       "nota": "Alguns servidores restringem freelook; confira as regras.",
+      "tipo": "mod",
       "compat": "1.8.9",
       "deps": [],
       "downloadUrl": "https://cdn.modrinth.com/data/GwyFsKOX/versions/11/PerspectiveModRedux-1.8.9-0.0.4.jar",
@@ -457,7 +486,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/GwyFsKOX/2b5bde4b04cdf8f875bbd3244bc700171a9b0873_96.webp",
       "versao": "forge-1.8.9-0.0.4",
       "arquivo": "PerspectiveModRedux-1.8.9-0.0.4.jar",
-      "downloads": 251030
+      "downloads": 251032
     },
     {
       "id": "armorstatushud",
@@ -474,6 +503,7 @@ window.CATALOGO = {
       "deps": [
         "bspkrscore"
       ],
+      "tipo": "mod",
       "nota": "Build 1.8 para Minecraft 1.8.x — compatível com 1.8.9 na prática, mas não é um build 1.8.9 oficial.",
       "compat": "1.8.x",
       "downloadUrl": "https://mediafilez.forgecdn.net/files/2231/812/%5B1.8%5DArmorStatusHUD-client-1.29.jar",
@@ -500,6 +530,7 @@ window.CATALOGO = {
       "deps": [
         "bspkrscore"
       ],
+      "tipo": "mod",
       "nota": "Build 1.8 para Minecraft 1.8.x — compatível com 1.8.9 na prática, mas não é um build 1.8.9 oficial.",
       "compat": "1.8.x",
       "downloadUrl": "https://mediafilez.forgecdn.net/files/2231/810/%5B1.8%5DStatusEffectHUD-client-1.27.jar",
@@ -526,6 +557,7 @@ window.CATALOGO = {
       "deps": [
         "bspkrscore"
       ],
+      "tipo": "mod",
       "nota": "Build 1.8 para Minecraft 1.8.x — compatível com 1.8.9 na prática, mas não é um build 1.8.9 oficial.",
       "compat": "1.8.x",
       "downloadUrl": "https://mediafilez.forgecdn.net/files/2231/811/%5B1.8%5DDirectionHUD-client-1.24.jar",
@@ -548,6 +580,7 @@ window.CATALOGO = {
       "tags": [
         "Dependência"
       ],
+      "tipo": "mod",
       "nota": "Build 1.8 para Minecraft 1.8.x — compatível com 1.8.9 na prática, mas não é um build 1.8.9 oficial.",
       "compat": "1.8.x",
       "deps": [],
@@ -572,6 +605,7 @@ window.CATALOGO = {
         "Vida",
         "HUD"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -595,6 +629,7 @@ window.CATALOGO = {
       "tags": [
         "Crosshair"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -618,6 +653,7 @@ window.CATALOGO = {
       "tags": [
         "Crosshair"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -628,7 +664,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/obfJASPU/946767c37f555f736d5a8aebbf29ba819a83a5c4_96.webp",
       "versao": "v1.0.3",
       "arquivo": "PolyCrosshair-1.8.9-forge-1.0.3.jar",
-      "downloads": 988351
+      "downloads": 988648
     },
     {
       "id": "autogg-reimagined",
@@ -644,6 +680,7 @@ window.CATALOGO = {
         "Skywars",
         "Bedwars"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -654,7 +691,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9CZeE10L/a878afae66cacab675afe05028f35fe303367161_96.webp",
       "versao": "1.2.1",
       "arquivo": "AutoGG_Reimagined-1.8.9-forge-1.2.1.jar",
-      "downloads": 156584
+      "downloads": 156590
     },
     {
       "id": "autoggplus",
@@ -668,6 +705,7 @@ window.CATALOGO = {
         "AutoGG",
         "Hypixel"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -692,6 +730,7 @@ window.CATALOGO = {
         "AutoTip",
         "Hypixel"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -718,6 +757,7 @@ window.CATALOGO = {
         "Bedwars",
         "Skywars"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -728,7 +768,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4dNGXeZO/92cdc1f803b729b648ed541003fb6c95d960da4b_96.webp",
       "versao": "3.0.0-1.8.9_forge",
       "arquivo": "HyInfo-3.0.0-1.8.9_forge.jar",
-      "downloads": 216987
+      "downloads": 217011
     },
     {
       "id": "bedwars-level-head",
@@ -742,6 +782,7 @@ window.CATALOGO = {
         "Bedwars",
         "Stats"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -766,6 +807,7 @@ window.CATALOGO = {
         "Gravação",
         "Privacidade"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -791,6 +833,7 @@ window.CATALOGO = {
         "Bedwars",
         "Skywars"
       ],
+      "tipo": "mod",
       "nota": "",
       "deps": [],
       "fonteNome": "GitHub",
@@ -808,6 +851,7 @@ window.CATALOGO = {
         "Hypixel",
         "QoL"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -818,7 +862,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/nF6YaBfO/5de4ce522bbc4af9229018cbaeefb117ec458648.png",
       "versao": "v1.7.5",
       "arquivo": "Hytils Reborn-1.8.9-forge-1.7.5.jar",
-      "downloads": 1704027
+      "downloads": 1704043
     },
     {
       "id": "chattriggers",
@@ -833,6 +877,7 @@ window.CATALOGO = {
         "Hypixel"
       ],
       "nota": "Instale apenas módulos legítimos; alguns módulos da comunidade podem ser cheat.",
+      "tipo": "mod",
       "compat": "1.8.9",
       "deps": [],
       "downloadUrl": "https://cdn.modrinth.com/data/UiTVKucn/versions/MoD8sbpW/ctjs-2.2.1-1.8.9.jar",
@@ -857,6 +902,7 @@ window.CATALOGO = {
         "Stats",
         "HUD"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -867,7 +913,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "0.1.7.Pre.1",
       "arquivo": "BedWar-0.1.7.Pre.1.jar",
-      "downloads": 106421
+      "downloads": 106425
     },
     {
       "id": "bedwars-mod",
@@ -881,6 +927,7 @@ window.CATALOGO = {
         "Bedwars",
         "QoL"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -905,6 +952,7 @@ window.CATALOGO = {
         "Bedwars",
         "HUD"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -915,7 +963,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/dyYPMRpk/57f298be08cfb4d465890bd73c6cd7ef215299fb_96.webp",
       "versao": "1.3.2",
       "arquivo": "compact-bedwars-hud-1.8.9-forge-1.3.2.jar",
-      "downloads": 6806
+      "downloads": 6808
     },
     {
       "id": "bwchatstats",
@@ -929,6 +977,7 @@ window.CATALOGO = {
         "Bedwars",
         "Stats"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -953,6 +1002,7 @@ window.CATALOGO = {
         "Bedwars",
         "Stats"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -963,7 +1013,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "7.1.4",
       "arquivo": "Mellow-1.8.9-forge-7.1.4.jar",
-      "downloads": 9406
+      "downloads": 9408
     },
     {
       "id": "bwhelper",
@@ -977,6 +1027,7 @@ window.CATALOGO = {
         "Bedwars",
         "Stats"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1001,6 +1052,7 @@ window.CATALOGO = {
         "Visual",
         "PvP"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1020,6 +1072,7 @@ window.CATALOGO = {
         "Mapa",
         "Waypoints"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1030,7 +1083,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1bokaNcj/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "21.10.41_Forge_1.8.9",
       "arquivo": "Xaeros_Minimap_21.10.41_Forge_1.8.9.jar",
-      "downloads": 125576864
+      "downloads": 125581032
     },
     {
       "id": "xaeros-world-map",
@@ -1043,6 +1096,7 @@ window.CATALOGO = {
       "tags": [
         "Mapa"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1053,7 +1107,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/NcUtCpym/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "1.14.1.31_Forge_1.8.9",
       "arquivo": "XaerosWorldMap_1.14.1.31_Forge_1.8.9.jar",
-      "downloads": 110411819
+      "downloads": 110415443
     },
     {
       "id": "journeymap",
@@ -1067,6 +1121,7 @@ window.CATALOGO = {
         "Mapa",
         "Waypoints"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1090,6 +1145,7 @@ window.CATALOGO = {
       "tags": [
         "Mapa"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1100,7 +1156,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/wkzK5379/403b4940c2d9dba16a5dfa8f4434cdc40ae5a4f4_96.webp",
       "versao": "1.8.9-1.17.1",
       "arquivo": "voxelmap-forge-1.8.9-1.17.1.jar",
-      "downloads": 1409379
+      "downloads": 1409419
     },
     {
       "id": "jei",
@@ -1113,6 +1169,7 @@ window.CATALOGO = {
       "tags": [
         "Receitas"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1123,7 +1180,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/u6dRKJwZ/4a3f18ac0d096c9f8e9176984c44be4e58f94c89_96.webp",
       "versao": "2.28.18.187",
       "arquivo": "jei_1.8.9-2.28.18.187.jar",
-      "downloads": 89841962
+      "downloads": 89845283
     },
     {
       "id": "notenoughitems",
@@ -1138,6 +1195,7 @@ window.CATALOGO = {
         "Receitas"
       ],
       "nota": "Baixe o arquivo para 1.8.9 na página de arquivos.",
+      "tipo": "mod",
       "deps": [],
       "downloadUrl": null,
       "fonteNome": "CurseForge",
@@ -1157,6 +1215,7 @@ window.CATALOGO = {
         "Survival"
       ],
       "nota": "Baixe o arquivo para 1.8.9 na página de arquivos.",
+      "tipo": "mod",
       "deps": [],
       "downloadUrl": null,
       "fonteNome": "CurseForge",
@@ -1174,6 +1233,7 @@ window.CATALOGO = {
         "Info",
         "Ferramentas"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1197,6 +1257,7 @@ window.CATALOGO = {
       "tags": [
         "Inventário"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1220,6 +1281,7 @@ window.CATALOGO = {
       "tags": [
         "Inventário"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1244,6 +1306,7 @@ window.CATALOGO = {
         "Mineração",
         "Survival"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1267,6 +1330,7 @@ window.CATALOGO = {
       "tags": [
         "Survival"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1290,6 +1354,7 @@ window.CATALOGO = {
       "tags": [
         "Iluminação"
       ],
+      "tipo": "mod",
       "nota": "Build 1.8 para Minecraft 1.8.x — compatível com 1.8.9 na prática, mas não é um build 1.8.9 oficial.",
       "compat": "1.8.x",
       "deps": [],
@@ -1313,6 +1378,7 @@ window.CATALOGO = {
       "tags": [
         "Armazenamento"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1340,6 +1406,7 @@ window.CATALOGO = {
       "deps": [
         "lunatriuscore"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "downloadUrl": "https://mediafilez.forgecdn.net/files/2279/147/Schematica-1.8.9-1.7.7.143-universal.jar",
@@ -1362,6 +1429,7 @@ window.CATALOGO = {
       "tags": [
         "Dependência"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1386,6 +1454,7 @@ window.CATALOGO = {
         "Build",
         "Blueprints"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1410,6 +1479,7 @@ window.CATALOGO = {
         "Gravação",
         "Clipes"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1420,7 +1490,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/Nv2fQJo5/icon.png",
       "versao": "1.8.9-2.6.24",
       "arquivo": "replaymod-1.8.9-2.6.24.jar",
-      "downloads": 19941864
+      "downloads": 19942262
     },
     {
       "id": "itemphysic-lite",
@@ -1433,6 +1503,7 @@ window.CATALOGO = {
       "tags": [
         "Imersão"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1457,6 +1528,7 @@ window.CATALOGO = {
         "Câmera",
         "Efeitos"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1467,7 +1539,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xT45UG5o/68ac3b1c917d52f6d402e115d9d4d26b8c9e3d86_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolyBlur-1.8.9-forge-1.0.2.jar",
-      "downloads": 1172886
+      "downloads": 1173158
     },
     {
       "id": "fullbrightplus",
@@ -1481,6 +1553,7 @@ window.CATALOGO = {
         "Visibilidade",
         "FPS"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1504,6 +1577,7 @@ window.CATALOGO = {
       "tags": [
         "Cosmético"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1514,7 +1588,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9gNVPfzw/555075def0264b02c919785bbfb4decbe9478919_96.webp",
       "versao": "forge-1.8.9-1.1.3",
       "arquivo": "MinecraftCapes Forge 1.8.9-1.1.3.jar",
-      "downloads": 890916
+      "downloads": 890938
     },
     {
       "id": "chunk-animator",
@@ -1528,6 +1602,7 @@ window.CATALOGO = {
         "Imersão",
         "Chunks"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1551,6 +1626,7 @@ window.CATALOGO = {
       "tags": [
         "Gráficos"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1574,6 +1650,7 @@ window.CATALOGO = {
       "tags": [
         "Áudio"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1598,6 +1675,7 @@ window.CATALOGO = {
         "Áudio",
         "Imersão"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1622,6 +1700,7 @@ window.CATALOGO = {
         "HUD",
         "Customização"
       ],
+      "tipo": "mod",
       "nota": "",
       "compat": "1.8.9",
       "deps": [],
@@ -1649,9 +1728,243 @@ window.CATALOGO = {
         "All-in-one"
       ],
       "nota": "Escolha o download para Minecraft 1.8.9 no site oficial.",
+      "tipo": "mod",
       "deps": [],
       "downloadUrl": null,
       "fonteNome": "Site oficial"
+    },
+    {
+      "id": "dysfunctionals-pvp",
+      "nome": "Dysfunctional's PvP Resource Pack",
+      "cat": "texturas",
+      "fonte": "modrinth",
+      "slug": "dysfunctionals-pvp-resource-pack",
+      "autor": "Dysfunctional Entertainment (Hexangle)",
+      "arquivo": "Dysfunctional's PvP Resource Pack.zip",
+      "desc": "Texturas do Minecraft 1.14+ portadas para o 1.8.9: espadas curtas, cores mais saturadas nos blocos e ajustes do Vanilla Tweaks.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Estilo 1.14+"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/J4jAWReY/versions/LVlSDZ7T/Dysfunctional%27s%20PvP%20Resource%20Pack.zip",
+      "fonteNome": "Modrinth",
+      "projectId": "J4jAWReY",
+      "url": "https://modrinth.com/resourcepack/dysfunctionals-pvp-resource-pack",
+      "icon": "https://cdn.modrinth.com/data/J4jAWReY/e4cd512ab4be69262b1689d07579c5526fd8ace1_96.webp",
+      "versao": "1.0.0",
+      "res": "16x",
+      "downloads": 56441,
+      "arquivoOriginal": "Dysfunctional's PvP Resource Pack.zip"
+    },
+    {
+      "id": "xe-16x",
+      "nome": "Xe 16x",
+      "cat": "texturas",
+      "fonte": "modrinth",
+      "slug": "xenon.",
+      "autor": "bhop4real",
+      "arquivo": "Xe 16x.zip",
+      "desc": "Pacote para Practice (Nodebuff, Boxing, Sumo), Skywars e Bedwars, com duas variantes (Xe e Xe Lite), sons, fonte e GUI novos.",
+      "tags": [
+        "16x",
+        "Practice",
+        "Bedwars",
+        "Skywars"
+      ],
+      "nota": "O desfoque de movimento só funciona na variante completa e com OptiFine. No Modrinth há versões das duas variantes.",
+      "tipo": "textura",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/VGFo3zOB/versions/1ILblmKf/%21%20%C2%A72Xe%20Lite%2016x%20%C2%A73%5B%C2%A7313k%5D%C2%A7f.zip",
+      "fonteNome": "Modrinth",
+      "projectId": "VGFo3zOB",
+      "url": "https://modrinth.com/resourcepack/xenon.",
+      "icon": "https://cdn.modrinth.com/data/VGFo3zOB/fa300fa690cf6f2c369d81194dadb0742584cb0e_96.webp",
+      "versao": "13k",
+      "res": "16x",
+      "downloads": 16757,
+      "arquivoOriginal": "! §2Xe Lite 16x §3[§313k]§f.zip"
+    },
+    {
+      "id": "pxrple-16x",
+      "nome": "Pxrple 16x",
+      "cat": "texturas",
+      "fonte": "modrinth",
+      "slug": "pxrple-16x",
+      "autor": "Flame packs (ItsFlare)",
+      "arquivo": "Pxrple 16x.zip",
+      "desc": "Feito para Bedwars e lutas com fireball: espadas que ocupam menos a tela, céu e hotbar personalizados, poções, maçãs douradas e totens menores.",
+      "tags": [
+        "16x",
+        "Bedwars",
+        "PvP"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/wtui0Wh2/versions/fFEM0AWp/%21%20%20%20%20%20%20%20%20%20%20%C2%A75Pxrple%20%C2%A7d%5B16x%5D%20.zip",
+      "fonteNome": "Modrinth",
+      "projectId": "wtui0Wh2",
+      "url": "https://modrinth.com/resourcepack/pxrple-16x",
+      "icon": "https://cdn.modrinth.com/data/wtui0Wh2/a0b8627caec8c7017682900432876ece35d820f0_96.webp",
+      "versao": "1.0",
+      "res": "16x",
+      "downloads": 43011,
+      "arquivoOriginal": "!          §5Pxrple §d[16x] .zip"
+    },
+    {
+      "id": "whitenight-pvp",
+      "nome": "WhiteNight PvP",
+      "cat": "texturas",
+      "fonte": "modrinth",
+      "slug": "whitenight-pvp",
+      "autor": "Pitchi",
+      "arquivo": "WhiteNight PvP.zip",
+      "desc": "Visual branco e limpo: lã e blocos naturais novos, inventário e hotbar personalizados, sons ao colocar blocos, fogo baixo e itens na mão reduzidos.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Bedwars"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/ot9j5QJF/versions/y7toNbH5/%C2%A7f%C2%A7k.zip%C2%A7f%C2%A7l%20White%C2%A77%C2%A7lNight%20%C2%A7b%C2%A7lPvP%20%C2%A7f%C2%A7k.zip",
+      "fonteNome": "Modrinth",
+      "projectId": "ot9j5QJF",
+      "url": "https://modrinth.com/resourcepack/whitenight-pvp",
+      "icon": "https://cdn.modrinth.com/data/ot9j5QJF/8a535c680687347ce781463fd47fc07421c8ef8c_96.webp",
+      "versao": "1.3",
+      "res": "16x",
+      "downloads": 10849,
+      "arquivoOriginal": "§f§k.zip§f§l White§7§lNight §b§lPvP §f§k.zip"
+    },
+    {
+      "id": "eclipse-pvp",
+      "nome": "Eclipse PvP",
+      "cat": "texturas",
+      "fonte": "modrinth",
+      "slug": "eclipse-pvp",
+      "autor": "FIRESTAR09_10",
+      "arquivo": "Eclipse PvP.zip",
+      "desc": "Tema escuro com diamantes cinza e lã suavizada; ferramentas, armaduras, TNT, vara de pesca, tesoura e fireballs novas, além de GUI, HUD e partículas escuras.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Tema escuro"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/qNCvhgox/versions/I0Uwml8C/%C2%A7f%C2%A7lEclipse.zip",
+      "fonteNome": "Modrinth",
+      "projectId": "qNCvhgox",
+      "url": "https://modrinth.com/resourcepack/eclipse-pvp",
+      "icon": "https://cdn.modrinth.com/data/qNCvhgox/ca8c43303ccd9f2e32921c12c6796c62fe1435b9_96.webp",
+      "versao": "v1",
+      "res": "16x",
+      "downloads": 8961,
+      "arquivoOriginal": "§f§lEclipse.zip"
+    },
+    {
+      "id": "ad-astra-16x",
+      "nome": "Ad Astra 16x",
+      "cat": "texturas",
+      "fonte": "modrinth",
+      "slug": "ad_astra",
+      "autor": "Nayxo",
+      "arquivo": "Ad Astra 16x.zip",
+      "desc": "Tema espacial azul com itens pretos e contornos coloridos nos recursos.",
+      "tags": [
+        "16x",
+        "Bedwars",
+        "Espacial"
+      ],
+      "nota": "O autor criou o pacote combinando os pacotes Bonsai (HoodiePacks) e Devilled (WolfAva).",
+      "tipo": "textura",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/Duramjh8/versions/hVfmFYAN/%21%20%20%C2%A71Ad%20%C2%A7fAstra.zip",
+      "fonteNome": "Modrinth",
+      "projectId": "Duramjh8",
+      "url": "https://modrinth.com/resourcepack/ad_astra",
+      "icon": "https://cdn.modrinth.com/data/Duramjh8/622fa2fa3f5181d6e60cfc6a5783a0b6a3bf7ff1_96.webp",
+      "versao": "1.0",
+      "res": "16x",
+      "downloads": 13176,
+      "arquivoOriginal": "!  §1Ad §fAstra.zip"
+    },
+    {
+      "id": "dragonfruit-16x",
+      "nome": "Dragonfruit 16x",
+      "cat": "texturas",
+      "fonte": "modrinth",
+      "slug": "dragonfruit",
+      "autor": "Nayxo",
+      "arquivo": "Dragonfruit 16x.zip",
+      "desc": "Tema roxo inspirado em pitaya, focado em Bedwars e baseado no Bonsai (HoodiePacks). O autor também lançou versões vermelha e amarela.",
+      "tags": [
+        "16x",
+        "Bedwars",
+        "Tema roxo"
+      ],
+      "tipo": "textura",
+      "nota": "",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/1dcpCUxP/versions/yCcfpob7/%21%20%20%C2%A75Dragonfruit%20%C2%A7f%5B%C2%A7d16x%C2%A7f%5D.zip",
+      "fonteNome": "Modrinth",
+      "projectId": "1dcpCUxP",
+      "url": "https://modrinth.com/resourcepack/dragonfruit",
+      "icon": "https://cdn.modrinth.com/data/1dcpCUxP/cb16611cf124c09ec2abf9d039971454115c7087_96.webp",
+      "versao": "Original",
+      "res": "16x",
+      "downloads": 6060,
+      "arquivoOriginal": "!  §5Dragonfruit §f[§d16x§f].zip"
+    },
+    {
+      "id": "creelay-pvp",
+      "nome": "Creelay PVP",
+      "cat": "texturas",
+      "fonte": "modrinth",
+      "slug": "creelay-1.8.9",
+      "autor": "crelay",
+      "arquivo": "Creelay PVP.zip",
+      "desc": "Pacote verde para PvP e Bedwars com barras de metal animadas, espadas curtas, inventário transparente, céu personalizado e texturas novas para os blocos principais do PvP.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Bedwars"
+      ],
+      "nota": "O projeto foi arquivado no Modrinth: ainda dá para baixar os arquivos, mas não recebe mais atualizações.",
+      "tipo": "textura",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/xQURFgMa/versions/Si9YhDXO/%C2%A75%20%C2%A7KA%20%C2%A72%20Creelay%20PVP%C2%A75%20%C2%A7KA%20%C2%A78%20%5B%C2%A74V2%C2%A78%5D.zip",
+      "fonteNome": "Modrinth",
+      "projectId": "xQURFgMa",
+      "url": "https://modrinth.com/resourcepack/creelay-1.8.9",
+      "icon": "https://cdn.modrinth.com/data/xQURFgMa/460837401c254e9e2b15a3790f9feeb2ad3c8ca0_96.webp",
+      "versao": "V2",
+      "res": "16x",
+      "downloads": 8446,
+      "arquivoOriginal": "§5 §KA §2 Creelay PVP§5 §KA §8 [§4V2§8].zip"
     }
   ]
 };

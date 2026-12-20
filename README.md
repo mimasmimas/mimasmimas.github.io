@@ -4,12 +4,13 @@
 
 Repositório: https://github.com/mimasmimas/mimasmimas.github.io
 
-Site estático (HTML + CSS + JavaScript, sem build) com o catálogo de **69 mods para Minecraft 1.8.9 Forge**:
-desempenho, PvP & HUD, Bedwars & Skywars, Survival & QoL e Visual & Áudio.
+Site estático (HTML + CSS + JavaScript, sem build) com o catálogo de **69 mods e 8 texturas 16x para Minecraft 1.8.9 Forge**:
+desempenho, PvP & HUD, Bedwars & Skywars, Survival & QoL, Visual & Áudio e Texturas 16x.
 
 - Catálogo pesquisável com filtros por categoria, busca, ordenação e "só download direto".
-- **58 mods com download direto** (Modrinth, CDN do CurseForge e GitHub Releases) e **11 que abrem a página oficial** já filtrada para 1.8.9.
-- Botão **Baixar todos** que gera um instalador PowerShell (`instalar-mods-nova-1.8.9.ps1`) e baixa tudo para `%APPDATA%\.minecraft\mods`.
+- **66 itens com download direto** (58 mods + 8 texturas 16x, via Modrinth, CDN do CurseForge e GitHub Releases) e **11 mods que abrem a página oficial** já filtrada para 1.8.9.
+- A categoria **Texturas 16x** reúne 8 pacotes de textura 16x para 1.8.9 (lista baseada no ranking de texturas PvP 1.8.9 do [minecraft.pl](https://minecraft.pl/pt-br/texturas-pvp/1-8-9)), com download direto pelo Modrinth.
+- Botão **Baixar todos** que gera um instalador PowerShell (`instalar-mods-nova-1.8.9.ps1`): mods vão para `%APPDATA%\.minecraft\mods` e texturas `.zip` para `%APPDATA%\.minecraft\resourcepacks`.
 - Página de instalação, avisos e FAQ. Nenhum cheat é incluído.
 
 ## Rodar localmente
@@ -61,7 +62,8 @@ gh api -X POST repos/mimasmimas/mimasmimas.github.io/pages -f "source[branch]=ma
 
 ## Avisos
 
-- Os arquivos dos mods **não são hospedados aqui**: os botões apontam para Modrinth, CurseForge, GitHub e sites oficiais dos autores.
+- Os arquivos dos mods e das texturas **não são hospedados aqui**: os botões apontam para Modrinth, CurseForge, GitHub e sites oficiais dos autores.
+- A lista de texturas 16x foi baseada no ranking de texturas PvP para 1.8.9 do minecraft.pl; todos os pacotes listados são 16x e têm arquivo para 1.8.9 no Modrinth.
 - Mods marcados como **1.8.x** (ArmorStatusHUD, StatusEffectHUD, DirectionHUD, bspkrsCore e Dynamic Lights) são builds para 1.8 usados no 1.8.9 na prática, mas não são builds 1.8.9 oficiais.
 - **HitDelayFix** e **Freelook** podem ser restritos em alguns servidores — o uso é por conta e risco do jogador.
 - Projeto não afiliado à Mojang Studios ou Microsoft. Todos os mods pertencem aos seus respectivos autores.

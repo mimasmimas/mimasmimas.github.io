@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NOVA 1.8.9 — Modpack para Bedwars, Skywars, PvP e Survival</title>
-  <meta name="description" content="Catálogo aberto com 69 mods para Minecraft 1.8.9 Forge: desempenho, PvP, HUD, Bedwars, Skywars e Survival. Download direto e instalador automático. Sem cheats.">
+  <title>NOVA 1.8.9 — Mods e Texturas 16x para Bedwars, Skywars, PvP e Survival</title>
+  <meta name="description" content="Catálogo aberto com 69 mods e 8 texturas 16x para Minecraft 1.8.9 Forge: desempenho, PvP, HUD, Bedwars, Skywars, Survival e pacotes de textura. Download direto e instalador automático. Sem cheats.">
   <meta name="theme-color" content="#05070d">
-  <meta property="og:title" content="NOVA 1.8.9 — Modpack para Bedwars, Skywars, PvP e Survival">
-  <meta property="og:description" content="69 mods para Minecraft 1.8.9 Forge com download direto, instalador automático e catálogo pesquisável. 100% gratuito e sem cheats.">
+  <meta property="og:title" content="NOVA 1.8.9 — Mods e Texturas 16x para Bedwars, Skywars, PvP e Survival">
+  <meta property="og:description" content="69 mods e 8 texturas 16x para Minecraft 1.8.9 Forge com download direto, instalador automático e catálogo pesquisável. 100% gratuito e sem cheats.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +46,7 @@
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.6 12 20 12 20Z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.6-1.4-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-3.9-4-7-9-7Z"/><circle cx="7.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="8" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <div class="fundo" aria-hidden="true">
@@ -90,8 +91,8 @@
         </span>
         <h1>O pacote completo para <span class="grad">Bedwars, Skywars, PvP</span> e Survival.</h1>
         <p class="hero-sub">
-          <b id="statTotalHero">69</b> mods escolhidos a dedo, com download direto dos fontes oficiais,
-          instalador automático e catálogo pesquisável. FPS, HUD, estatísticas e qualidade de vida —
+          <b id="statModsHero">69</b> mods e <b id="statTexturasHero">8</b> texturas 16x escolhidos a dedo, com download direto dos fontes oficiais,
+          instalador automático e catálogo pesquisável. FPS, HUD, estatísticas, qualidade de vida e pacotes de textura —
           <b>sem nenhum cheat</b>.
         </p>
         <div class="hero-acoes">
@@ -103,9 +104,9 @@
           </button>
         </div>
         <dl class="hero-numeros">
-          <div><dt id="statTotal">69</dt><dd>mods no catálogo</dd></div>
-          <div><dt id="statDiretos">58</dt><dd>com download direto</dd></div>
-          <div><dt>5</dt><dd>categorias</dd></div>
+          <div><dt id="statTotal">77</dt><dd>mods e texturas</dd></div>
+          <div><dt id="statDiretos">66</dt><dd>com download direto</dd></div>
+          <div><dt id="statCategorias">6</dt><dd>categorias</dd></div>
           <div><dt>0</dt><dd>cheats</dd></div>
         </dl>
       </div>
@@ -164,14 +165,14 @@
     <div class="container">
       <div class="secao-cabecalho revelar">
         <span class="sobre">Catálogo</span>
-        <h2 id="tituloMods">Todos os mods do pacote</h2>
-        <p>Baixe individualmente ou use o instalador para colocar tudo na pasta do Minecraft de uma vez.</p>
+        <h2 id="tituloMods">Todos os mods e texturas do pacote</h2>
+        <p>Baixe individualmente ou use o instalador para colocar tudo na pasta do Minecraft de uma vez. As texturas 16x vão para a pasta <code>resourcepacks</code>.</p>
       </div>
 
       <div class="barra-mods">
         <div class="busca">
           <svg class="ic"><use href="#i-search"/></svg>
-          <input id="busca" type="search" placeholder="Buscar por nome, função ou tag (ex.: mapa, CPS, Bedwars)..." autocomplete="off" aria-label="Buscar mods">
+          <input id="busca" type="search" placeholder="Buscar por nome, função ou tag (ex.: mapa, CPS, textura, Bedwars)..." autocomplete="off" aria-label="Buscar mods e texturas">
           <button id="limparBusca" class="busca-limpar" type="button" aria-label="Limpar busca" hidden><svg class="ic"><use href="#i-x"/></svg></button>
         </div>
         <div class="filtros-linha">
@@ -234,20 +235,25 @@
             <span class="passo-num">2</span>
             <div>
               <h3>Baixe os mods</h3>
-              <p>Use o <b>instalador automático</b> (baixa 58 mods direto dos fontes oficiais e coloca na pasta certa) ou baixe um por um clicando em <b>Baixar</b> nos cards.</p>
+              <p>Use o <b>instalador automático</b> (baixa <b id="passoMods">58</b> mods e <b id="passoTexturas">8</b> texturas 16x direto dos fontes oficiais e coloca cada um na pasta certa) ou baixe um por um clicando em <b>Baixar</b> nos cards.</p>
               <button class="btn btn-primario btn-sm" type="button" data-abrir-todos><svg class="ic"><use href="#i-download"/></svg> Abrir instalador</button>
             </div>
           </li>
           <li class="passo revelar">
             <span class="passo-num">3</span>
             <div>
-              <h3>Confira a pasta de mods</h3>
-              <p>Os arquivos <code>.jar</code> precisam ficar em:</p>
+              <h3>Confira as pastas de mods e texturas</h3>
+              <p>Os mods <code>.jar</code> precisam ficar em:</p>
               <div class="copiar-caixa">
                 <code>%APPDATA%\.minecraft\mods</code>
                 <button class="copiar-btn" type="button" data-copiar="%APPDATA%\.minecraft\mods" aria-label="Copiar caminho da pasta de mods"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar</span></button>
               </div>
-              <p class="dica">Não coloque clientes standalone (Lunar, Badlion, Kuro etc.) nessa pasta: eles não são mods Forge e impedem o jogo de carregar.</p>
+              <p>Os pacotes de textura <code>.zip</code> vão em:</p>
+              <div class="copiar-caixa">
+                <code>%APPDATA%\.minecraft\resourcepacks</code>
+                <button class="copiar-btn" type="button" data-copiar="%APPDATA%\.minecraft\resourcepacks" aria-label="Copiar caminho da pasta de resource packs"><svg class="ic"><use href="#i-copy"/></svg><span>Copiar</span></button>
+              </div>
+              <p class="dica">Não coloque clientes standalone (Lunar, Badlion, Kuro etc.) na pasta de mods: eles não são mods Forge e impedem o jogo de carregar. Para ativar uma textura, abra <b>Opções → Pacotes de recursos</b> no jogo.</p>
             </div>
           </li>
           <li class="passo revelar">
@@ -265,8 +271,9 @@
           <h3>Instalador automático</h3>
           <p>Gera um script do PowerShell que baixa todos os mods com download direto, verifica a pasta e ainda lista os que precisam ser baixados manualmente.</p>
           <ul class="instalador-lista">
-            <li><svg class="ic"><use href="#i-check"/></svg> <b id="instDiretos">58</b> mods baixados direto dos fontes oficiais</li>
-            <li><svg class="ic"><use href="#i-check"/></svg> Cria a pasta <code>mods</code> se não existir</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> <b id="instMods">58</b> mods baixados direto dos fontes oficiais para <code>mods</code></li>
+            <li><svg class="ic"><use href="#i-check"/></svg> <b id="instTexturas">8</b> texturas 16x baixadas para <code>resourcepacks</code></li>
+            <li><svg class="ic"><use href="#i-check"/></svg> Cria as pastas se não existirem</li>
             <li><svg class="ic"><use href="#i-check"/></svg> Não sobrescreve arquivos que já estão lá</li>
             <li><svg class="ic"><use href="#i-check"/></svg> Mostra no final a lista dos mods manuais</li>
           </ul>
@@ -296,8 +303,8 @@
       </div>
       <div class="faq-lista revelar">
         <details>
-          <summary>O site e os mods são gratuitos? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
-          <p>Sim. O catálogo é aberto e os botões levam direto às páginas oficiais dos autores (Modrinth, CurseForge, GitHub e sites oficiais). Nós não vendemos nada e não hospedamos os arquivos dos mods.</p>
+          <summary>O site, os mods e as texturas são gratuitos? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Sim. O catálogo é aberto e os botões levam direto às páginas oficiais dos autores (Modrinth, CurseForge, GitHub e sites oficiais). Nós não vendemos nada e não hospedamos os arquivos dos mods nem das texturas.</p>
         </details>
         <details>
           <summary>Os downloads são seguros? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
@@ -310,6 +317,10 @@
         <details>
           <summary>Por que alguns mods abrem uma página em vez de baixar direto? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
           <p>Alguns mods não têm build 1.8.9 no Modrinth ou têm o download direto bloqueado pelo CDN (ex.: OptiFine, ToroHealth, Sound Filters, FastCraft, Hwyla, NEI, NickHider, BlockOverlay, HitDelayFix, MemoryFix e 5zig). Nesses casos o botão abre a página oficial já filtrada para 1.8.9, onde você escolhe o arquivo.</p>
+        </details>
+        <details>
+          <summary>Como instalar as texturas 16x? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Baixe o arquivo <code>.zip</code> e coloque em <code>%APPDATA%\.minecraft\resourcepacks</code> sem descompactar (o instalador automático já faz isso). No jogo, abra <b>Opções → Pacotes de recursos</b>, passe o pacote para a coluna da direita e clique em <b>Concluído</b>. Pacotes com céu personalizado ou desfoque de movimento podem pedir o <b>OptiFine</b>.</p>
         </details>
         <details>
           <summary>Qual versão do Minecraft e do Java eu preciso? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
@@ -338,7 +349,7 @@
         </span>
         <span class="marca-texto"><b>NOVA</b><small>1.8.9</small></span>
       </a>
-      <p>Catálogo aberto de mods para Minecraft 1.8.9 Forge. Feito para a comunidade de Bedwars, Skywars, PvP e Survival.</p>
+      <p>Catálogo aberto de mods e texturas 16x para Minecraft 1.8.9 Forge. Feito para a comunidade de Bedwars, Skywars, PvP e Survival.</p>
     </div>
     <div class="rodape-col">
       <h4>Site</h4>
@@ -355,7 +366,7 @@
     </div>
   </div>
   <div class="container rodape-fim">
-    <p>Não afiliado à Mojang Studios ou Microsoft. Minecraft é uma marca da Mojang Studios. Todos os mods pertencem aos seus respectivos autores.</p>
+    <p>Não afiliado à Mojang Studios ou Microsoft. Minecraft é uma marca da Mojang Studios. Todos os mods e texturas pertencem aos seus respectivos autores. Lista de texturas 16x baseada no ranking do <a href="https://minecraft.pl/pt-br/texturas-pvp/1-8-9" target="_blank" rel="noopener noreferrer" style="color:var(--ciano)">minecraft.pl</a>.</p>
     <p>© <span id="ano"></span> NOVA 1.8.9 · <span id="rodapeGerado"></span></p>
   </div>
 </footer>
@@ -365,8 +376,8 @@
   <div class="modal-caixa">
     <button class="modal-fechar" type="button" data-fechar-modal aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
     <span class="sobre">Instalador automático</span>
-    <h2 id="modalTitulo">Baixar todos os mods</h2>
-    <p class="modal-sub">O script baixa os <b id="modalDiretos">58</b> mods com download direto para <code>%APPDATA%\.minecraft\mods</code> e mostra no final os <b id="modalManuais">11</b> que precisam ser baixados pela página oficial.</p>
+    <h2 id="modalTitulo">Baixar todos os mods e texturas</h2>
+    <p class="modal-sub">O script baixa os <b id="modalMods">58</b> mods para <code>%APPDATA%\.minecraft\mods</code>, as <b id="modalTexturas">8</b> texturas 16x para <code>%APPDATA%\.minecraft\resourcepacks</code> e mostra no final os <b id="modalManuais">11</b> mods que precisam ser baixados pela página oficial.</p>
 
     <div class="modal-acoes">
       <button class="btn btn-primario" type="button" id="btnBaixarPs1">
@@ -384,8 +395,9 @@
 
     <div class="modal-secoes">
       <div>
-        <h3><svg class="ic"><use href="#i-check"/></svg> Download direto (<span id="modalListaDiretos">58</span>)</h3>
-        <p class="modal-obs">Modrinth, CurseForge CDN e GitHub Releases. O script não sobrescreve jars que já existem na pasta.</p>
+        <h3><svg class="ic"><use href="#i-check"/></svg> Download direto (<span id="modalListaDiretos">66</span>)</h3>
+        <p class="modal-obs">Modrinth, CurseForge CDN e GitHub Releases. Os mods vão para <code>mods</code> e as texturas <code>.zip</code> para <code>resourcepacks</code>; o script não sobrescreve arquivos que já existem.</p>
+        <ul class="modal-lista modal-lista-texturas" id="modalListaTexturas"></ul>
       </div>
       <div>
         <h3><svg class="ic"><use href="#i-external"/></svg> Abrem a página oficial (<span id="modalListaManuais">11</span>)</h3>
