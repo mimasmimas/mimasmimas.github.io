@@ -46,8 +46,10 @@ def analisar_instancia(inst: Instancia, cat: Catalogo, hw: dict) -> dict:
                 )
 
     mods_faltando = [m for m in cat.mods if m["id"] not in mods_instalados]
-    mods_falt_diretos = [m for m in mods_faltando if cat.tem_download_direto(m)]
-    mods_falt_manuais = [m for m in mods_faltando if not cat.tem_download_direto(m)]
+    mods_falt_alternativos = [m for m in mods_faltando if cat.eh_alternativa(m)]
+    mods_falt_recomendados = [m for m in mods_faltando if not cat.eh_alternativa(m)]
+    mods_falt_diretos = [m for m in mods_falt_recomendados if cat.tem_download_direto(m)]
+    mods_falt_manuais = [m for m in mods_falt_recomendados if not cat.tem_download_direto(m)]
 
     tex_faltando = [t for t in cat.texturas if t["id"] not in tex_instaladas]
     tex_falt_diretas = [t for t in tex_faltando if cat.tem_download_direto(t)]
@@ -95,8 +97,12 @@ def analisar_instancia(inst: Instancia, cat: Catalogo, hw: dict) -> dict:
         "deps_faltando": deps_faltando,
         "resumo": {
             "mods_total": len(cat.mods),
+            "mods_recomendados": len(cat.mods_recomendados),
+            "mods_alternativos": len(cat.mods_alternativos),
             "mods_instalados": len(mods_instalados),
-            "mods_faltando": len(mods_faltando),
+            "mods_faltando": len(mods_falt_recomendados),
+            "mods_faltando_recomendados": len(mods_falt_recomendados),
+            "mods_faltando_alternativos": len(mods_falt_alternativos),
             "mods_faltando_diretos": len(mods_falt_diretos),
             "mods_faltando_manuais": len(mods_falt_manuais),
             "texturas_total": len(cat.texturas),

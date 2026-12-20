@@ -21,7 +21,7 @@ CHAVES_MOD = {
     "nickhider": ["nickhider"],
     "blockoverlay": ["blockoverlay"],
     "notenoughitems": ["notenoughitems"],
-    "hwyla": ["hwyla"],
+    "waila": ["waila"],
     "betterdrop": ["betterdrop"],
     "fastrecraft": ["fastrecraft"],
     "fyus-waypoints": ["fyus"],
@@ -30,7 +30,6 @@ CHAVES_MOD = {
     "fastchat": ["fastchat"],
 }
 CHAVES_EXTRAS = {
-    "armorstatushud": ["armorstatushud"],
     "statuseffecthud": ["statuseffecthud"],
     "directionhud": ["directionhud"],
     "bspkrscore": ["bspkrscore"],
@@ -38,7 +37,6 @@ CHAVES_EXTRAS = {
     "texfix": ["texfix"],
     "voxelmap": ["voxelmap"],
     "minecraftcapes": ["minecraftcapes"],
-    "ctjs": ["chattriggers"],
     "tcpnodelaymod": ["tcpnodelay"],
     "autogg-reimagined": ["autogg"],
 }

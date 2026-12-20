@@ -301,7 +301,7 @@ class Api:
                 faltam_mods = [
                     m
                     for m in self._cat.mods
-                    if m["id"] not in mods_instalados and m.get("downloadUrl")
+                    if m["id"] not in mods_instalados and self._cat.recomendado_auto(m)
                 ]
                 faltam_tex = [
                     t
@@ -313,7 +313,7 @@ class Api:
                 if not ids:
                     return {
                         "ok": False,
-                        "erro": "Você já tem todos os mods e texturas com download direto nesta instância.",
+                        "erro": "Você já tem todos os mods recomendados e texturas com download direto nesta instância.",
                     }
                 itens, erro = self._montar_itens(ids)
                 if erro:

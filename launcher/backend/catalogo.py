@@ -47,6 +47,23 @@ class Catalogo:
         return bool(item and (item.get("downloadUrl") or item.get("fonte") == "modrinth"))
 
     @staticmethod
+    def eh_alternativa(item: dict) -> bool:
+        return bool(item and item.get("papel") == "alternativa")
+
+    @classmethod
+    def recomendado_auto(cls, item: dict) -> bool:
+        """Instalação automática: download direto e não é alternativa."""
+        return cls.tem_download_direto(item) and not cls.eh_alternativa(item)
+
+    @property
+    def mods_recomendados(self) -> list[dict]:
+        return [m for m in self.mods if not self.eh_alternativa(m)]
+
+    @property
+    def mods_alternativos(self) -> list[dict]:
+        return [m for m in self.mods if self.eh_alternativa(m)]
+
+    @staticmethod
     def arquivo_item(item: dict) -> str:
         if item.get("arquivo"):
             return str(item["arquivo"])

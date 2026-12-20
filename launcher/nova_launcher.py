@@ -72,6 +72,9 @@ def selftest(destino: str) -> int:
             "mods": len(cat.mods),
             "texturas": len(cat.texturas),
             "diretos": sum(1 for i in cat.itens if i.get("downloadUrl")),
+            "mods_recomendados": len(cat.mods_recomendados),
+            "mods_alternativos": len(cat.mods_alternativos),
+            "mods_auto": sum(1 for i in cat.mods if cat.recomendado_auto(i)),
             "categorias": len(cat.categorias),
         }
         rel["ui"] = {nome: (ui / nome).is_file() for nome in ("index.html", "style.css", "app.js")}
@@ -130,12 +133,15 @@ def selftest(destino: str) -> int:
             "erros_match": erros_match[:10],
         }
         rel["ok"] = bool(
-            rel["catalogo"]["itens"] == 123
-            and rel["catalogo"]["mods"] == 88
+            rel["catalogo"]["itens"] == 121
+            and rel["catalogo"]["mods"] == 86
             and rel["catalogo"]["texturas"] == 35
-            and rel["catalogo"]["diretos"] == 102
+            and rel["catalogo"]["diretos"] == 101
+            and rel["catalogo"]["mods_recomendados"] == 71
+            and rel["catalogo"]["mods_alternativos"] == 15
+            and rel["catalogo"]["mods_auto"] == 56
             and all(rel["ui"][k] for k in ("index.html", "style.css", "app.js"))
-            and rel["chaves"]["mods_com_chaves"] == 88
+            and rel["chaves"]["mods_com_chaves"] == 86
             and rel["chaves"]["texturas_com_chaves"] == 35
             and not erros_match
         )

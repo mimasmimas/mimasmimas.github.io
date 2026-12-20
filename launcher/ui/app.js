@@ -54,6 +54,7 @@
   // ------------------------------------------------------------------ catálogo
   const ehTextura = (item) => Boolean(item && (item.tipo === 'textura' || item.cat === 'texturas'));
   const temDownloadDireto = (item) => Boolean(item && (item.downloadUrl || item.fonte === 'modrinth'));
+  const ehAlternativa = (item) => Boolean(item && item.papel === 'alternativa');
 
   const versaoVisivel = (item) => {
     if (ehTextura(item)) return item && item.res ? String(item.res) : '';
@@ -309,7 +310,8 @@
 
   // ------------------------------------------------------------------ tela ANÁLISE
   function chipMod(mod, ok) {
-    return `<span class="chip-nome ${ok ? 'ok' : ''}" title="${esc(mod.nome)}"><svg class="ic"><use href="#${ok ? 'i-check' : 'i-package'}"/></svg>${esc(mod.nome)}</span>`;
+    const alt = !ok && ehAlternativa(mod) ? ' <small>(alternativo)</small>' : '';
+    return `<span class="chip-nome ${ok ? 'ok' : ''}" title="${esc(mod.nome)}"><svg class="ic"><use href="#${ok ? 'i-check' : 'i-package'}"/></svg>${esc(mod.nome)}${alt}</span>`;
   }
 
   function renderAnalise() {
@@ -368,6 +370,11 @@
     // Barras de progresso
     const pctMods = r.mods_total ? Math.round((r.mods_instalados / r.mods_total) * 100) : 0;
     const pctTex = r.texturas_total ? Math.round((r.texturas_instaladas / r.texturas_total) * 100) : 0;
+    const altFaltam = Number(r.mods_faltando_alternativos) || 0;
+    const detMods = (r.mods_faltando === 0
+      ? '<span class="ok">Todos os mods recomendados estão instalados.</span>'
+      : `Faltam <b>${r.mods_faltando}</b> recomendados: <b>${r.mods_faltando_diretos}</b> com download direto e <b>${r.mods_faltando_manuais}</b> que abrem a página oficial.`)
+      + (altFaltam > 0 ? ` Mais <b>${altFaltam}</b> alternativos (não são instalados automaticamente).` : '');
     $('#progressos').innerHTML = `
       <div class="prog-card" style="--c:#b6f34a">
         <div class="prog-topo">
@@ -375,9 +382,7 @@
           <div class="prog-num">${r.mods_instalados}<small> / ${r.mods_total}</small></div>
         </div>
         <div class="prog-barra"><i style="width:${pctMods}%"></i></div>
-        <div class="prog-det">${r.mods_faltando === 0
-          ? '<span class="ok">Todos os mods do pacote estão instalados.</span>'
-          : `Faltam <b>${r.mods_faltando}</b>: <b>${r.mods_faltando_diretos}</b> com download direto e <b>${r.mods_faltando_manuais}</b> que abrem a página oficial.`}</div>
+        <div class="prog-det">${detMods}</div>
       </div>
       <div class="prog-card" style="--c:#fb923c">
         <div class="prog-topo">
@@ -472,6 +477,8 @@
     const instaladosMods = estado.mods.filter((m) => a.mods_instalados[m.id]);
     const instaladasTex = estado.texturas.filter((t) => a.texturas_instaladas[t.id]);
     const faltamMods = estado.mods.filter((m) => !a.mods_instalados[m.id]);
+    const faltamRecomendados = faltamMods.filter((m) => !ehAlternativa(m));
+    const faltamAlternativos = faltamMods.filter(ehAlternativa);
     const faltamTex = estado.texturas.filter((t) => !a.texturas_instaladas[t.id]);
     const outros = a.outros_jars || [];
 
@@ -481,7 +488,8 @@
     ].join('');
 
     const chipsFaltam = [
-      ...faltamMods.map((m) => chipMod(m, false)),
+      ...faltamRecomendados.map((m) => chipMod(m, false)),
+      ...faltamAlternativos.map((m) => chipMod(m, false)),
       ...faltamTex.map((t) => chipMod(t, false)),
     ].join('');
 
@@ -492,7 +500,7 @@
         <div class="detalhes-corpo">${chipsInstalados ? `<div class="lista-chips">${chipsInstalados}</div>` : '<p class="rec-vazio" style="margin-top:0">Nenhum mod ou textura do pacote instalado ainda.</p>'}</div>
       </details>
       <details class="detalhes">
-        <summary><svg class="ic"><use href="#i-chevron-down"/></svg> Ainda faltam <small>${faltamMods.length} mods · ${faltamTex.length} texturas</small></summary>
+        <summary><svg class="ic"><use href="#i-chevron-down"/></svg> Ainda faltam <small>${faltamRecomendados.length} recomendados · ${faltamAlternativos.length} alternativos · ${faltamTex.length} texturas</small></summary>
         <div class="detalhes-corpo">${chipsFaltam ? `<div class="lista-chips">${chipsFaltam}</div>` : '<p class="rec-vazio" style="margin-top:0">Nada faltando — pacote completo!</p>'}</div>
       </details>
       ${outros.length ? `
@@ -514,16 +522,16 @@
     const txt = $('#txtPacoteLoja');
     if (!inst) {
       btn.disabled = true;
-      txt.textContent = 'Instalar pacote completo';
+      txt.textContent = 'Instalar recomendados';
     } else if (r) {
       const partes = [];
       if (r.mods_faltando_diretos > 0) partes.push(`${r.mods_faltando_diretos} mod${r.mods_faltando_diretos === 1 ? '' : 's'}`);
       if (r.texturas_faltando_diretas > 0) partes.push('1 textura');
       btn.disabled = partes.length === 0;
-      txt.textContent = partes.length ? `Instalar pacote (${partes.join(' + ')})` : 'Pacote já instalado';
+      txt.textContent = partes.length ? `Instalar recomendados (${partes.join(' + ')})` : 'Pacote já instalado';
     } else {
       btn.disabled = false;
-      txt.textContent = 'Instalar pacote completo';
+      txt.textContent = 'Instalar recomendados';
     }
 
     const aviso = $('#avisoLoja');
@@ -977,7 +985,7 @@
     if (!inst) return;
     const a = estado.analise;
     if (a && a.resumo.mods_faltando_diretos === 0 && a.resumo.texturas_faltando_diretas === 0) {
-      toast('Esta instância já tem todos os mods e texturas com download direto.', 'ok');
+      toast('Esta instância já tem todos os mods recomendados e texturas com download direto.', 'ok');
       return;
     }
     if (!inst.tem_forge_189) {

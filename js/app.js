@@ -50,9 +50,15 @@
   const temDownloadDireto = (m) => Boolean(m && (m.downloadUrl || m.fonte === 'modrinth'));
 
   const ehTextura = (m) => Boolean(m && (m.tipo === 'textura' || m.cat === 'texturas'));
+  const ehAlternativa = (m) => Boolean(m && m.papel === 'alternativa');
   const listaDiretos = () => MODS.filter(temDownloadDireto);
   const listaManuais = () => MODS.filter((m) => !temDownloadDireto(m));
   const listaTexturas = () => MODS.filter(ehTextura);
+  const listaAlternativas = () => MODS.filter(ehAlternativa);
+  // Instalação automática (site, instalador .ps1, analisador e Nova Launcher):
+  // só mods recomendados (papel diferente de "alternativa") com download direto + 1 textura sorteada.
+  const listaAutoInstalaveis = () => MODS.filter((m) => temDownloadDireto(m) && !ehAlternativa(m));
+  const listaModsRecomendados = () => listaAutoInstalaveis().filter((m) => !ehTextura(m));
 
   const versaoVisivel = (m) => {
     if (ehTextura(m)) return m && m.res ? String(m.res) : '';
@@ -100,16 +106,19 @@
     const manuais = total - diretos;
     const texturas = listaTexturas().length;
     const mods = total - texturas;
-    const modsDiretos = listaDiretos().filter((m) => !ehTextura(m)).length;
     const texturasDiretas = listaDiretos().filter(ehTextura).length;
+    const modsRecomendados = listaModsRecomendados().length;
+    const alternativas = listaAlternativas().length;
+    const modsManuais = listaManuais().filter((m) => !ehTextura(m) && !ehAlternativa(m)).length;
     const set = (id, valor) => { const el = document.getElementById(id); if (el) el.textContent = valor; };
     set('statTotal', total); set('statDiretos', diretos); set('statCategorias', CATS.length);
     set('statModsHero', mods); set('statTexturasHero', texturas);
-    set('instDiretos', diretos); set('instMods', modsDiretos); set('instTexturas', 1);
-    set('passoMods', modsDiretos); set('passoTexturas', 1);
-    set('modalDiretos', diretos); set('modalMods', modsDiretos); set('modalTexturas', 1); set('modalManuais', manuais);
+    set('instDiretos', diretos); set('instMods', modsRecomendados); set('instTexturas', 1);
+    set('passoMods', modsRecomendados); set('passoTexturas', 1);
+    set('modalDiretos', diretos); set('modalMods', modsRecomendados); set('modalTexturas', 1); set('modalManuais', manuais);
     set('modalListaDiretos', diretos); set('modalListaManuais', manuais);
-    set('analiseMods', mods); set('analiseTexturas', texturas); set('analiseModsDiretos', modsDiretos); set('analiseTexturasDiretas', texturasDiretas);
+    set('analiseMods', mods); set('analiseTexturas', texturas); set('analiseModsDiretos', modsRecomendados); set('analiseTexturasDiretas', texturasDiretas);
+    set('analiseAlternativas', alternativas); set('analiseModsManuais', modsManuais);
     set('rodapeGerado', `Catálogo atualizado em ${fmtData(META.geradoEm)}`);
     set('modalData', fmtData(META.geradoEm));
     set('ano', new Date().getFullYear());
@@ -392,18 +401,20 @@
   const ps = (s) => "'" + String(s == null ? '' : s).replace(/'/g, "''") + "'";
 
   function gerarPs1() {
-    const diretos = listaDiretos();
-    const modsDiretos = diretos.filter((m) => !ehTextura(m));
-    const texturasDiretas = diretos.filter(ehTextura);
+    const auto = listaAutoInstalaveis();
+    const modsRecomendados = auto.filter((m) => !ehTextura(m));
+    const texturasDiretas = auto.filter(ehTextura);
     const texturaSorteada = texturasDiretas[Math.floor(Math.random() * texturasDiretas.length)];
     const manuais = listaManuais();
+    const alternativas = listaAlternativas();
     const linhas = [];
     linhas.push('# ============================================================================');
     linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador automatico de mods + 1 textura sorteada`);
     linhas.push(`# Gerado em ${fmtData(META.geradoEm)} pelo site ${META.nome || 'NOVA'} ${META.versao || '1.8.9'}`);
-    linhas.push(`# ${modsDiretos.length} mods vao para .minecraft\\mods | 1 textura sorteada (entre ${texturasDiretas.length}: 8x, 16x e 32x) vai para .minecraft\\resourcepacks`);
+    linhas.push(`# ${modsRecomendados.length} mods recomendados vao para .minecraft\\mods | 1 textura sorteada (entre ${texturasDiretas.length}: 8x, 16x e 32x) vai para .minecraft\\resourcepacks`);
     linhas.push(`# Textura sorteada: ${texturaSorteada.nome} (${texturaSorteada.arquivo})`);
     linhas.push(`# ${manuais.length} itens (mods e texturas) abrem pagina para baixar (lista no final)`);
+    linhas.push(`# ${alternativas.length} mods alternativos nao sao instalados automaticamente (lista no final)`);
     linhas.push('# Como usar: abra o Windows PowerShell e rode o comando abaixo (o arquivo fica em Downloads):');
     linhas.push('#   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\\Downloads\\instalar-mods-nova-1.8.9.ps1"');
     linhas.push('# ============================================================================');
@@ -433,7 +444,7 @@
     linhas.push('');
     linhas.push('$itens = @(');
     const itensPs = [];
-    modsDiretos.forEach((m) => {
+    modsRecomendados.forEach((m) => {
       const url = m.downloadUrl || '';
       const arquivo = m.arquivo || (m.slug ? m.slug + '.jar' : m.id + '.jar');
       itensPs.push(`  @{ nome = ${ps(m.nome)}; arquivo = ${ps(arquivo)}; url = ${ps(url)}; pasta = 'mods' }`);
@@ -483,20 +494,28 @@
     linhas.push('Write-Host "Baixe manualmente estes itens (mods e texturas; abrem a pagina indicada):" -ForegroundColor Yellow');
     linhas.push('foreach ($m in $manuais) { Write-Host ("  - " + $m.nome + ": " + $m.url) }');
     linhas.push('');
+    linhas.push('$alternativas = @(');
+    const alternativasPs = alternativas.map((m) => `  @{ nome = ${ps(m.nome)}; url = ${ps(m.url || '')} }`);
+    linhas.push(alternativasPs.join(',\r\n'));
+    linhas.push(')');
+    linhas.push('Write-Host ""');
+    linhas.push('Write-Host "Mods alternativos (nao instalados automaticamente; baixe um a um no site se quiser):" -ForegroundColor Yellow');
+    linhas.push('foreach ($a in $alternativas) { Write-Host ("  - " + $a.nome + ": " + $a.url) }');
+    linhas.push('');
     linhas.push('Write-Host ""');
     linhas.push('Write-Host "Pronto! Abra o perfil Forge 1.8.9 no launcher. Pressione Enter para sair."');
     linhas.push('[void](Read-Host)');
     linhas.push('');
-    return { texto: '\uFEFF' + linhas.join('\r\n'), textura: texturaSorteada };
+    return { texto: '\uFEFF' + linhas.join('\r\n'), textura: texturaSorteada, mods: modsRecomendados.length };
   }
 
   function baixarInstalador() {
-    const { texto, textura } = gerarPs1();
+    const { texto, textura, mods } = gerarPs1();
     const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     dispararDownload(url, 'instalar-mods-nova-1.8.9.ps1');
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    toast(`Instalador gerado: 70 mods + textura ${textura.nome} (sorteada)`);
+    toast(`Instalador gerado: ${mods} mods recomendados + textura ${textura.nome} (sorteada)`);
   }
 
   const COMANDO_PS1 = 'powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\\Downloads\\instalar-mods-nova-1.8.9.ps1"';
@@ -526,12 +545,12 @@
   const CHAVES_MOD = {
     optifine: ['optifine'], fastcraft: ['fastcraft'], memoryfix: ['memoryfix'], hitdelayfix: ['hitdelayfix'],
     torohealth: ['torohealth'], pingtag: ['pingtag'], 'powns-coords-hud': ['powns'], oldanimationsmod: ['oldanimations'],
-    nickhider: ['nickhider'], blockoverlay: ['blockoverlay'], notenoughitems: ['notenoughitems'], hwyla: ['hwyla'],
+    nickhider: ['nickhider'], blockoverlay: ['blockoverlay'], notenoughitems: ['notenoughitems'], waila: ['waila'],
     betterdrop: ['betterdrop'], fastrecraft: ['fastrecraft'], 'fyus-waypoints': ['fyus'], 'sound-filters': ['soundfilters'],
     '5zig': ['5zig'], fastchat: ['fastchat'],
   };
   const CHAVES_EXTRAS = {
-    armorstatushud: ['armorstatushud'], statuseffecthud: ['statuseffecthud'], directionhud: ['directionhud'],
+    statuseffecthud: ['statuseffecthud'], directionhud: ['directionhud'],
     bspkrscore: ['bspkrscore'], statsify: ['statsify'], texfix: ['texfix'], voxelmap: ['voxelmap'],
     minecraftcapes: ['minecraftcapes'], ctjs: ['chattriggers'], tcpnodelaymod: ['tcpnodelay'],
     'autogg-reimagined': ['autogg'],
@@ -561,13 +580,15 @@
     const mods = MODS.filter((m) => !ehTextura(m)).slice()
       .sort((a, b) => ordemCategoria(a.cat) - ordemCategoria(b.cat));
     const texturas = listaTexturas();
-    const modsDiretos = mods.filter(temDownloadDireto);
+    const modsRecomendados = mods.filter((m) => temDownloadDireto(m) && !ehAlternativa(m));
+    const alternativas = mods.filter(ehAlternativa);
     const linhas = [];
     linhas.push('# ============================================================================');
     linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - analisador do PC e instalador dos mods recomendados`);
     linhas.push(`# Gerado em ${fmtData(META.geradoEm)} pelo site ${META.nome || 'NOVA'} ${META.versao || '1.8.9'}`);
-    linhas.push(`# Le o PC localmente e mostra os nomes dos ${mods.length} mods recomendados pelo site (instalados x faltando).`);
-    linhas.push(`# Se voce responder S, baixa os mods recomendados que faltam (${modsDiretos.length} com download direto) + 1 textura aleatoria.`);
+    linhas.push(`# Le o PC localmente e mostra os nomes dos ${mods.length} mods do site (instalados x faltando).`);
+    linhas.push(`# Se voce responder S, baixa os mods recomendados que faltam (${modsRecomendados.length} com download direto) + 1 textura aleatoria.`);
+    linhas.push(`# Os ${alternativas.length} mods alternativos nao sao instalados automaticamente.`);
     linhas.push('# Nada e enviado para a internet; a rede so e usada se voce responder S.');
     linhas.push('# Como usar: abra o Windows PowerShell e rode o comando abaixo (o arquivo fica em Downloads):');
     linhas.push('#   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\\Downloads\\analisar-pc-nova-1.8.9.ps1"');
@@ -781,8 +802,10 @@ if ($forge.Count -eq 0) { Write-Host "  Dica: instale o Forge 1.8.9: https://fil
 
 Write-Secao "4/4 Mods recomendados pelo site NOVA 1.8.9"
 $faltam = @($mods | Where-Object { -not $instalados.ContainsKey($_.nome) })
-$faltamDiretos = @($faltam | Where-Object { $_.direto })
-$faltamManuais = @($faltam | Where-Object { -not $_.direto })
+$faltamRecomendados = @($faltam | Where-Object { $_.papel -ne 'alternativa' })
+$faltamAuto = @($faltamRecomendados | Where-Object { $_.direto })
+$faltamManuais = @($faltamRecomendados | Where-Object { -not $_.direto })
+$faltamAlternativas = @($faltam | Where-Object { $_.papel -eq 'alternativa' })
 $jaTenho = $mods.Count - $faltam.Count
 
 Write-Host ""
@@ -793,9 +816,9 @@ foreach ($m in $mods) {
 }
 
 Write-Host ""
-Write-Host ("  Faltando (" + $faltam.Count + " de " + $mods.Count + "):") -ForegroundColor Yellow
+Write-Host ("  Faltando entre os recomendados (" + $faltamRecomendados.Count + " de " + $mods.Count + "):") -ForegroundColor Yellow
 $catAtual = ''
-foreach ($m in $faltam) {
+foreach ($m in $faltamRecomendados) {
   if ($m.cat -ne $catAtual) {
     $catAtual = $m.cat
     $rotulo = $catAtual
@@ -804,10 +827,26 @@ foreach ($m in $faltam) {
   }
   $tag = 'abre pagina para baixar'
   if ($m.direto) { $tag = 'download direto' }
-  if ($m.papel -eq 'alternativa') { $tag = 'alternativa, ' + $tag }
   if ($m.papel -eq 'dependencia') { $tag = 'dependencia, ' + $tag }
   if ($m.papel -eq 'opcional') { $tag = 'opcional, ' + $tag }
   Write-Host ("      - " + $m.nome + " (" + $tag + ")")
+}
+
+if ($faltamAlternativas.Count -gt 0) {
+  Write-Host ""
+  Write-Host ("  Alternativas que faltam (" + $faltamAlternativas.Count + " de " + $mods.Count + ") - nao sao instaladas automaticamente:") -ForegroundColor Yellow
+  $catAtual = ''
+  foreach ($m in $faltamAlternativas) {
+    if ($m.cat -ne $catAtual) {
+      $catAtual = $m.cat
+      $rotulo = $catAtual
+      if ($nomesCat.ContainsKey($catAtual)) { $rotulo = $nomesCat[$catAtual] }
+      Write-Host ("    " + $rotulo + ":") -ForegroundColor Cyan
+    }
+    $tag = 'abre pagina para baixar'
+    if ($m.direto) { $tag = 'download direto' }
+    Write-Host ("      - " + $m.nome + " (alternativa, " + $tag + ")")
+  }
 }
 
 Write-Host ""
@@ -820,8 +859,11 @@ $texFaltam = $texturas.Count - $texInstaladas.Count
 if ($texFaltam -gt 0) { Write-Host ("    Faltam " + $texFaltam + " texturas do site (voce pode baixar 1 textura aleatoria no final).") -ForegroundColor DarkGray }
 
 Write-Titulo "RESULTADO DA ANALISE"
-Write-Host ("  Voce ja tem " + $jaTenho + " dos " + $mods.Count + " mods recomendados pelo site.") -ForegroundColor Green
-Write-Host ("  Faltam " + $faltam.Count + ": " + $faltamDiretos.Count + " com download direto e " + $faltamManuais.Count + " que abrem pagina para baixar.")
+Write-Host ("  Voce ja tem " + $jaTenho + " dos " + $mods.Count + " mods do site.") -ForegroundColor Green
+Write-Host ("  Faltam " + $faltamRecomendados.Count + " mods recomendados: " + $faltamAuto.Count + " com download direto e " + $faltamManuais.Count + " que abrem pagina para baixar.")
+if ($faltamAlternativas.Count -gt 0) {
+  Write-Host ("  Alternativas que faltam: " + $faltamAlternativas.Count + " (nao sao instaladas automaticamente).") -ForegroundColor DarkGray
+}
 if ($outrosMods.Count -gt 0) {
   Write-Host ("  Outros .jar na pasta mods (fora do site ou versao repetida): " + $outrosMods.Count) -ForegroundColor DarkGray
   $limite = [Math]::Min($outrosMods.Count, 8)
@@ -829,8 +871,8 @@ if ($outrosMods.Count -gt 0) {
   if ($outrosMods.Count -gt $limite) { Write-Host "    ..." -ForegroundColor DarkGray }
 }
 
-if ($faltamDiretos.Count -gt 0) {
-  $pergunta = "Deseja instalar agora os " + $faltamDiretos.Count + " mods recomendados que faltam + 1 textura aleatoria? (S/N)"
+if ($faltamAuto.Count -gt 0) {
+  $pergunta = "Deseja instalar agora os " + $faltamAuto.Count + " mods recomendados que faltam + 1 textura aleatoria? (S/N)"
 } else {
   $pergunta = "Voce ja tem todos os mods recomendados com download direto. Deseja baixar 1 textura aleatoria para usar? (S/N)"
 }
@@ -841,12 +883,12 @@ try { $resposta = [string](Read-Host) } catch { $resposta = 'N' }
 
 if ($resposta -match '^(?i:s|sim|y|yes)') {
   Write-Host ""
-  Write-Host "Instalando os mods que faltam e 1 textura aleatoria..." -ForegroundColor Cyan
+  Write-Host "Instalando os mods recomendados que faltam e 1 textura aleatoria..." -ForegroundColor Cyan
   foreach ($dir in @($mcDir, $modsDir, $rpDir)) {
     if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
   }
   $ok = 0; $pulados = 0; $falhas = @()
-  foreach ($m in $faltamDiretos) {
+  foreach ($m in $faltamAuto) {
     $caminho = Join-Path $modsDir $m.arquivo
     if (Test-Path -LiteralPath $caminho) {
       Write-Host ("[ja existe] " + $m.nome + " -> " + $m.arquivo) -ForegroundColor DarkGray
@@ -899,6 +941,15 @@ if ($faltamManuais.Count -gt 0) {
   Write-Host ""
   Write-Host "Mods recomendados que abrem pagina para baixar manualmente:" -ForegroundColor Yellow
   foreach ($m in $faltamManuais) { Write-Host ("  - " + $m.nome + ": " + $m.url) }
+}
+if ($faltamAlternativas.Count -gt 0) {
+  Write-Host ""
+  Write-Host "Alternativas que faltam (nao sao instaladas automaticamente; baixe pelo site se quiser):" -ForegroundColor Yellow
+  foreach ($m in $faltamAlternativas) {
+    $tag = 'abre pagina para baixar'
+    if ($m.direto) { $tag = 'download direto' }
+    Write-Host ("  - " + $m.nome + " (alternativa, " + $tag + "): " + $m.url)
+  }
 }
 $texManuais = @($texturas | Where-Object { (-not $_.direto) -and (-not $texInstaladas.ContainsKey($_.nome)) })
 if ($texManuais.Count -gt 0) {
