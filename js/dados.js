@@ -5,8 +5,8 @@ window.CATALOGO = {
     "versao": "1.8.9",
     "edicao": "Forge",
     "geradoEm": "2026-12-20",
-    "total": 77,
-    "totalMods": 69,
+    "total": 96,
+    "totalMods": 88,
     "totalTexturas": 8,
     "categorias": [
       {
@@ -106,7 +106,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/YknNc5nN/28c08fdc63482c25735ec6a2ee965347dfdadd4d_96.webp",
       "versao": "1.10.4",
       "arquivo": "PolyPatcher-1.8.9-forge-1.10.4.jar",
-      "downloads": 1265518
+      "downloads": 1265551
     },
     {
       "id": "foamfix",
@@ -130,7 +130,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/jupr7Bf5/64add3680442efc10fe427bb28d63b657bceda4d_96.webp",
       "versao": "0.6.3a",
       "arquivo": "foamfix-0.6.3a-anarchy-1.8.x.jar",
-      "downloads": 1420340
+      "downloads": 1420401
     },
     {
       "id": "betterfps",
@@ -263,6 +263,54 @@ window.CATALOGO = {
       "fonteNome": "CurseForge (busca)"
     },
     {
+      "id": "texfix",
+      "nome": "TexFix V",
+      "cat": "desempenho",
+      "fonte": "curseforge",
+      "slug": "texfix",
+      "papel": "principal",
+      "desc": "Libera da RAM os sprites de textura não animados depois que já foram enviados para a GPU, reduzindo o consumo de memória — útil com muitos mods e pacotes de textura.",
+      "tags": [
+        "Memória",
+        "Texturas"
+      ],
+      "nota": "Cliente apenas; compatível com FoamFix e com a grande maioria dos mods.",
+      "tipo": "mod",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://mediafilez.forgecdn.net/files/2540/156/TexFix%20V-1.8.9-4.0.jar",
+      "fonteNome": "CurseForge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/texfix",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/136/910/256/256/636511081139794545.png",
+      "versao": "1.8.9",
+      "arquivo": "TexFix V-1.8.9-4.0.jar",
+      "display": "TexFix V-1.8.9-4.0",
+      "fileId": 2540156
+    },
+    {
+      "id": "tcpnodelaymod",
+      "nome": "TcpNoDelayMod",
+      "cat": "desempenho",
+      "fonte": "github",
+      "papel": "principal",
+      "repo": "https://github.com/prplz/TcpNoDelayMod",
+      "versao": "2.0",
+      "compat": "1.8.9",
+      "downloadUrl": "https://github.com/prplz/TcpNoDelayMod/releases/download/2.0/TcpNoDelayMod-2.0.jar",
+      "arquivo": "TcpNoDelayMod-2.0.jar",
+      "desc": "Ativa o TCP_NODELAY no socket do Minecraft para desligar o algoritmo de Nagle, reduzindo pequenos atrasos no envio de pacotes — ajuda na responsividade em servidores.",
+      "tags": [
+        "Rede",
+        "Latência",
+        "Ping"
+      ],
+      "nota": "Do mesmo autor do MemoryFix e MouseDelayFix (prplz); atua só na rede, sem modificar o jogo.",
+      "tipo": "mod",
+      "deps": [],
+      "fonteNome": "GitHub",
+      "url": "https://github.com/prplz/TcpNoDelayMod"
+    },
+    {
       "id": "animations",
       "nome": "OverflowAnimations",
       "cat": "pvp",
@@ -285,7 +333,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4Hfmgaef/bc0c125f61b7ceb61d2c679f50fb5624edd383ef_96.webp",
       "versao": "v2.2.5",
       "arquivo": "OverflowAnimations-1.8.9-forge-2.2.5.jar",
-      "downloads": 1988093
+      "downloads": 1988611
     },
     {
       "id": "old-animations-mod",
@@ -335,7 +383,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/fyBGPUFt/6b33541894ba4d5c767ba2070b4557a804374f28_96.webp",
       "versao": "2.3.0",
       "arquivo": "BetterSprinting-1.8.9-v2.3.0.jar",
-      "downloads": 49532
+      "downloads": 49535
     },
     {
       "id": "evergreenhud",
@@ -361,7 +409,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1yIQcc2b/f93cb465efcfb2db1624238ccc659a280c8c07e7_96.webp",
       "versao": "v2.1.7",
       "arquivo": "EvergreenHUD-1.8.9-forge-2.1.7.jar",
-      "downloads": 1808659
+      "downloads": 1809462
     },
     {
       "id": "lunar-keystrokes",
@@ -386,7 +434,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/cJ6JMWV6/aa0d2dbc80ce1f81a75b21d521423a71b9c5baaa_96.webp",
       "versao": "3.1.1",
       "arquivo": "[1.8.9] Lunar Keystrokes Mod v3.1.1.jar",
-      "downloads": 133506
+      "downloads": 133509
     },
     {
       "id": "keystrokes",
@@ -411,7 +459,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/G2Hmyf0G/b4314e547cd3a50b699f7c3dfdf0ae3721120f59_96.webp",
       "versao": "v1.0.0",
       "arquivo": "Keystrokes-1.8.9-forge-1.0.0.jar",
-      "downloads": 514645
+      "downloads": 514665
     },
     {
       "id": "cpsdisplay",
@@ -436,7 +484,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/CplYGlnU/eba0009cd1878769288e186fcca2f3d718cd85da.png",
       "versao": "2.2.2",
       "arquivo": "cpsdisplay-mc1.8.9-2.2.2.jar",
-      "downloads": 76238
+      "downloads": 76239
     },
     {
       "id": "freelook",
@@ -461,7 +509,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/S1v2ASLQ/46d96f160097847f738716bd6bb5a55f439bb1ff_96.webp",
       "versao": "0.1.6+1.8.9-forge",
       "arquivo": "Freelook-0.1.6+1.8.9-forge.jar",
-      "downloads": 675420
+      "downloads": 676285
     },
     {
       "id": "perspective-mod-redux",
@@ -486,7 +534,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/GwyFsKOX/2b5bde4b04cdf8f875bbd3244bc700171a9b0873_96.webp",
       "versao": "forge-1.8.9-0.0.4",
       "arquivo": "PerspectiveModRedux-1.8.9-0.0.4.jar",
-      "downloads": 251032
+      "downloads": 251036
     },
     {
       "id": "armorstatushud",
@@ -664,7 +712,225 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/obfJASPU/946767c37f555f736d5a8aebbf29ba819a83a5c4_96.webp",
       "versao": "v1.0.3",
       "arquivo": "PolyCrosshair-1.8.9-forge-1.0.3.jar",
-      "downloads": 988648
+      "downloads": 989496
+    },
+    {
+      "id": "betterhurtcam",
+      "nome": "BetterHurtCam",
+      "cat": "pvp",
+      "fonte": "modrinth",
+      "slug": "legacy-betterhurtcam",
+      "papel": "principal",
+      "desc": "Permite ajustar com um controle deslizante o balanço da câmera ao levar dano (hurtCameraEffect), deixando a mira mais estável em PvP.",
+      "tags": [
+        "Câmera",
+        "PvP"
+      ],
+      "nota": "No Modrinth o pacote vem com o Essential Mod embutido.",
+      "tipo": "mod",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/DQKdq5re/versions/g4aoBppG/BetterHurtCam-2.2.0.jar",
+      "fonteNome": "Modrinth",
+      "projectId": "DQKdq5re",
+      "url": "https://modrinth.com/mod/legacy-betterhurtcam",
+      "icon": "https://cdn.modrinth.com/data/DQKdq5re/4bc482e2fdeaae392a39013721d3f06e0e645f0a_96.webp",
+      "versao": "2.2.0",
+      "arquivo": "BetterHurtCam-2.2.0.jar",
+      "downloads": 217445
+    },
+    {
+      "id": "damagetint",
+      "nome": "DamageTint (HitColor)",
+      "cat": "pvp",
+      "fonte": "modrinth",
+      "slug": "damagetint",
+      "papel": "principal",
+      "desc": "Muda a cor do flash vermelho que mobs e jogadores recebem ao levar dano: cor e opacidade configuráveis, fade suave e cores próprias para críticos e acertos em quem está bloqueando com espada.",
+      "tags": [
+        "Visual",
+        "PvP",
+        "Entidades"
+      ],
+      "nota": "Do time Polyfrost (OneConfig embutido no jar).",
+      "tipo": "mod",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/6zatK8W5/versions/HdS6AFjo/DamageTint-1.8.9-forge-3.3.0.jar",
+      "fonteNome": "Modrinth",
+      "projectId": "6zatK8W5",
+      "url": "https://modrinth.com/mod/damagetint",
+      "icon": "https://cdn.modrinth.com/data/6zatK8W5/b87a0d357e458f1a5a6bc904d95f179fe75a4de2_96.webp",
+      "versao": "v3.3.0",
+      "arquivo": "DamageTint-1.8.9-forge-3.3.0.jar",
+      "downloads": 1056725
+    },
+    {
+      "id": "polysprint",
+      "nome": "PolySprint (Toggle Sprint/Sneak)",
+      "cat": "pvp",
+      "fonte": "modrinth",
+      "slug": "polysprint",
+      "papel": "alternativa",
+      "desc": "Toggle sprint e sneak da Polyfrost: ative e desative com uma tecla, mantenha o estado após reiniciar, use teclas separadas das normais e acompanhe o estado no HUD.",
+      "tags": [
+        "Sprint",
+        "Toggle",
+        "HUD"
+      ],
+      "nota": "Alternativa ao Better Sprinting — os dois fazem toggle sprint/sneak; escolha apenas um.",
+      "tipo": "mod",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/i9xRThb3/versions/95qrJcnP/PolySprint-1.8.9-forge-1.0.2.jar",
+      "fonteNome": "Modrinth",
+      "projectId": "i9xRThb3",
+      "url": "https://modrinth.com/mod/polysprint",
+      "icon": "https://cdn.modrinth.com/data/i9xRThb3/38a52b70f685a97461b82f15ee7d784f2f07e64e_96.webp",
+      "versao": "v1.0.2",
+      "arquivo": "PolySprint-1.8.9-forge-1.0.2.jar",
+      "downloads": 2244809
+    },
+    {
+      "id": "vanillahud",
+      "nome": "VanillaHUD",
+      "cat": "pvp",
+      "fonte": "modrinth",
+      "slug": "vanillahud",
+      "papel": "principal",
+      "desc": "Transforma os elementos do HUD vanilla (hotbar, barra de ação, título, scoreboard/sidebar, tablist e bossbar) em componentes que você pode mover, escalar e esconder com um editor visual.",
+      "tags": [
+        "HUD",
+        "Scoreboard",
+        "Hotbar"
+      ],
+      "nota": "Do time Polyfrost (OneConfig embutido no jar).",
+      "tipo": "mod",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/pWXJaKrX/versions/hvJoY3aU/VanillaHUD-1.8.9-forge-2.2.12.jar",
+      "fonteNome": "Modrinth",
+      "projectId": "pWXJaKrX",
+      "url": "https://modrinth.com/mod/vanillahud",
+      "icon": "https://cdn.modrinth.com/data/pWXJaKrX/b84b1b6024006e54b2496c12689eaa7ad6d630c2_96.webp",
+      "versao": "v2.2.12",
+      "arquivo": "VanillaHUD-1.8.9-forge-2.2.12.jar",
+      "downloads": 2509176
+    },
+    {
+      "id": "custom-crosshair-mod",
+      "nome": "Custom Crosshair Mod",
+      "cat": "pvp",
+      "fonte": "modrinth",
+      "slug": "custom-crosshair-mod",
+      "papel": "alternativa",
+      "desc": "Personalize a mira: tamanho, cor (incluindo arco-íris), formato, mira dinâmica ao usar arco ou espada, cor adaptativa e até desenhar a sua própria mira (tecla padrão: acento grave).",
+      "tags": [
+        "Crosshair",
+        "HUD"
+      ],
+      "nota": "Projeto diferente do Custom Crosshair (realRobotix) e do PolyCrosshair — escolha apenas um mod de mira. O RAR traz a versão 0.5.1; o Modrinth já tem a 1.5.1 para 1.8.9.",
+      "tipo": "mod",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/o1tyE5vJ/versions/OepTSWVt/custom-crosshair-mod-v1.5.1-forge-mc1.8.9.jar",
+      "fonteNome": "Modrinth",
+      "projectId": "o1tyE5vJ",
+      "url": "https://modrinth.com/mod/custom-crosshair-mod",
+      "icon": "https://cdn.modrinth.com/data/o1tyE5vJ/c923dde353a2cf5b28ca9e7000de1a90f7826d99_96.webp",
+      "versao": "v1.5.1-forge-mc1.8.9",
+      "arquivo": "custom-crosshair-mod-v1.5.1-forge-mc1.8.9.jar",
+      "downloads": 1649304
+    },
+    {
+      "id": "sidebar-mod",
+      "nome": "Sidebar Mod Reloaded",
+      "cat": "pvp",
+      "fonte": "github",
+      "papel": "principal",
+      "repo": "https://github.com/Alexdoru/SidebarMod",
+      "versao": "2.1",
+      "compat": "1.8.9",
+      "downloadUrl": "https://github.com/Alexdoru/SidebarMod/releases/download/1.1/1.8.9.Sidebar.Mod.Reloaded.v1.1.jar",
+      "arquivo": "1.8.9.Sidebar.Mod.Reloaded.v1.1.jar",
+      "desc": "Personaliza a sidebar (placar lateral): escala, sombra, números vermelhos, cor de fundo com chroma e reset rápido — continuação do Sidebar Mod Revamp.",
+      "tags": [
+        "Sidebar",
+        "Scoreboard",
+        "HUD"
+      ],
+      "nota": "O RAR traz o Sidebar Mod Revamp 2.0 (canelex, powns); o download direto é o Sidebar Mod Reloaded 2.1 (release 1.1) do Alexdoru, continuação com os mesmos autores e funções.",
+      "tipo": "mod",
+      "deps": [],
+      "fonteNome": "GitHub",
+      "url": "https://github.com/Alexdoru/SidebarMod"
+    },
+    {
+      "id": "pingtag",
+      "nome": "PingTag Mod",
+      "cat": "pvp",
+      "fonte": "oficial",
+      "papel": "principal",
+      "url": "https://hypixel.net/threads/pingtag-mod-by-powns-mod-showcase.1329387/",
+      "fonteNome": "Hypixel Forums (powns)",
+      "versao": "4.0",
+      "compat": "1.8.9",
+      "autor": "powns",
+      "desc": "Mostra o ping de cada jogador acima da cabeça em tempo real, com cores, tamanho, prefixo/sufixo e tag pessoal configuráveis.",
+      "tags": [
+        "Ping",
+        "HUD",
+        "PvP"
+      ],
+      "nota": "O download original (powns.dev) está fora do ar; o link é o tópico oficial do autor no fórum do Hypixel, com o vídeo de apresentação.",
+      "tipo": "mod",
+      "deps": [],
+      "downloadUrl": null
+    },
+    {
+      "id": "powns-coords-hud",
+      "nome": "Powns' Coords HUD",
+      "cat": "pvp",
+      "fonte": "oficial",
+      "papel": "principal",
+      "url": "https://www.youtube.com/watch?v=xOI7N8JuTzQ",
+      "fonteNome": "YouTube (vídeo de lançamento)",
+      "versao": "1.0",
+      "compat": "1.8.9",
+      "autor": "powns",
+      "desc": "HUD de coordenadas totalmente configurável: coordenadas com casas decimais e prefixo, direção, bioma, rosto da skin e exibição no chat, com escala e sombra ajustáveis.",
+      "tags": [
+        "HUD",
+        "Coordenadas",
+        "Bússola",
+        "Bioma"
+      ],
+      "nota": "O download original (download.powns.dev/coordsmod189) está fora do ar; o link é o vídeo de lançamento do Refraction mostrando o mod em ação.",
+      "tipo": "mod",
+      "deps": [],
+      "downloadUrl": null
+    },
+    {
+      "id": "oldanimationsmod",
+      "nome": "OldAnimationsMod",
+      "cat": "pvp",
+      "fonte": "oficial",
+      "papel": "alternativa",
+      "url": "https://oldanimationsmod.net/index.php?page=downloads",
+      "versao": "2.7.1 (Forge 1.8.9)",
+      "compat": "1.8.9",
+      "autor": "Spiderfrog",
+      "desc": "Animações do 1.7 (hits, blocos, comer, arco e espada) com cosméticos e gadgets extras, na versão Forge 1.8.9 'Animations & Cosmetics' 2.7.1.",
+      "tags": [
+        "Animações",
+        "1.7",
+        "Cosmético"
+      ],
+      "nota": "Projeto diferente do Old Animations Mod (OrangeMarshall) e do OverflowAnimations — escolha um de animações. Na página oficial, baixe o arquivo 'OldAnimationsMod-Animations & Cosmetics v2.7.1 MC: Forge1.8.9'.",
+      "tipo": "mod",
+      "deps": [],
+      "downloadUrl": null,
+      "fonteNome": "Site oficial"
     },
     {
       "id": "autogg-reimagined",
@@ -691,7 +957,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9CZeE10L/a878afae66cacab675afe05028f35fe303367161_96.webp",
       "versao": "1.2.1",
       "arquivo": "AutoGG_Reimagined-1.8.9-forge-1.2.1.jar",
-      "downloads": 156590
+      "downloads": 156601
     },
     {
       "id": "autoggplus",
@@ -741,7 +1007,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/EEPqpfzu/547ed46b520396355f20d35b8621d5bd13a9bb62_96.webp",
       "versao": "1.0.0+1.8.9-forge",
       "arquivo": "AutoTip-1.0.0+1.8.9-forge.jar",
-      "downloads": 2828
+      "downloads": 2829
     },
     {
       "id": "hyinfo",
@@ -768,7 +1034,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4dNGXeZO/92cdc1f803b729b648ed541003fb6c95d960da4b_96.webp",
       "versao": "3.0.0-1.8.9_forge",
       "arquivo": "HyInfo-3.0.0-1.8.9_forge.jar",
-      "downloads": 217011
+      "downloads": 217074
     },
     {
       "id": "bedwars-level-head",
@@ -862,7 +1128,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/nF6YaBfO/5de4ce522bbc4af9229018cbaeefb117ec458648.png",
       "versao": "v1.7.5",
       "arquivo": "Hytils Reborn-1.8.9-forge-1.7.5.jar",
-      "downloads": 1704043
+      "downloads": 1704063
     },
     {
       "id": "chattriggers",
@@ -887,7 +1153,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/UiTVKucn/57eeff8b85ec5bca1a6c99125f5d2c35a9d4d75c_96.webp",
       "versao": "2.2.1",
       "arquivo": "ctjs-2.2.1-1.8.9.jar",
-      "downloads": 126438
+      "downloads": 126441
     },
     {
       "id": "bedwar-mod",
@@ -913,7 +1179,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "0.1.7.Pre.1",
       "arquivo": "BedWar-0.1.7.Pre.1.jar",
-      "downloads": 106425
+      "downloads": 106431
     },
     {
       "id": "bedwars-mod",
@@ -963,7 +1229,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/dyYPMRpk/57f298be08cfb4d465890bd73c6cd7ef215299fb_96.webp",
       "versao": "1.3.2",
       "arquivo": "compact-bedwars-hud-1.8.9-forge-1.3.2.jar",
-      "downloads": 6808
+      "downloads": 6811
     },
     {
       "id": "bwchatstats",
@@ -1013,7 +1279,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "7.1.4",
       "arquivo": "Mellow-1.8.9-forge-7.1.4.jar",
-      "downloads": 9408
+      "downloads": 9418
     },
     {
       "id": "bwhelper",
@@ -1083,7 +1349,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1bokaNcj/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "21.10.41_Forge_1.8.9",
       "arquivo": "Xaeros_Minimap_21.10.41_Forge_1.8.9.jar",
-      "downloads": 125581032
+      "downloads": 125589831
     },
     {
       "id": "xaeros-world-map",
@@ -1107,7 +1373,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/NcUtCpym/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "1.14.1.31_Forge_1.8.9",
       "arquivo": "XaerosWorldMap_1.14.1.31_Forge_1.8.9.jar",
-      "downloads": 110415443
+      "downloads": 110427449
     },
     {
       "id": "journeymap",
@@ -1156,7 +1422,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/wkzK5379/403b4940c2d9dba16a5dfa8f4434cdc40ae5a4f4_96.webp",
       "versao": "1.8.9-1.17.1",
       "arquivo": "voxelmap-forge-1.8.9-1.17.1.jar",
-      "downloads": 1409419
+      "downloads": 1409498
     },
     {
       "id": "jei",
@@ -1180,7 +1446,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/u6dRKJwZ/4a3f18ac0d096c9f8e9176984c44be4e58f94c89_96.webp",
       "versao": "2.28.18.187",
       "arquivo": "jei_1.8.9-2.28.18.187.jar",
-      "downloads": 89845283
+      "downloads": 89852483
     },
     {
       "id": "notenoughitems",
@@ -1490,7 +1756,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/Nv2fQJo5/icon.png",
       "versao": "1.8.9-2.6.24",
       "arquivo": "replaymod-1.8.9-2.6.24.jar",
-      "downloads": 19942262
+      "downloads": 19943065
     },
     {
       "id": "itemphysic-lite",
@@ -1517,6 +1783,96 @@ window.CATALOGO = {
       "fileId": 2439695
     },
     {
+      "id": "dropstackkeybind",
+      "nome": "DropstackKeybind",
+      "cat": "survival",
+      "fonte": "curseforge",
+      "slug": "dropstackkeybind",
+      "papel": "principal",
+      "desc": "Adiciona uma tecla configurável (em Controles) para largar a pilha inteira do item selecionado de uma vez, sem abrir o inventário — útil em servidores como o Hypixel.",
+      "tags": [
+        "Inventário",
+        "Atalhos",
+        "Hypixel"
+      ],
+      "nota": "Mod pequeno e em beta no CurseForge; não é aprovado oficialmente pelo Hypixel (use por conta e risco).",
+      "tipo": "mod",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://mediafilez.forgecdn.net/files/3003/482/dropstackkeybind-1.0.jar",
+      "fonteNome": "CurseForge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/dropstackkeybind",
+      "icon": "https://media.forgecdn.net/avatars/thumbnails/285/722/256/256/637301999692048885.png",
+      "versao": "1.8.9",
+      "arquivo": "dropstackkeybind-1.0.jar",
+      "display": "DropstackKeybind-1.8.9-1.0",
+      "fileId": 3003482
+    },
+    {
+      "id": "betterdrop",
+      "nome": "BetterDrop",
+      "cat": "survival",
+      "fonte": "oficial",
+      "papel": "principal",
+      "url": "https://hypixel.net/threads/forge-mod-better-drop-mod-never-drop-items-on-accident-again.2168782/",
+      "fonteNome": "Hypixel Forums (powns)",
+      "compat": "1.8.9",
+      "autor": "powns",
+      "desc": "Trava itens para você não largá-los sem querer: os comandos /lockitem, /locktype (inventário, hotkey ou ambos) e /toggledropinfo controlam o que pode ser dropado da hotbar ou do inventário.",
+      "tags": [
+        "Inventário",
+        "QoL",
+        "Hotbar"
+      ],
+      "nota": "O download original (download.powns.dev) está fora do ar; o link é o tópico oficial do autor no fórum do Hypixel, com a descrição e os comandos.",
+      "tipo": "mod",
+      "deps": [],
+      "downloadUrl": null
+    },
+    {
+      "id": "fastrecraft",
+      "nome": "FastRecraft",
+      "cat": "survival",
+      "fonte": "oficial",
+      "papel": "principal",
+      "url": "https://www.youtube.com/watch?v=DRajkadcHyU",
+      "fonteNome": "YouTube (vídeo de apresentação)",
+      "versao": "1.0",
+      "compat": "1.8.9",
+      "autor": "Stenox",
+      "desc": "Adiciona receitas sem forma para craftar ensopado de cogumelo (mushroom stew) na bancada: tigela + cacto, tigela + cacau, tigela + sementes de abóbora ou tigela + flor vermelha + flor amarela.",
+      "tags": [
+        "Receitas",
+        "Survival",
+        "Sopa"
+      ],
+      "nota": "Sem página oficial ativa: o link é um vídeo antigo que apresenta o mod (o download original circula por links MediaFire na descrição).",
+      "tipo": "mod",
+      "deps": [],
+      "downloadUrl": null
+    },
+    {
+      "id": "fyus-waypoints",
+      "nome": "Fyu's Waypoints",
+      "cat": "survival",
+      "fonte": "oficial",
+      "papel": "principal",
+      "url": "https://web.archive.org/web/20201006031124/https://github.com/GitFyu/WaypointsMod",
+      "fonteNome": "GitHub (arquivado)",
+      "compat": "1.8.9",
+      "autor": "Fyu / 2Pi",
+      "desc": "Permite criar waypoints direto no jogo (apenas em multiplayer), com menu próprio, escolha de cor e marcador no mundo — ficou famoso pelos waypoints de Fairy Souls no SkyBlock.",
+      "tags": [
+        "Waypoints",
+        "Mapa",
+        "Skyblock"
+      ],
+      "nota": "O repositório oficial (GitFyu/WaypointsMod) saiu do ar; o link abre a página arquivada no Wayback Machine. Não há página oficial de download ativa.",
+      "tipo": "mod",
+      "deps": [],
+      "downloadUrl": null
+    },
+    {
       "id": "polyblur",
       "nome": "PolyBlur (Motion Blur)",
       "cat": "visual",
@@ -1539,7 +1895,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xT45UG5o/68ac3b1c917d52f6d402e115d9d4d26b8c9e3d86_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolyBlur-1.8.9-forge-1.0.2.jar",
-      "downloads": 1173158
+      "downloads": 1173684
     },
     {
       "id": "fullbrightplus",
@@ -1588,7 +1944,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9gNVPfzw/555075def0264b02c919785bbfb4decbe9478919_96.webp",
       "versao": "forge-1.8.9-1.1.3",
       "arquivo": "MinecraftCapes Forge 1.8.9-1.1.3.jar",
-      "downloads": 890938
+      "downloads": 890995
     },
     {
       "id": "chunk-animator",
@@ -1734,6 +2090,100 @@ window.CATALOGO = {
       "fonteNome": "Site oficial"
     },
     {
+      "id": "polytime",
+      "nome": "PolyTime (Time Changer)",
+      "cat": "visual",
+      "fonte": "modrinth",
+      "slug": "polytime",
+      "papel": "principal",
+      "desc": "Muda a hora do dia só no seu cliente, sem alterar o tempo no servidor: slider para qualquer horário, teclas [ e ] para avançar ou voltar e opção de usar o horário real da sua região.",
+      "tags": [
+        "Mundo",
+        "Horário",
+        "Visual"
+      ],
+      "nota": "Do time Polyfrost (OneConfig embutido no jar).",
+      "tipo": "mod",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/m3kNp1iP/versions/n5yBVXbc/PolyTime-1.8.9-forge-1.0.2.jar",
+      "fonteNome": "Modrinth",
+      "projectId": "m3kNp1iP",
+      "url": "https://modrinth.com/mod/polytime",
+      "icon": "https://cdn.modrinth.com/data/m3kNp1iP/e88114ecb0b5c606f90ac630f526ca3a3d69a84a_96.webp",
+      "versao": "v1.0.2",
+      "arquivo": "PolyTime-1.8.9-forge-1.0.2.jar",
+      "downloads": 1021887
+    },
+    {
+      "id": "timechanger",
+      "nome": "TimeChanger",
+      "cat": "visual",
+      "fonte": "github",
+      "papel": "alternativa",
+      "repo": "https://github.com/Alexdoru/Revamped-TimeChanger",
+      "versao": "3.0",
+      "compat": "1.8.9",
+      "downloadUrl": "https://github.com/Alexdoru/Revamped-TimeChanger/releases/download/3.0/TimeChanger-3.0.jar",
+      "arquivo": "TimeChanger-3.0.jar",
+      "desc": "Muda a hora do mundo só no seu cliente com comandos para dia, anoitecer, noite, hora acelerada e voltar ao tempo vanilla — o clássico TimeChanger do Fyu/2Pi com versão revamped do Alexdoru.",
+      "tags": [
+        "Mundo",
+        "Horário",
+        "Visual"
+      ],
+      "nota": "Alternativa ao PolyTime — escolha um dos dois. O RAR traz o TimeChanger 1.0; o link direto baixa o Revamped TimeChanger 3.0.",
+      "tipo": "mod",
+      "deps": [],
+      "fonteNome": "GitHub",
+      "url": "https://github.com/Alexdoru/Revamped-TimeChanger"
+    },
+    {
+      "id": "fastchat",
+      "nome": "FastChat",
+      "cat": "visual",
+      "fonte": "oficial",
+      "papel": "principal",
+      "url": "https://web.archive.org/web/20230722035822/https://2pi.pw/mods/fastchat",
+      "fonteNome": "Página oficial (arquivada)",
+      "versao": "1.0",
+      "compat": "1.8.9",
+      "autor": "Fyu / 2Pi",
+      "desc": "Deixa o fundo do chat transparente em vez da caixa cinza, deixando a tela mais limpa e ajudando no FPS — o 'clear chat' standalone para 1.7.10–1.8.9.",
+      "tags": [
+        "Chat",
+        "Interface",
+        "FPS"
+      ],
+      "nota": "O site oficial (2pi.pw) está fora do ar; o link abre a página oficial arquivada no Wayback Machine, de onde dá para baixar o FastChat 1.0.",
+      "tipo": "mod",
+      "deps": [],
+      "downloadUrl": null
+    },
+    {
+      "id": "resource-pack-manager",
+      "nome": "Resource Pack Manager",
+      "cat": "visual",
+      "fonte": "github",
+      "papel": "principal",
+      "repo": "https://github.com/gatooooooo/aycy-mod-archive",
+      "url": "https://github.com/gatooooooo/aycy-mod-archive/tree/main/ResourcePackManager",
+      "versao": "1.2",
+      "compat": "1.8.9",
+      "autor": "Aycy",
+      "downloadUrl": "https://raw.githubusercontent.com/gatooooooo/aycy-mod-archive/main/ResourcePackManager/Resource_Pack_Manager_1.2.jar",
+      "arquivo": "Resource_Pack_Manager_1.2.jar",
+      "desc": "Gerenciador de pacotes de textura dentro do jogo: navegue por pastas e subpastas, veja ícones e descrições dos pacotes, pesquise, ordene e ative ou desative packs sem sair do Minecraft.",
+      "tags": [
+        "Resource Packs",
+        "Interface"
+      ],
+      "nota": "Mod descontinuado pelo Aycy; o download direto vem de um arquivo comunitário no GitHub (gatooooooo/aycy-mod-archive) com o mesmo jar 1.2 do pacote original.",
+      "tipo": "mod",
+      "deps": [],
+      "fonteNome": "GitHub"
+    },
+    {
       "id": "dysfunctionals-pvp",
       "nome": "Dysfunctional's PvP Resource Pack",
       "cat": "texturas",
@@ -1759,7 +2209,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/J4jAWReY/e4cd512ab4be69262b1689d07579c5526fd8ace1_96.webp",
       "versao": "1.0.0",
       "res": "16x",
-      "downloads": 56441,
+      "downloads": 56445,
       "arquivoOriginal": "Dysfunctional's PvP Resource Pack.zip"
     },
     {
@@ -1789,7 +2239,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/VGFo3zOB/fa300fa690cf6f2c369d81194dadb0742584cb0e_96.webp",
       "versao": "13k",
       "res": "16x",
-      "downloads": 16757,
+      "downloads": 16758,
       "arquivoOriginal": "! §2Xe Lite 16x §3[§313k]§f.zip"
     },
     {
@@ -1818,7 +2268,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/wtui0Wh2/a0b8627caec8c7017682900432876ece35d820f0_96.webp",
       "versao": "1.0",
       "res": "16x",
-      "downloads": 43011,
+      "downloads": 43013,
       "arquivoOriginal": "!          §5Pxrple §d[16x] .zip"
     },
     {
@@ -1876,7 +2326,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/qNCvhgox/ca8c43303ccd9f2e32921c12c6796c62fe1435b9_96.webp",
       "versao": "v1",
       "res": "16x",
-      "downloads": 8961,
+      "downloads": 8966,
       "arquivoOriginal": "§f§lEclipse.zip"
     },
     {
@@ -1905,7 +2355,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/Duramjh8/622fa2fa3f5181d6e60cfc6a5783a0b6a3bf7ff1_96.webp",
       "versao": "1.0",
       "res": "16x",
-      "downloads": 13176,
+      "downloads": 13177,
       "arquivoOriginal": "!  §1Ad §fAstra.zip"
     },
     {
@@ -1934,7 +2384,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1dcpCUxP/cb16611cf124c09ec2abf9d039971454115c7087_96.webp",
       "versao": "Original",
       "res": "16x",
-      "downloads": 6060,
+      "downloads": 6061,
       "arquivoOriginal": "!  §5Dragonfruit §f[§d16x§f].zip"
     },
     {

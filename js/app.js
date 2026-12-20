@@ -193,7 +193,7 @@
     if (mod.papel === 'opcional') badges.push('<span class="badge badge-opc">Opcional</span>');
     badges.push(direto
       ? '<span class="badge badge-direto">Download direto</span>'
-      : '<span class="badge badge-pagina">Abre página oficial</span>');
+      : '<span class="badge badge-pagina">Abre página para baixar</span>');
 
     const tagsLista = (mod.tags || []).slice();
     if (mod.autor) tagsLista.unshift(`por ${mod.autor}`);
@@ -223,7 +223,7 @@
            <svg class="ic"><use href="#i-download"/></svg> Baixar
          </button>
          <a class="btn btn-secundario btn-icone" href="${esc(mod.url)}" target="_blank" rel="noopener noreferrer"
-            title="Página oficial (${esc(mod.fonteNome || 'fonte')})" aria-label="Página oficial de ${esc(mod.nome)}">
+            title="Abrir página (${esc(mod.fonteNome || 'fonte')})" aria-label="Abrir página de ${esc(mod.nome)}">
            <svg class="ic"><use href="#i-external"/></svg>
          </a>`
       : `<a class="btn btn-primario" href="${esc(mod.url)}" target="_blank" rel="noopener noreferrer">
@@ -400,7 +400,7 @@
     linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador automatico de mods e texturas`);
     linhas.push(`# Gerado em ${fmtData(META.geradoEm)} pelo site ${META.nome || 'NOVA'} ${META.versao || '1.8.9'}`);
     linhas.push(`# ${modsDiretos.length} mods vao para .minecraft\\mods | ${texturas.length} texturas 16x vao para .minecraft\\resourcepacks`);
-    linhas.push(`# ${manuais.length} mods abrem pagina oficial (lista no final)`);
+    linhas.push(`# ${manuais.length} mods abrem pagina para baixar (lista no final)`);
     linhas.push('# Como usar: clique com o botao direito neste arquivo > Executar com PowerShell');
     linhas.push('# ============================================================================');
     linhas.push('');
@@ -467,7 +467,7 @@
     linhas.push(manuaisPs.join(',\r\n'));
     linhas.push(')');
     linhas.push('Write-Host ""');
-    linhas.push('Write-Host "Baixe manualmente estes mods (abrem a pagina oficial):" -ForegroundColor Yellow');
+    linhas.push('Write-Host "Baixe manualmente estes mods (abrem a pagina indicada):" -ForegroundColor Yellow');
     linhas.push('foreach ($m in $manuais) { Write-Host ("  - " + $m.nome + ": " + $m.url) }');
     linhas.push('');
     linhas.push('Write-Host ""');
