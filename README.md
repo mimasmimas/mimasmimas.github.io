@@ -1,5 +1,7 @@
 # NOVA 1.8.9 — site do modpack
 
+🌐 **Site publicado:** https://souzarenatocar-cyber.github.io/nova-189/
+
 Site estático (HTML + CSS + JavaScript, sem build) com o catálogo de **69 mods para Minecraft 1.8.9 Forge**:
 desempenho, PvP & HUD, Bedwars & Skywars, Survival & QoL e Visual & Áudio.
 
