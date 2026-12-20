@@ -30,9 +30,6 @@ CHAVES_MOD = {
     "fastchat": ["fastchat"],
 }
 CHAVES_EXTRAS = {
-    "statuseffecthud": ["statuseffecthud"],
-    "directionhud": ["directionhud"],
-    "bspkrscore": ["bspkrscore"],
     "statsify": ["statsify"],
     "texfix": ["texfix"],
     "voxelmap": ["voxelmap"],

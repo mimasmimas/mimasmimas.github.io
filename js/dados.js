@@ -5,8 +5,8 @@ window.CATALOGO = {
     "versao": "1.8.9",
     "edicao": "Forge",
     "geradoEm": "2026-12-20",
-    "total": 121,
-    "totalMods": 86,
+    "total": 119,
+    "totalMods": 84,
     "totalTexturas": 35,
     "categorias": [
       {
@@ -107,7 +107,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/YknNc5nN/28c08fdc63482c25735ec6a2ee965347dfdadd4d_96.webp",
       "versao": "1.10.4",
       "arquivo": "PolyPatcher-1.8.9-forge-1.10.4.jar",
-      "downloads": 1265666
+      "downloads": 1265874
     },
     {
       "id": "foamfix",
@@ -131,7 +131,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/jupr7Bf5/64add3680442efc10fe427bb28d63b657bceda4d_96.webp",
       "versao": "0.6.3a",
       "arquivo": "foamfix-0.6.3a-anarchy-1.8.x.jar",
-      "downloads": 1420717
+      "downloads": 1421179
     },
     {
       "id": "betterfps",
@@ -334,7 +334,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4Hfmgaef/bc0c125f61b7ceb61d2c679f50fb5624edd383ef_96.webp",
       "versao": "v2.2.5",
       "arquivo": "OverflowAnimations-1.8.9-forge-2.2.5.jar",
-      "downloads": 1991485
+      "downloads": 1995049
     },
     {
       "id": "old-animations-mod",
@@ -384,7 +384,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/fyBGPUFt/6b33541894ba4d5c767ba2070b4557a804374f28_96.webp",
       "versao": "2.3.0",
       "arquivo": "BetterSprinting-1.8.9-v2.3.0.jar",
-      "downloads": 49549
+      "downloads": 49563
     },
     {
       "id": "evergreenhud",
@@ -393,11 +393,12 @@ window.CATALOGO = {
       "fonte": "modrinth",
       "slug": "evergreenhud",
       "papel": "principal",
-      "desc": "HUD personalizável com FPS, CPS, keystrokes, armadura, poções, coordenadas, ping e muito mais — tudo em um mod só.",
+      "desc": "HUD personalizável com FPS, CPS, keystrokes, armadura, poções, coordenadas, bússola/direção, ping e muito mais — tudo em um mod só.",
       "tags": [
         "HUD",
         "FPS",
-        "CPS"
+        "CPS",
+        "Bússola"
       ],
       "tipo": "mod",
       "nota": "",
@@ -410,7 +411,34 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1yIQcc2b/f93cb465efcfb2db1624238ccc659a280c8c07e7_96.webp",
       "versao": "v2.1.7",
       "arquivo": "EvergreenHUD-1.8.9-forge-2.1.7.jar",
-      "downloads": 1813203
+      "downloads": 1818214
+    },
+    {
+      "id": "inventoryhudplus",
+      "nome": "InventoryHUD+",
+      "cat": "pvp",
+      "fonte": "modrinth",
+      "slug": "inventoryhudplus",
+      "papel": "principal",
+      "desc": "Mostra na tela o inventário completo, a armadura/equipamento e os efeitos de poção ativos com o tempo restante — substituto do StatusEffectHUD e do ArmorStatusHUD.",
+      "tags": [
+        "Poções",
+        "Armadura",
+        "Inventário",
+        "HUD"
+      ],
+      "nota": "Do DmitryLovin (downloads oficiais pelo Modrinth). Por padrão, O abre os ajustes e I liga/desliga o HUD.",
+      "tipo": "mod",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://cdn.modrinth.com/data/Kp2uclYl/versions/vCIPqEwA/InventoryHUD-1.8.9-3.2.1.jar",
+      "fonteNome": "Modrinth",
+      "projectId": "Kp2uclYl",
+      "url": "https://modrinth.com/mod/inventoryhudplus",
+      "icon": "https://cdn.modrinth.com/data/Kp2uclYl/9a7a5546c3e77ecac35c07bf5ea3ec7e71c9a8f3_96.webp",
+      "versao": "3.2.1",
+      "arquivo": "InventoryHUD-1.8.9-3.2.1.jar",
+      "downloads": 12013130
     },
     {
       "id": "lunar-keystrokes",
@@ -435,7 +463,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/cJ6JMWV6/aa0d2dbc80ce1f81a75b21d521423a71b9c5baaa_96.webp",
       "versao": "3.1.1",
       "arquivo": "[1.8.9] Lunar Keystrokes Mod v3.1.1.jar",
-      "downloads": 133544
+      "downloads": 133596
     },
     {
       "id": "keystrokes",
@@ -460,7 +488,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/G2Hmyf0G/b4314e547cd3a50b699f7c3dfdf0ae3721120f59_96.webp",
       "versao": "v1.0.0",
       "arquivo": "Keystrokes-1.8.9-forge-1.0.0.jar",
-      "downloads": 514749
+      "downloads": 514878
     },
     {
       "id": "cpsdisplay",
@@ -485,7 +513,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/CplYGlnU/eba0009cd1878769288e186fcca2f3d718cd85da.png",
       "versao": "2.2.2",
       "arquivo": "cpsdisplay-mc1.8.9-2.2.2.jar",
-      "downloads": 76252
+      "downloads": 76263
     },
     {
       "id": "freelook",
@@ -510,7 +538,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/S1v2ASLQ/46d96f160097847f738716bd6bb5a55f439bb1ff_96.webp",
       "versao": "0.1.6+1.8.9-forge",
       "arquivo": "Freelook-0.1.6+1.8.9-forge.jar",
-      "downloads": 680370
+      "downloads": 686057
     },
     {
       "id": "perspective-mod-redux",
@@ -535,85 +563,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/GwyFsKOX/2b5bde4b04cdf8f875bbd3244bc700171a9b0873_96.webp",
       "versao": "forge-1.8.9-0.0.4",
       "arquivo": "PerspectiveModRedux-1.8.9-0.0.4.jar",
-      "downloads": 251063
-    },
-    {
-      "id": "statuseffecthud",
-      "nome": "StatusEffectHUD",
-      "cat": "pvp",
-      "fonte": "curseforge",
-      "slug": "statuseffecthud",
-      "papel": "principal",
-      "desc": "Exibe os efeitos de poção ativos com o tempo restante ao lado da tela.",
-      "tags": [
-        "Poções",
-        "HUD"
-      ],
-      "deps": [
-        "bspkrscore"
-      ],
-      "tipo": "mod",
-      "nota": "Build 1.8 para Minecraft 1.8.x — compatível com 1.8.9 na prática, mas não é um build 1.8.9 oficial.",
-      "compat": "1.8.x",
-      "downloadUrl": "https://mediafilez.forgecdn.net/files/2231/810/%5B1.8%5DStatusEffectHUD-client-1.27.jar",
-      "fonteNome": "CurseForge",
-      "url": "https://www.curseforge.com/minecraft/mc-mods/statuseffecthud",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/12/89/256/256/635515249256254606.png",
-      "versao": "1.8",
-      "arquivo": "[1.8]StatusEffectHUD-client-1.27.jar",
-      "display": "[1.8]StatusEffectHUD-client-1.27.jar",
-      "fileId": 2231810
-    },
-    {
-      "id": "directionhud",
-      "nome": "DirectionHUD",
-      "cat": "pvp",
-      "fonte": "curseforge",
-      "slug": "directionhud",
-      "papel": "principal",
-      "desc": "Bússola na tela mostrando a direção para onde você está olhando (N, S, L, O).",
-      "tags": [
-        "Bússola",
-        "HUD"
-      ],
-      "deps": [
-        "bspkrscore"
-      ],
-      "tipo": "mod",
-      "nota": "Build 1.8 para Minecraft 1.8.x — compatível com 1.8.9 na prática, mas não é um build 1.8.9 oficial.",
-      "compat": "1.8.x",
-      "downloadUrl": "https://mediafilez.forgecdn.net/files/2231/811/%5B1.8%5DDirectionHUD-client-1.24.jar",
-      "fonteNome": "CurseForge",
-      "url": "https://www.curseforge.com/minecraft/mc-mods/directionhud",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/12/87/256/256/635515242640819061.png",
-      "versao": "1.8",
-      "arquivo": "[1.8]DirectionHUD-client-1.24.jar",
-      "display": "[1.8]DirectionHUD-client-1.24.jar",
-      "fileId": 2231811
-    },
-    {
-      "id": "bspkrscore",
-      "nome": "bspkrsCore",
-      "cat": "pvp",
-      "fonte": "curseforge",
-      "slug": "bspkrscore",
-      "papel": "dependencia",
-      "desc": "Biblioteca necessária para o funcionamento do StatusEffectHUD e DirectionHUD.",
-      "tags": [
-        "Dependência"
-      ],
-      "tipo": "mod",
-      "nota": "Build 1.8 para Minecraft 1.8.x — compatível com 1.8.9 na prática, mas não é um build 1.8.9 oficial.",
-      "compat": "1.8.x",
-      "deps": [],
-      "downloadUrl": "https://mediafilez.forgecdn.net/files/2230/747/%5B1.8%5DbspkrsCore-universal-7.01.jar",
-      "fonteNome": "CurseForge",
-      "url": "https://www.curseforge.com/minecraft/mc-mods/bspkrscore",
-      "icon": "https://media.forgecdn.net/avatars/thumbnails/11/23/256/256/635476758426963530.png",
-      "versao": "1.8",
-      "arquivo": "[1.8]bspkrsCore-universal-7.01.jar",
-      "display": "[1.8]bspkrsCore-universal-7.01.jar",
-      "fileId": 2230747
+      "downloads": 251099
     },
     {
       "id": "torohealth",
@@ -662,7 +612,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/EyIYXPak/696fbe238063730cd077ce1f630c5919613ab05a_96.webp",
       "versao": "1.0.2",
       "arquivo": "CustomCrosshair-1.8.9-forge-1.0.2.jar",
-      "downloads": 17805
+      "downloads": 17812
     },
     {
       "id": "polycrosshair",
@@ -686,7 +636,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/obfJASPU/946767c37f555f736d5a8aebbf29ba819a83a5c4_96.webp",
       "versao": "v1.0.3",
       "arquivo": "PolyCrosshair-1.8.9-forge-1.0.3.jar",
-      "downloads": 1010725
+      "downloads": 1030464
     },
     {
       "id": "betterhurtcam",
@@ -711,7 +661,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/DQKdq5re/4bc482e2fdeaae392a39013721d3f06e0e645f0a_96.webp",
       "versao": "2.2.0",
       "arquivo": "BetterHurtCam-2.2.0.jar",
-      "downloads": 217685
+      "downloads": 218042
     },
     {
       "id": "damagetint",
@@ -737,7 +687,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/6zatK8W5/b87a0d357e458f1a5a6bc904d95f179fe75a4de2_96.webp",
       "versao": "v3.3.0",
       "arquivo": "DamageTint-1.8.9-forge-3.3.0.jar",
-      "downloads": 1077491
+      "downloads": 1096965
     },
     {
       "id": "polysprint",
@@ -763,7 +713,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/i9xRThb3/38a52b70f685a97461b82f15ee7d784f2f07e64e_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolySprint-1.8.9-forge-1.0.2.jar",
-      "downloads": 2248512
+      "downloads": 2253206
     },
     {
       "id": "vanillahud",
@@ -789,7 +739,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/pWXJaKrX/b84b1b6024006e54b2496c12689eaa7ad6d630c2_96.webp",
       "versao": "v2.2.12",
       "arquivo": "VanillaHUD-1.8.9-forge-2.2.12.jar",
-      "downloads": 2512915
+      "downloads": 2518269
     },
     {
       "id": "sidebar-mod",
@@ -906,7 +856,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9CZeE10L/a878afae66cacab675afe05028f35fe303367161_96.webp",
       "versao": "1.2.1",
       "arquivo": "AutoGG_Reimagined-1.8.9-forge-1.2.1.jar",
-      "downloads": 156645
+      "downloads": 156722
     },
     {
       "id": "autoggplus",
@@ -956,7 +906,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/EEPqpfzu/547ed46b520396355f20d35b8621d5bd13a9bb62_96.webp",
       "versao": "1.0.0+1.8.9-forge",
       "arquivo": "AutoTip-1.0.0+1.8.9-forge.jar",
-      "downloads": 2837
+      "downloads": 2840
     },
     {
       "id": "hyinfo",
@@ -983,7 +933,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4dNGXeZO/92cdc1f803b729b648ed541003fb6c95d960da4b_96.webp",
       "versao": "3.0.0-1.8.9_forge",
       "arquivo": "HyInfo-3.0.0-1.8.9_forge.jar",
-      "downloads": 217336
+      "downloads": 217732
     },
     {
       "id": "bedwars-level-head",
@@ -1008,7 +958,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/JBRfBF5q/cef8b3b04c5956fb7925379c841d50665c232149_96.webp",
       "versao": "8.4.0",
       "arquivo": "Levelhead-1.8.9-8.3.0.jar",
-      "downloads": 3550
+      "downloads": 3552
     },
     {
       "id": "nickhider",
@@ -1077,7 +1027,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/nF6YaBfO/5de4ce522bbc4af9229018cbaeefb117ec458648.png",
       "versao": "v1.7.5",
       "arquivo": "Hytils Reborn-1.8.9-forge-1.7.5.jar",
-      "downloads": 1704181
+      "downloads": 1704350
     },
     {
       "id": "chattriggers",
@@ -1102,7 +1052,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/UiTVKucn/57eeff8b85ec5bca1a6c99125f5d2c35a9d4d75c_96.webp",
       "versao": "2.2.1",
       "arquivo": "ctjs-2.2.1-1.8.9.jar",
-      "downloads": 126445
+      "downloads": 126452
     },
     {
       "id": "bedwar-mod",
@@ -1128,7 +1078,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "0.1.7.Pre.1",
       "arquivo": "BedWar-0.1.7.Pre.1.jar",
-      "downloads": 106460
+      "downloads": 106512
     },
     {
       "id": "bedwars-mod",
@@ -1153,7 +1103,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xKBWmkv4/62d336d07ff91fd039782d6322059bd87ad39a20_96.webp",
       "versao": "0.2.5.3",
       "arquivo": "Bedwars_Mod-1.8.9-forge-0.2.5.3.jar",
-      "downloads": 43270
+      "downloads": 43284
     },
     {
       "id": "compact-bedwars-hud",
@@ -1178,7 +1128,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/dyYPMRpk/57f298be08cfb4d465890bd73c6cd7ef215299fb_96.webp",
       "versao": "1.3.2",
       "arquivo": "compact-bedwars-hud-1.8.9-forge-1.3.2.jar",
-      "downloads": 6825
+      "downloads": 6848
     },
     {
       "id": "bwchatstats",
@@ -1203,7 +1153,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "0.4",
       "arquivo": "bwchatstats-0.4.jar",
-      "downloads": 459
+      "downloads": 461
     },
     {
       "id": "statsify",
@@ -1228,7 +1178,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "7.1.4",
       "arquivo": "Mellow-1.8.9-forge-7.1.4.jar",
-      "downloads": 9432
+      "downloads": 9464
     },
     {
       "id": "bwhelper",
@@ -1298,7 +1248,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1bokaNcj/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "21.10.41_Forge_1.8.9",
       "arquivo": "Xaeros_Minimap_21.10.41_Forge_1.8.9.jar",
-      "downloads": 125636150
+      "downloads": 125686335
     },
     {
       "id": "xaeros-world-map",
@@ -1322,7 +1272,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/NcUtCpym/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "1.14.1.31_Forge_1.8.9",
       "arquivo": "XaerosWorldMap_1.14.1.31_Forge_1.8.9.jar",
-      "downloads": 110466434
+      "downloads": 110511370
     },
     {
       "id": "journeymap",
@@ -1371,7 +1321,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/wkzK5379/403b4940c2d9dba16a5dfa8f4434cdc40ae5a4f4_96.webp",
       "versao": "1.8.9-1.17.1",
       "arquivo": "voxelmap-forge-1.8.9-1.17.1.jar",
-      "downloads": 1409796
+      "downloads": 1410161
     },
     {
       "id": "jei",
@@ -1395,7 +1345,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/u6dRKJwZ/4a3f18ac0d096c9f8e9176984c44be4e58f94c89_96.webp",
       "versao": "2.28.18.187",
       "arquivo": "jei_1.8.9-2.28.18.187.jar",
-      "downloads": 89888171
+      "downloads": 89927641
     },
     {
       "id": "notenoughitems",
@@ -1687,7 +1637,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/eJObCFt0/30ffd53c3e33fa9e2d7aea897118ec8b784c9271_96.webp",
       "versao": "1.0.2",
       "arquivo": "schematica-mc1.8.9-1.0.2.jar",
-      "downloads": 4497
+      "downloads": 4505
     },
     {
       "id": "replaymod",
@@ -1712,7 +1662,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/Nv2fQJo5/icon.png",
       "versao": "1.8.9-2.6.24",
       "arquivo": "replaymod-1.8.9-2.6.24.jar",
-      "downloads": 19946847
+      "downloads": 19950768
     },
     {
       "id": "itemphysic-lite",
@@ -1851,7 +1801,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xT45UG5o/68ac3b1c917d52f6d402e115d9d4d26b8c9e3d86_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolyBlur-1.8.9-forge-1.0.2.jar",
-      "downloads": 1176739
+      "downloads": 1180430
     },
     {
       "id": "fullbrightplus",
@@ -1876,7 +1826,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/8BMDdtP3/be753a50678413b234a28301d6af7ab237d1fb19_96.webp",
       "versao": "1.2.0",
       "arquivo": "fullbrightplus-1.2.0.jar",
-      "downloads": 8603
+      "downloads": 8605
     },
     {
       "id": "minecraftcapes",
@@ -1900,7 +1850,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9gNVPfzw/555075def0264b02c919785bbfb4decbe9478919_96.webp",
       "versao": "forge-1.8.9-1.1.3",
       "arquivo": "MinecraftCapes Forge 1.8.9-1.1.3.jar",
-      "downloads": 891238
+      "downloads": 891556
     },
     {
       "id": "chunk-animator",
@@ -2071,7 +2021,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/m3kNp1iP/e88114ecb0b5c606f90ac630f526ca3a3d69a84a_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolyTime-1.8.9-forge-1.0.2.jar",
-      "downloads": 1024963
+      "downloads": 1028678
     },
     {
       "id": "timechanger",
@@ -2167,7 +2117,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/J4jAWReY/e4cd512ab4be69262b1689d07579c5526fd8ace1_96.webp",
       "versao": "1.0.0",
       "res": "16x",
-      "downloads": 56455,
+      "downloads": 56477,
       "arquivoOriginal": "Dysfunctional's PvP Resource Pack.zip"
     },
     {
@@ -2197,7 +2147,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/VGFo3zOB/fa300fa690cf6f2c369d81194dadb0742584cb0e_96.webp",
       "versao": "13k",
       "res": "16x",
-      "downloads": 16766,
+      "downloads": 16773,
       "arquivoOriginal": "! §2Xe Lite 16x §3[§313k]§f.zip"
     },
     {
@@ -2226,7 +2176,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/wtui0Wh2/a0b8627caec8c7017682900432876ece35d820f0_96.webp",
       "versao": "1.0",
       "res": "16x",
-      "downloads": 43041,
+      "downloads": 43065,
       "arquivoOriginal": "!          §5Pxrple §d[16x] .zip"
     },
     {
@@ -2255,7 +2205,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/ot9j5QJF/8a535c680687347ce781463fd47fc07421c8ef8c_96.webp",
       "versao": "1.3",
       "res": "16x",
-      "downloads": 10856,
+      "downloads": 10864,
       "arquivoOriginal": "§f§k.zip§f§l White§7§lNight §b§lPvP §f§k.zip"
     },
     {
@@ -2284,7 +2234,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/qNCvhgox/ca8c43303ccd9f2e32921c12c6796c62fe1435b9_96.webp",
       "versao": "v1",
       "res": "16x",
-      "downloads": 8974,
+      "downloads": 8984,
       "arquivoOriginal": "§f§lEclipse.zip"
     },
     {
@@ -2313,7 +2263,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/Duramjh8/622fa2fa3f5181d6e60cfc6a5783a0b6a3bf7ff1_96.webp",
       "versao": "1.0",
       "res": "16x",
-      "downloads": 13182,
+      "downloads": 13192,
       "arquivoOriginal": "!  §1Ad §fAstra.zip"
     },
     {
@@ -2342,7 +2292,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1dcpCUxP/cb16611cf124c09ec2abf9d039971454115c7087_96.webp",
       "versao": "Original",
       "res": "16x",
-      "downloads": 6066,
+      "downloads": 6072,
       "arquivoOriginal": "!  §5Dragonfruit §f[§d16x§f].zip"
     },
     {
@@ -2371,7 +2321,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xQURFgMa/460837401c254e9e2b15a3790f9feeb2ad3c8ca0_96.webp",
       "versao": "V2",
       "res": "16x",
-      "downloads": 8449,
+      "downloads": 8452,
       "arquivoOriginal": "§5 §KA §2 Creelay PVP§5 §KA §8 [§4V2§8].zip"
     },
     {
@@ -2400,7 +2350,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=6858",
       "icon": "img/texturas/6858.png",
-      "downloads": 527455
+      "downloads": 527528
     },
     {
       "id": "bombies-80k-16x",
@@ -2427,7 +2377,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=240",
       "icon": "img/texturas/240.png",
-      "downloads": 416842
+      "downloads": 416866
     },
     {
       "id": "midnight-16x",
@@ -2454,7 +2404,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1132",
       "icon": "img/texturas/1132.png",
-      "downloads": 242588
+      "downloads": 242615
     },
     {
       "id": "ranked-bedwars-16x",
@@ -2482,7 +2432,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=683",
       "icon": "img/texturas/683.png",
-      "downloads": 224490
+      "downloads": 224528
     },
     {
       "id": "fruitful-chifruit-100k-16x",
@@ -2511,7 +2461,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1258",
       "icon": "img/texturas/1258.png",
-      "downloads": 213008
+      "downloads": 213034
     },
     {
       "id": "cropfault-16x",
@@ -2538,7 +2488,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1173",
       "icon": "img/texturas/1173.png",
-      "downloads": 200960
+      "downloads": 200963
     },
     {
       "id": "bombies-80k-short-swords-16x",
@@ -2566,7 +2516,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=241",
       "icon": "img/texturas/241.png",
-      "downloads": 198369
+      "downloads": 198376
     },
     {
       "id": "azura-16x",
@@ -2593,7 +2543,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=884",
       "icon": "img/texturas/884.png",
-      "downloads": 182263
+      "downloads": 182272
     },
     {
       "id": "lunar-16x",
@@ -2620,7 +2570,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=232",
       "icon": "img/texturas/232.png",
-      "downloads": 174748
+      "downloads": 174759
     },
     {
       "id": "vaporwave-16x",
@@ -2649,7 +2599,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=451",
       "icon": "img/texturas/451.png",
-      "downloads": 153147
+      "downloads": 153168
     },
     {
       "id": "bedwars-v2-32x",
@@ -2677,7 +2627,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=535",
       "icon": "img/texturas/535.png",
-      "downloads": 135430
+      "downloads": 135452
     },
     {
       "id": "ranked-32x",
@@ -2704,7 +2654,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=313",
       "icon": "img/texturas/313.png",
-      "downloads": 105511
+      "downloads": 105518
     },
     {
       "id": "ranked-black-white-32x",
@@ -2731,7 +2681,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=380",
       "icon": "img/texturas/380.png",
-      "downloads": 96845
+      "downloads": 96851
     },
     {
       "id": "nebula-32x",
@@ -2761,7 +2711,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=9301",
       "icon": "img/texturas/9301.png",
-      "downloads": 75641
+      "downloads": 75643
     },
     {
       "id": "rossweisse-32x",
@@ -2790,7 +2740,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=12579",
       "icon": "img/texturas/12579.png",
-      "downloads": 71793
+      "downloads": 71827
     },
     {
       "id": "scope-revamp-32x",
@@ -2817,7 +2767,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=168",
       "icon": "img/texturas/168.png",
-      "downloads": 66048
+      "downloads": 66049
     },
     {
       "id": "marin-kitagawa-32x",
@@ -2846,7 +2796,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=4931",
       "icon": "img/texturas/4931.png",
-      "downloads": 64497
+      "downloads": 64511
     },
     {
       "id": "simply-bombies-200k-32x",
@@ -2877,7 +2827,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=10803",
       "icon": "img/texturas/10803.png",
-      "downloads": 62896
+      "downloads": 62900
     },
     {
       "id": "thelasteve-5k-32x",
@@ -2904,7 +2854,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1403",
       "icon": "img/texturas/1403.png",
-      "downloads": 59976
+      "downloads": 59977
     },
     {
       "id": "laze-32x",
@@ -2930,7 +2880,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=311",
       "icon": "img/texturas/311.png",
-      "downloads": 56275
+      "downloads": 56276
     },
     {
       "id": "zion-8x",
@@ -2957,7 +2907,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=715",
       "icon": "img/texturas/715.png",
-      "downloads": 16501
+      "downloads": 16504
     },
     {
       "id": "zoomed-8x",
@@ -2983,7 +2933,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1111",
       "icon": "img/texturas/1111.png",
-      "downloads": 8398
+      "downloads": 8399
     },
     {
       "id": "god-pack-8-8x",
@@ -3009,7 +2959,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=13924",
       "icon": "img/texturas/13924.png",
-      "downloads": 8077
+      "downloads": 8079
     },
     {
       "id": "default-edit-300kb-8x",
@@ -3038,7 +2988,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=18776",
       "icon": "img/texturas/18776.png",
-      "downloads": 2670
+      "downloads": 2671
     },
     {
       "id": "vaes-8x",
@@ -3094,7 +3044,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=20158",
       "icon": "img/texturas/20158.png",
-      "downloads": 619
+      "downloads": 624
     },
     {
       "id": "huh-8x",

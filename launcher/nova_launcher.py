@@ -133,15 +133,15 @@ def selftest(destino: str) -> int:
             "erros_match": erros_match[:10],
         }
         rel["ok"] = bool(
-            rel["catalogo"]["itens"] == 121
-            and rel["catalogo"]["mods"] == 86
+            rel["catalogo"]["itens"] == 119
+            and rel["catalogo"]["mods"] == 84
             and rel["catalogo"]["texturas"] == 35
-            and rel["catalogo"]["diretos"] == 101
-            and rel["catalogo"]["mods_recomendados"] == 71
+            and rel["catalogo"]["diretos"] == 99
+            and rel["catalogo"]["mods_recomendados"] == 69
             and rel["catalogo"]["mods_alternativos"] == 15
-            and rel["catalogo"]["mods_auto"] == 56
+            and rel["catalogo"]["mods_auto"] == 54
             and all(rel["ui"][k] for k in ("index.html", "style.css", "app.js"))
-            and rel["chaves"]["mods_com_chaves"] == 86
+            and rel["chaves"]["mods_com_chaves"] == 84
             and rel["chaves"]["texturas_com_chaves"] == 35
             and not erros_match
         )

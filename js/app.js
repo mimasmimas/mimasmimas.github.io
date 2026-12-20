@@ -550,8 +550,7 @@
     '5zig': ['5zig'], fastchat: ['fastchat'],
   };
   const CHAVES_EXTRAS = {
-    statuseffecthud: ['statuseffecthud'], directionhud: ['directionhud'],
-    bspkrscore: ['bspkrscore'], statsify: ['statsify'], texfix: ['texfix'], voxelmap: ['voxelmap'],
+    statsify: ['statsify'], texfix: ['texfix'], voxelmap: ['voxelmap'],
     minecraftcapes: ['minecraftcapes'], ctjs: ['chattriggers'], tcpnodelaymod: ['tcpnodelay'],
     'autogg-reimagined': ['autogg'],
   };
