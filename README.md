@@ -4,16 +4,16 @@
 
 Repositório: https://github.com/mimasmimas/mimasmimas.github.io
 
-Site estático (HTML + CSS + JavaScript, sem build) com o catálogo de **84 mods e 35 texturas 8x, 16x e 32x para Minecraft 1.8.9 Forge**:
+Site estático (HTML + CSS + JavaScript, sem build) com o catálogo de **84 mods e 115 texturas 8x, 16x e 32x para Minecraft 1.8.9 Forge**:
 desempenho, PvP & HUD, Bedwars & Skywars, Survival & QoL, Visual & Áudio e Texturas PvP.
 
 - Catálogo pesquisável com filtros por categoria, busca, ordenação e "só download direto".
-- **99 itens com download direto** (67 mods + 32 texturas, via Modrinth, CDN do CurseForge, GitHub e PVPRP) e **20 itens que abrem uma página para download manual** (17 mods e 3 texturas — página oficial, tópico do autor, página arquivada, vídeo de apresentação ou página do PVPRP).
+- **99 itens com download direto** (67 mods + 32 texturas, via Modrinth, CDN do CurseForge, GitHub e PVPRP) e **100 itens que abrem uma página para download manual** (17 mods e 83 texturas — página oficial, tópico do autor, página arquivada, vídeo de apresentação, página do PVPRP ou página do PacksMC).
 - Dos 84 mods, **69 são recomendados** (54 com download direto + 15 que abrem página) e **15 são alternativos** (13 com download direto + 2 manuais): a instalação automática (site, instalador `.ps1`, analisador `.ps1` e Nova Launcher) instala só os mods recomendados com download direto + 1 textura sorteada; os alternativos continuam no catálogo com botão "Baixar" individual e são listados à parte.
 - A lista de mods foi ampliada com os mods do pacote **Mods SATT** (1.8.9) que ainda não estavam no catálogo; os repetidos foram ignorados.
-- A categoria **Texturas PvP** reúne 35 pacotes de textura para 1.8.9: 8 pacotes 16x do ranking do [minecraft.pl](https://minecraft.pl/pt-br/texturas-pvp/1-8-9) (download direto pelo Modrinth) e 27 pacotes selecionados entre os mais baixados do [PVPRP](https://pvprp.com/) com versão 1.8 (7 de 8x, 10 de 16x e 10 de 32x — o PVPRP não tem pacotes 36x), com ícones locais em `img/texturas/`.
-- Link **Nova Launcher** no menu do topo (ao lado de Mods) e seção `#analise`: promove o **Nova Launcher** (`downloads/NovaLauncher.exe`, ~18,5 MB, SHA-256 publicado na página e em `downloads/NovaLauncher.exe.sha256`), um programa para Windows 10/11 que analisa o PC, encontra o `.minecraft` e as instâncias de launchers (oficial, CurseForge, Prism/MultiMC, GDLauncher), deixa escolher a instância Forge 1.8.9, identifica as pastas `mods` e `resourcepacks` e traz uma loja com os 119 itens do catálogo para baixar direto no app (sem passar pelo site), sem sobrescrever arquivos. Baixar o launcher é opcional. Na mesma seção, dentro de um `<details>`, fica o analisador alternativo em PowerShell (`analisar-pc-nova-1.8.9.ps1`), gerado no navegador com o catálogo completo: roda 100% localmente, mostra Windows, RAM, CPU, GPU, Java, Forge 1.8.9 e as pastas do Minecraft, fala os nomes dos 84 mods do site (69 recomendados + 15 alternativos; instalados x faltando, por categoria), confere dependências e dá dicas; se o visitante responder `S`, instala os mods recomendados que faltam (com download direto) + **1 textura aleatória** (sorteada com `Get-Random` entre as 32 diretas), sem sobrescrever nada, e lista os manuais e as alternativas com links.
-- Botão **Baixar todos** que gera um instalador PowerShell (`instalar-mods-nova-1.8.9.ps1`): baixa os 54 mods recomendados para `%APPDATA%\.minecraft\mods` e **1 textura sorteada aleatoriamente entre as 32 diretas** (8x, 16x e 32x) para `%APPDATA%\.minecraft\resourcepacks`; os 20 itens manuais e os 15 mods alternativos aparecem listados no final. O download tem cerca de 88 MB em média (54 mods ≈ 71 MB + 1 textura ≈ 17 MB).
+- A categoria **Texturas PvP** reúne 115 pacotes de textura para 1.8.9: 8 pacotes 16x do ranking do [minecraft.pl](https://minecraft.pl/pt-br/texturas-pvp/1-8-9) (download direto pelo Modrinth), 27 pacotes selecionados entre os mais baixados do [PVPRP](https://pvprp.com/) com versão 1.8 (7 de 8x, 10 de 16x e 10 de 32x — o PVPRP não tem pacotes 36x) e 80 pacotes do [PacksMC](https://packsmc.com/texture-packs/1-8-9) (59 de 16x e 21 de 32x: todos os pacotes 16x/32x do top 100 da categoria 1.8.9 do site, que também não tem 36x), com ícones locais em `img/texturas/` (256x256). Os 27 do PVPRP e os 80 do PacksMC são itens manuais: o botão abre a página do pacote.
+- Link **Nova Launcher** no menu do topo (ao lado de Mods) e seção `#analise`: promove o **Nova Launcher** (`downloads/NovaLauncher.exe`, ~22,7 MB, SHA-256 publicado na página e em `downloads/NovaLauncher.exe.sha256`), um programa para Windows 10/11 que analisa o PC, encontra o `.minecraft` e as instâncias de launchers (oficial, CurseForge, Prism/MultiMC, GDLauncher), deixa escolher a instância Forge 1.8.9, identifica as pastas `mods` e `resourcepacks` e traz uma loja com os 199 itens do catálogo para baixar direto no app (sem passar pelo site) ou abrir a página dos itens manuais (incluindo as texturas do PacksMC), sem sobrescrever arquivos. Baixar o launcher é opcional. Na mesma seção, dentro de um `<details>`, fica o analisador alternativo em PowerShell (`analisar-pc-nova-1.8.9.ps1`), gerado no navegador com o catálogo completo: roda 100% localmente, mostra Windows, RAM, CPU, GPU, Java, Forge 1.8.9 e as pastas do Minecraft, fala os nomes dos 84 mods do site (69 recomendados + 15 alternativos; instalados x faltando, por categoria), confere dependências e dá dicas; se o visitante responder `S`, instala os mods recomendados que faltam (com download direto) + **1 textura aleatória** (sorteada com `Get-Random` entre as 32 diretas), sem sobrescrever nada, e lista os manuais e as alternativas com links.
+- Botão **Baixar todos** que gera um instalador PowerShell (`instalar-mods-nova-1.8.9.ps1`): baixa os 54 mods recomendados para `%APPDATA%\.minecraft\mods` e **1 textura sorteada aleatoriamente entre as 32 diretas** (8x, 16x e 32x) para `%APPDATA%\.minecraft\resourcepacks`; os 100 itens manuais (17 mods e 83 texturas, incluindo as 80 do PacksMC) e os 15 mods alternativos aparecem listados no final. O download tem cerca de 88 MB em média (54 mods ≈ 71 MB + 1 textura ≈ 17 MB).
 - Página de instalação, avisos e FAQ. Nenhum cheat é incluído.
 
 ## Rodar localmente
@@ -34,7 +34,7 @@ site-189/
 ├── css/style.css           # estilos (tema escuro, responsivo)
 ├── js/dados.js             # catálogo gerado (não editar à mão)
 ├── js/app.js               # filtros, cards, downloads, instalador .ps1 e analisador do PC (.ps1)
-├── img/texturas/           # ícones (256x256) das texturas do PVPRP
+├── img/texturas/           # ícones (256x256) das texturas do PVPRP e do PacksMC (pmc-*.png)
 ├── img/launcher.png        # captura da interface do Nova Launcher usada na seção Nova Launcher
 ├── downloads/
 │   ├── NovaLauncher.exe    # executável publicado (Windows 10/11, 64 bits)
@@ -60,17 +60,16 @@ site-189/
 python ferramentas/gerar_dados.py
 ```
 
-O script consulta a API pública do Modrinth, o cfwidget (CurseForge), o GitHub e as páginas públicas dos packs do PVPRP
-(e verifica cada URL direta do CDN e do PVPRP) antes de gerar `js/dados.js`. Requer apenas Python 3 e internet.
+O script consulta a API pública do Modrinth, o cfwidget (CurseForge), o GitHub, as páginas públicas dos packs do PVPRP e as páginas públicas dos 80 packs do PacksMC (e verifica cada URL direta do CDN e do PVPRP) antes de gerar `js/dados.js`. Requer apenas Python 3 e internet. Os 80 itens do PacksMC não têm link direto: o `url` de cada um abre a página do pacote já com `?version=1.8.9`.
 
 ## Nova Launcher
 
 O **Nova Launcher** (`downloads/NovaLauncher.exe`) é o programa para Windows que acompanha o site — baixar o launcher é opcional. Ele embute o catálogo completo (`launcher/catalogo.json`, gerado a partir de `js/dados.js`) e funciona assim:
 
 - **Início**: mostra o hardware (Windows, RAM, CPU, GPU, Java e a resolução de textura recomendada), encontra o `.minecraft` e as instâncias (launcher oficial + `launcher_profiles.json`, CurseForge, Prism/MultiMC, GDLauncher e pastas adicionadas pelo usuário) e destaca as que têm **Forge 1.8.9**. Para cada instância mostra as pastas `mods` e `resourcepacks` (criando-as se não existirem).
-- **Análise do PC**: compara os arquivos da instância com o catálogo (84 mods e 35 texturas: 69 mods recomendados — 54 com download direto + 15 manuais — e 15 alternativos) e mostra o que já está instalado, o que falta (recomendados x alternativos), dependências faltando, texturas recomendadas para o PC e dicas.
-- **Loja de mods**: busca, filtros, ordenação e cards dos 119 itens; itens com download direto baixam para `mods` ou `resourcepacks` da instância selecionada sem sobrescrever nada, e os manuais abrem a página oficial. O botão de pacote baixa os 54 mods recomendados que faltam + 1 textura recomendada; os 15 mods alternativos ficam para baixar um a um.
-- **Fontes**: somente as URLs oficiais do catálogo (Modrinth, CurseForge CDN, GitHub e PVPRP) e as páginas oficiais (Forge, Minecraft, site). Configuração em `%APPDATA%\NovaLauncher\config.json` e log em `%APPDATA%\NovaLauncher\nova_launcher.log`.
+- **Análise do PC**: compara os arquivos da instância com o catálogo (84 mods e 115 texturas: 69 mods recomendados — 54 com download direto + 15 manuais — e 15 alternativos; 32 texturas com download direto e 83 manuais, incluindo as 80 do PacksMC) e mostra o que já está instalado, o que falta (recomendados x alternativos), dependências faltando, texturas recomendadas para o PC e dicas.
+- **Loja de mods**: busca, filtros, ordenação e cards dos 199 itens; itens com download direto baixam para `mods` ou `resourcepacks` da instância selecionada sem sobrescrever nada, e os manuais (17 mods e 83 texturas, incluindo as 80 do PacksMC) abrem a página oficial no navegador. O botão de pacote baixa os 54 mods recomendados que faltam + 1 textura recomendada; os 15 mods alternativos ficam para baixar um a um.
+- **Fontes**: somente as URLs oficiais do catálogo (Modrinth, CurseForge CDN, GitHub, PVPRP e PacksMC) e as páginas oficiais (Forge, Minecraft, site). Configuração em `%APPDATA%\NovaLauncher\config.json` e log em `%APPDATA%\NovaLauncher\nova_launcher.log`.
 
 ### Rodar a partir do código
 
@@ -85,7 +84,7 @@ O `--selftest` confere catálogo, UI, imagens, fontes e chaves de reconhecimento
 
 ### Gerar o executável
 
-O `NovaLauncher.exe` é um onefile do PyInstaller (18,5 MB, sem assinatura digital — por isso o site avisa do SmartScreen). A partir da pasta `site-189`:
+O `NovaLauncher.exe` é um onefile do PyInstaller (22,7 MB, sem assinatura digital — por isso o site avisa do SmartScreen). A partir da pasta `site-189`:
 
 ```powershell
 $raiz = (Get-Location).Path
@@ -129,8 +128,9 @@ gh api -X POST repos/mimasmimas/mimasmimas.github.io/pages -f "source[branch]=ma
 
 ## Avisos
 
-- Os arquivos dos mods e das texturas **não são hospedados aqui**: os botões apontam para Modrinth, CurseForge, GitHub, PVPRP e sites oficiais dos autores.
+- Os arquivos dos mods e das texturas **não são hospedados aqui**: os botões apontam para Modrinth, CurseForge, GitHub, PVPRP, PacksMC e sites oficiais dos autores.
 - A lista de texturas foi baseada no ranking de texturas PvP para 1.8.9 do minecraft.pl (8 pacotes 16x no Modrinth) e nas texturas mais baixadas do PVPRP com versão 1.8 (27 pacotes: 7 de 8x, 10 de 16x e 10 de 32x; o PVPRP não tem pacotes 36x). Repetidos (FruitFul 32x, Dysfunctional's 8x) foram ignorados; o Potato Craft 8x ficou de fora porque, apesar da tag 1.8, usa a estrutura de pastas de versões 1.13+ (`textures/block`, `textures/item`, `pack_format` 64) e não funciona no 1.8.9.
+- As **80 texturas do PacksMC** foram coletadas do top 100 da categoria 1.8.9 de [packsmc.com](https://packsmc.com/texture-packs/1-8-9): todos os pacotes 16x (59) e 32x (21) do ranking por downloads (o PacksMC não tem pacotes 36x — são 6.417 pacotes 16x e 610 de 32x no total). O PacksMC não tem API pública que libere o link do arquivo e o download exige conta grátis (alguns autores pedem passar pelo Discord antes): por isso esses itens são manuais, com `downloadUrl: null` e `url` apontando para a página do pacote já com `?version=1.8.9` (o site converte o upload original 1.21 e monta o `.zip` na hora). O catálogo não hospeda esses `.zip`; os ícones `img/texturas/pmc-*.png` (256x256) foram baixados do `pack_icon` de cada pacote e convertidos para PNG. Pacotes com nome parecido com outros do catálogo (ex.: Marin Kitagawa PvP Pack, azura Revamp. e o envio separado de Swight V3 por builderbeast14) foram mantidos por serem arquivos diferentes, com aviso na descrição.
 - Três texturas do PVPRP abrem a página para baixar: **Zion & 8x** (o `.zip` oficial vem com uma pasta extra dentro — extraia e coloque a pasta em `resourcepacks`), **God Pack 8 8x** (arquivo `.7z` — extraia com 7-Zip/WinRAR) e **Marin Kitagawa 32x** (a página entrega um `.txt` com links do MediaFire — use o link "Pack 1.7.10-1.8.9").
 - O PVPRP não envia cabeçalho CORS: o download individual pelo navegador salva o `.zip` com o nome original do servidor (com códigos `§` de cor); o instalador `.ps1` e o analisador salvam a textura sorteada com nome limpo (sem `§`, com a resolução entre colchetes).
 - Os scripts `.ps1` gerados pelo site usam `System.Net.WebClient` para baixar os arquivos (e não `Invoke-WebRequest -OutFile`): no Windows PowerShell 5.1 o `-OutFile` falha com `[` e `]` no nome do arquivo, comuns nas texturas do PVPRP e em alguns mods.
