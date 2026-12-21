@@ -411,7 +411,7 @@
     linhas.push('# ============================================================================');
     linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador automatico de mods + 1 textura sorteada`);
     linhas.push(`# Gerado em ${fmtData(META.geradoEm)} pelo site ${META.nome || 'NOVA'} ${META.versao || '1.8.9'}`);
-    linhas.push(`# ${modsRecomendados.length} mods recomendados vao para .minecraft\\mods | 1 textura sorteada (entre ${texturasDiretas.length}: 8x, 16x e 32x) vai para .minecraft\\resourcepacks`);
+    linhas.push(`# ${modsRecomendados.length} mods recomendados vao para .minecraft\\mods | 1 textura sorteada (entre ${texturasDiretas.length}: 8x, 16x, 32x, 256x e ceu) vai para .minecraft\\resourcepacks`);
     linhas.push(`# Textura sorteada: ${texturaSorteada.nome} (${texturaSorteada.arquivo})`);
     linhas.push(`# ${manuais.length} itens (mods e texturas) abrem pagina para baixar (lista no final)`);
     linhas.push(`# ${alternativas.length} mods alternativos nao sao instalados automaticamente (lista no final)`);
@@ -855,7 +855,8 @@ foreach ($t in $texturas) {
   if ($texInstaladas.ContainsKey($t.nome)) { Write-Host ("    [OK] " + $t.nome) -ForegroundColor Green }
 }
 $texFaltam = $texturas.Count - $texInstaladas.Count
-if ($texFaltam -gt 0) { Write-Host ("    Faltam " + $texFaltam + " texturas do site (voce pode baixar 1 textura aleatoria no final).") -ForegroundColor DarkGray }
+$texManuaisPack = @($texturas | Where-Object { (-not $_.direto) -and $_.fonte -eq 'PacksMC' }).Count
+if ($texFaltam -gt 0) { Write-Host ("    Faltam " + $texFaltam + " texturas do site (voce pode baixar 1 textura aleatoria no final; as " + $texManuaisPack + " texturas manuais do PacksMC abrem a pagina do pacote).") -ForegroundColor DarkGray }
 
 Write-Titulo "RESULTADO DA ANALISE"
 Write-Host ("  Voce ja tem " + $jaTenho + " dos " + $mods.Count + " mods do site.") -ForegroundColor Green

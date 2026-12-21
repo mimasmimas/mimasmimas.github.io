@@ -8,6 +8,9 @@ Fontes:
   - PVPRP (páginas públicas dos packs): texturas 8x/16x/32x, .zip oficial e downloads.
   - PacksMC (páginas públicas dos packs): texturas manuais 16x/32x da categoria 1.8.9
     (top 100 por downloads; o download é pela página do PacksMC, sem link direto).
+  - GitHub Releases do próprio site (tag texturas-1.8.9-v1): 56 pacotes de textura 1.8.9
+    enviados pelo mantenedor do catálogo, com link direto de download; o Summer 16x do
+    PacksMC também ganha download direto por esse Release (RELEASE_UPGRADE).
 
 Uso:  python ferramentas/gerar_dados.py
 """
@@ -39,7 +42,7 @@ CATEGORIAS = [
      "cor": "#34d399", "icone": "pickaxe"},
     {"id": "visual", "nome": "Visual & Áudio", "descricao": "Gráficos, som, motion blur e HUDs personalizados.",
      "cor": "#a78bfa", "icone": "sparkles"},
-    {"id": "texturas", "nome": "Texturas PvP", "descricao": "Pacotes de textura 8x, 16x e 32x para PvP, Bedwars e Skywars.",
+    {"id": "texturas", "nome": "Texturas PvP", "descricao": "Pacotes de textura 8x, 16x, 32x, 256x e de céu para PvP, Bedwars e Skywars.",
      "cor": "#fb923c", "icone": "palette"},
 ]
 
@@ -798,6 +801,226 @@ TEXTURAS_PACKSMC = [
 
 
 # ---------------------------------------------------------------------------
+# TEXTURAS DO GITHUB RELEASES (pasta de packs enviada pelo mantenedor do catálogo)
+# 56 pacotes novos + o Summer 16x do PacksMC, que ganhou download direto pelo Release.
+# Os .zip ficam em https://github.com/mimasmimas/mimasmimas.github.io/releases
+# ---------------------------------------------------------------------------
+RELEASE_TAG = "texturas-1.8.9-v1"
+RELEASE_REPO = "mimasmimas/mimasmimas.github.io"
+RELEASE_PAGINA = f"https://github.com/{RELEASE_REPO}/releases/tag/{RELEASE_TAG}"
+RELEASE_BASE = f"https://github.com/{RELEASE_REPO}/releases/download/{RELEASE_TAG}"
+
+NOTA_RELEASE = (
+    "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); "
+    "os créditos são dos autores originais."
+)
+NOTA_CEU = (
+    NOTA_RELEASE + " É um pacote só de céu (mcpatcher/sky): no 1.8.9 funciona com OptiFine e pode ser "
+    "ativado junto com o seu pacote de texturas principal."
+)
+NOTA_NORMALIZADO = (
+    " O .zip original vinha com uma pasta raiz e lixo do macOS; o arquivo foi reorganizado com "
+    "pack.mcmeta na raiz para funcionar no 1.8.9."
+)
+NOTA_RAR = " O arquivo original era um .rar; foi convertido para .zip sem alterar o conteúdo."
+
+
+def _rel(id, nome, res, autor, desc, tags, nota=None):
+    arquivo = f"{id}.zip"
+    return dict(
+        id=id, nome=nome, cat="texturas", fonte="release", fonteNome="GitHub Releases", res=res,
+        autor=autor, arquivo=arquivo, desc=desc, tags=tags, tipo="textura",
+        nota=nota or NOTA_RELEASE, papel="principal", compat="1.8.9", deps=[],
+        downloadUrl=f"{RELEASE_BASE}/{arquivo}", url=RELEASE_PAGINA,
+        icon=f"img/texturas/{id}.png", downloads=0,
+    )
+
+
+TEXTURAS_RELEASE = [
+    _rel('rel-purplo-16x', 'Purplo 16x', '16x', 'FreezingPurple',
+         'Pacote 16x roxo e rosa de FreezingPurple feito para xswetz: blocos e itens essenciais do PvP, céu e GUI personalizados e texturas animadas.',
+         ['16x', 'PvP', 'Tema roxo', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-8bits-retro-gvng', '8Bits Retro Gvng', '16x', 'Chill',
+         'Pacote 16x com estética retrô e synthwave: blocos e itens repaginados, céu e GUI personalizados, fonte e sons próprios e 24 texturas animadas.',
+         ['16x', 'PvP', 'Retrô', 'Céu personalizado', 'Sons personalizados', 'GUI personalizada', 'Fonte personalizada']),
+    _rel('rel-kore-16x', 'korE 16x', '16x', 'vucs',
+         'Pacote 16x de vucs com visual vermelho e rosa: centenas de texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte e sons próprios e 15 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'Sons personalizados', 'Vermelho', 'Rosa']),
+    _rel('rel-sirius-16x', 'Sirius 16x', '16x', 'Kingjaa',
+         'Pacote 16x azul de Kingjaa: blocos e itens repaginados, céu e GUI personalizados, fonte própria, modelos extras e 10 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'GUI personalizada', 'Azul']),
+    _rel('rel-smoke-16x', 'Smoke 16x', '16x', 'soyqwerty',
+         'Pacote 16x de soyqwerty com visual noturno em azul e laranja: mais de 900 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 13 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'GUI personalizada', 'Tema escuro']),
+    _rel('rel-emilia-sky', 'Emilia Sky', 'Céu', 'xThonyG',
+         'Céu personalizado de xThonyG para OptiFine com a Emilia: nuvens e campo de estrelas em 1024x e propriedades de céu para o mundo. Não altera blocos nem itens — combine com outro pacote 16x.',
+         ['Céu personalizado', 'OptiFine', 'Anime'], NOTA_CEU),
+    _rel('rel-nightshade-16x', 'NightShade 16x', '16x', 'B0ltBlade_',
+         'Pacote 16x de B0ltBlade_ com tema escuro e detalhes em roxo: blocos e itens repaginados, céu e GUI personalizados, fonte própria, 116 sons e 14 texturas animadas.',
+         ['16x', 'PvP', 'Tema escuro', 'Céu personalizado', 'Sons personalizados', 'GUI personalizada']),
+    _rel('rel-montfault-16x', 'MontFault 16x', '16x', 'Rh56',
+         "Mont's 50k Pack, feito por Rh56: pacote 16x com blocos e itens repaginados, texturas CTM, céu e GUI personalizados, fonte própria e 10 texturas animadas.",
+         ['16x', 'PvP', '50k', 'CTM', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-purp-16x', 'Purp 16x', '16x', 'Rh56',
+         'Pacote 16x roxo de Rh56: blocos e itens repaginados, mais de 900 texturas CTM, céu e GUI personalizados, fonte própria e 16 texturas animadas.',
+         ['16x', 'PvP', 'Tema roxo', 'CTM', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-kyozan-16x', 'Kyozan 16x', '16x', 'Flyne',
+         'Kyozan, o pacote Momento 4.5k de Flyne: 16x com mais de 800 texturas CTM, 218 modelos 3D, céu e GUI personalizados, fonte própria e 17 texturas animadas.',
+         ['16x', 'PvP', 'Momento 4.5k', 'CTM', 'Céu personalizado', 'Modelos 3D', 'GUI personalizada']),
+    _rel('rel-annora-16x', 'Annora 16x', '16x', 'Kingjaa',
+         'Pacote 16x de Kingjaa: blocos e itens repaginados, céu personalizado, GUI própria, fonte e 9 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'GUI personalizada', 'Azul']),
+    _rel('rel-pristine-16x', 'Pristine 16x Default Break', '16x', 'Rh56',
+         'Pristine 16x Default Break, o pacote de 200k do Guiny feito por Rh56: blocos e itens repaginados, CTM, céu e GUI personalizados, fonte própria e 8 texturas animadas.',
+         ['16x', 'PvP', '200k', 'CTM', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-lgx-16x', 'Lgx_ 16x', '16x', 'Lgx_',
+         'Pacote de 100 inscritos do Lgx_: 16x com mais de 1.700 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 14 texturas animadas.',
+         ['16x', 'PvP', '100 subs', 'CTM', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-nino-nakano-16x', 'Nino Nakano 16x', '16x', 'xThonyG',
+         'Pacote 16x de xThonyG inspirado na Nino Nakano (Gotoubun no Hanayome): tema rosa, blocos e itens do PvP, céu e GUI personalizados, fonte própria e 14 texturas animadas.',
+         ['16x', 'PvP', 'Anime', 'Céu personalizado', 'GUI personalizada', 'Rosa']),
+    _rel('rel-ruby-hoshino-16x', 'Ruby Hoshino 16x', '16x', 'xThonyG',
+         'Pacote 16x de xThonyG inspirado na Ruby Hoshino (Oshi no Ko): tema vermelho e rosa, blocos e itens do PvP, céu e GUI personalizados e 12 texturas animadas.',
+         ['16x', 'PvP', 'Anime', 'Céu personalizado', 'GUI personalizada', 'Vermelho']),
+    _rel('rel-yuki-suou-16x', 'Yuki Suou 16x', '16x', 'xThonyG',
+         'Pacote 16x de xThonyG inspirado na Yuki Suou (Roshidere): tema azul e branco, blocos e itens do PvP, céu e GUI personalizados, fonte própria e 14 texturas animadas.',
+         ['16x', 'PvP', 'Anime', 'Céu personalizado', 'GUI personalizada', 'Azul']),
+    _rel('rel-sakura-night-sky', 'Sakura Night Sky', 'Céu', 'Yuruze',
+         'Céu noturno de Yuruze para OptiFine: campo de estrelas em alta resolução e propriedades de céu para o mundo. Não altera blocos nem itens — combine com outro pacote 16x.',
+         ['Céu personalizado', 'OptiFine', 'Noturno'], NOTA_CEU),
+    _rel('rel-pokemon-16x-32x', 'Pokémon! 16x-32x', '16x', 'Kr4k_',
+         'Pacote 16x (com itens em 32x) de Kr4k_ com tema Pokémon: blocos em 16x, 35 itens em 32x, modelos inspirados em Pokémon, céu e GUI personalizados, 22 sons próprios e 12 texturas animadas.',
+         ['16x', 'Itens 32x', 'Pokémon', 'Céu personalizado', 'Modelos 3D', 'Sons personalizados'], NOTA_RELEASE + ' O autor chama o pacote de 16x-32x: a maioria das texturas é 16x, com 35 itens em 32x.'),
+    _rel('rel-top-right-corner-16x', 'Top Right Corner 16x', '16x', 'Rh56',
+         'Pacote 16x de Rh56 feito para NosDaemon pelos 30k: blocos e itens repaginados, céu e GUI personalizados, fonte própria e 22 texturas animadas.',
+         ['16x', 'PvP', '30k', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-eclipse-16x', 'Eclipse 16x', '16x', '_whosnoahx',
+         'Eclipse 16x, de _whosnoahx: mais de 900 texturas CTM, 1.595 modelos, céu e GUI personalizados, fonte e sons próprios, 17 texturas animadas e 142 texturas de entidades. É um pacote diferente do Eclipse PvP (FIRESTAR09_10) que também está no catálogo.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'Modelos 3D', 'Tema escuro']),
+    _rel('rel-amoral-v2-16x', 'Amoral V2 16x', '16x', 'Wyvernishpacks',
+         "Amoral V2 16x, de Wyvernishpacks ('the poison returns...'): tema verde e preto, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 11 texturas animadas.",
+         ['16x', 'PvP', 'Céu personalizado', 'Verde', 'Tema escuro']),
+    _rel('rel-rias-gremory-16x', 'Rias Gremory 16x', '16x', 'Akqme',
+         'Pacote 16x de Akqme inspirado na Rias Gremory (High School DxD): tema vermelho, mais de 900 texturas CTM, 862 blocos e 383 itens repaginados, céu e GUI personalizados, fonte própria e 54 texturas animadas.',
+         ['16x', 'PvP', 'Anime', 'CTM', 'Céu personalizado', 'Vermelho']),
+    _rel('rel-venom-16x-revamp-sem-soundpack', 'Venom 16x Revamp (sem soundpack)', '16x', 'Jaxxthatsall & Rh56',
+         'Revamp do Venom/Grape 16x (baseado no Bombies 80k de Tory) por Jaxxthatsall e Rh56, a partir do 1k do Viprah: mais de 1.100 texturas CTM, céu e GUI personalizados, fonte própria e 10 texturas animadas. Esta versão vem sem o pacote de sons.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'Tema roxo', 'Revamp do Bombies 80k']),
+    _rel('rel-naruto-256x', 'Naruto 256x', '256x', 'Tory',
+         'Pacote Naruto do Tory: blocos em 16x para manter o FPS e itens detalhados em 64x–256x (espadas, armaduras, pérolas e maçãs), mais de 900 texturas CTM, céu e GUI personalizados, fonte própria e 22 texturas animadas.',
+         ['256x', '16x', 'PvP', 'Naruto', 'Anime', 'CTM', 'Itens em alta resolução'], NOTA_RELEASE + ' O autor identifica o pacote como 256x: os blocos são 16x e os itens/GUI vêm em resoluções maiores (64x a 256x).'),
+    _rel('rel-immortal-16x', 'IMMORTAL 16x', '16x', 'Mxrg',
+         'IMMORTAL 16x, revamp do Bombies 180k de Tory feito por Mxrg: tema escuro com detalhes em roxo, blocos e itens repaginados, céu e GUI personalizados, fonte e sons próprios e 18 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'Tema roxo', 'Revamp do Bombies 180k', 'Sons personalizados']),
+    _rel('rel-spectre-16x', 'Spectre 16x', '16x', 'zuxt',
+         'Spectre, o pacote de 25k do NosDaemon feito por zuxt: 16x em tons de azul e ciano, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 14 texturas animadas.',
+         ['16x', 'PvP', '25k', 'Céu personalizado', 'GUI personalizada', 'Azul']),
+    _rel('rel-venom-16x-revamp', 'VENOM 16x Revamp', '16x', 'Flakeout',
+         'VENOM 16x Revamp, editado por Flakeout a partir do Venom/Grape (revamp do Bombies 80k de Tory): blocos e itens repaginados, céu e GUI personalizados, fonte própria, 6 modelos e 13 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'Tema roxo', 'Revamp do Bombies 80k', 'Modelos 3D']),
+    _rel('rel-xenovia-quarta-16x', 'Xenovia Quarta 16x', '16x', 'Akqme',
+         'Pacote 16x de Akqme inspirado na Xenovia Quarta (High School DxD): tema azul, quase 2.000 texturas CTM, 392 blocos e 117 itens repaginados, céu e GUI personalizados, fonte própria e 22 texturas animadas.',
+         ['16x', 'PvP', 'Anime', 'CTM', 'Céu personalizado', 'Azul']),
+    _rel('rel-wigchig-16x', 'WigChig 16x', '16x', 'Rh56',
+         "WigChig's 10k Pack, feito por Rh56: pacote 16x com blocos e itens repaginados, CTM, céu e GUI personalizados, 5 modelos e 10 texturas animadas.",
+         ['16x', 'PvP', '10k', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-backzy-blue-16x', 'Backzy Blue 16x', '16x', 'Tory',
+         'Pacote 16x azul de Tory: blocos e itens repaginados, cama e escada em modelo 3D, céu personalizado, GUI própria e 22 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'GUI personalizada', 'Modelos 3D', 'Azul']),
+    _rel('rel-bubblerose-default-16x', 'BubbleRose Default 16x', '16x', 'tenoch_alan e yuruze',
+         'Pacote 16x de tenoch_alan e yuruze: visual claro em azul e branco, mais de 1.600 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 22 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'GUI personalizada', 'Azul']),
+    _rel('rel-incline-16x', 'Incline 16x', '16x', 'Pengu, Jaxx e Rh56',
+         'Pacote 16x de Pengu, Jaxx e Rh56: quase 1.000 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 12 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-musa-16x', 'Musa 16x', '16x', 'Magma e Rh56',
+         'Pacote 16x de Magma e Rh56: blocos e itens repaginados, céu e GUI personalizados, fonte própria e 10 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-impact-16x', 'Impact 16x', '16x', 'barbei',
+         'Pacote 16x de barbei: mais de 3.300 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 23 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-mori-16x', 'MORI 16x', '16x', 'xswetz',
+         'Pacote 16x de xswetz: blocos e itens repaginados, 35 arquivos de céu personalizado, GUI e fonte próprias, 68 sons e 28 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'GUI personalizada', 'Sons personalizados']),
+    _rel('rel-natura-x-16x', 'Natura X 16x', '16x', 'zBuilderch',
+         'Pacote 16x de zBuilderch: mais de 2.500 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria, 108 sons, 40 modelos e 34 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'Sons personalizados', 'Modelos 3D']),
+    _rel('rel-darkness-16x', 'Darkness 16x', '16x', 'Soundyzx',
+         'Pacote 16x sombrio de Soundyzx: mais de 800 texturas CTM, 214 modelos, blocos e itens repaginados, céu e GUI personalizados, fonte e 82 sons próprios e 26 texturas animadas.',
+         ['16x', 'PvP', 'Tema escuro', 'CTM', 'Céu personalizado', 'Modelos 3D']),
+    _rel('rel-kotoamatsukami-16x', 'Kotoamatsukami 16x', '16x', 'Rispekt',
+         'Pacote 16x de Rispekt com tema Kotoamatsukami (Naruto): mais de 1.500 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 18 texturas animadas.',
+         ['16x', 'PvP', 'Naruto', 'Anime', 'CTM', 'Céu personalizado', 'Vermelho']),
+    _rel('rel-segmental-fracture-16x', 'Segmental Fracture 16x', '16x', 'gamerknight_999',
+         "Segmental Fracture, o AJB's 10k pack feito por gamerknight_999: pacote 16x com blocos e itens repaginados, GUI própria com 41 texturas, fonte e 9 texturas animadas.",
+         ['16x', 'PvP', '10k', 'GUI personalizada', 'Roxo']),
+    _rel('rel-im-dating-your-mother-16x', 'Im Dating Your Mother 16x', '16x', 'Pengu e Mario',
+         'Pacote 16x de Pengu e Mario para os 100k do Technolot: blocos e itens repaginados (com algumas texturas em 20x), GUI ampliada com 74 texturas, céu próprio e 5 texturas animadas.',
+         ['16x', 'PvP', '100k', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-marboro-16x', 'Marboro 16x', '16x', 'itz_Badcombo',
+         'Pacote 16x de itz_Badcombo com tema Marboro: blocos e itens repaginados, céu e GUI personalizados, fonte própria, 13 sons e 17 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'GUI personalizada', 'Sons personalizados']),
+    _rel('rel-diablo-16x', 'Diablo 16x', '16x', 'coronic',
+         'Pacote 16x de coronic com tema vermelho e laranja: mais de 1.700 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 11 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'Vermelho', 'GUI personalizada']),
+    _rel('rel-notyaxo-100subs-16x', 'Notyaxo 100subs 16x', '16x', 'Crit2X',
+         'Pacote 16x de Crit2X para os 100 inscritos do Notyaxo: mais de 900 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte e sons próprios e 18 texturas animadas.',
+         ['16x', 'PvP', '100 subs', 'CTM', 'Céu personalizado', 'Sons personalizados']),
+    _rel('rel-jaties-16x', 'Jaties 16x', '16x', 'qanh',
+         'Pacote 16x de qanh para o JaluMC: blocos e itens repaginados, céu e GUI personalizados, fonte própria e 11 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'GUI personalizada', 'Roxo']),
+    _rel('rel-kburisu-16x', 'Kburisu 16x', '16x', 'Flyne',
+         'Pacote 16x de Flyne (xflyne): mais de 800 texturas CTM, 218 modelos 3D, blocos e itens repaginados, GUI e fonte próprias e 16 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Modelos 3D', 'GUI personalizada', 'Roxo']),
+    _rel('rel-8k-mohammad1665', '8k Mohammad1665', '16x', 'Mohammad1665',
+         'Pacote 16x de Mohammad1665 para os 8k: mais de 1.300 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 13 texturas animadas.',
+         ['16x', 'PvP', '8k', 'CTM', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-fusion-16x', 'Fusion 16x', '16x', 'Bananess, Luminight e Tyler',
+         'Pacote 16x de Bananess, Luminight e Tyler feito para Technolot: mais de 800 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 12 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-june-16x-dark', 'June 16x Dark', '16x', 'paaralysed',
+         'Versão escura do June 16x, por paaralysed: mais de 1.700 texturas CTM, blocos e itens repaginados, 18 arquivos de céu, GUI personalizada e 13 texturas animadas.',
+         ['16x', 'PvP', 'Tema escuro', 'CTM', 'Céu personalizado', 'GUI personalizada'], NOTA_RELEASE + NOTA_NORMALIZADO),
+    _rel('rel-june-16x', 'June 16x', '16x', 'paaralysed',
+         'Pacote 16x de paaralysed: mais de 1.700 texturas CTM, blocos e itens repaginados, 18 arquivos de céu, GUI personalizada e 13 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'GUI personalizada'], NOTA_RELEASE + NOTA_NORMALIZADO),
+    _rel('rel-zephyr-16x', 'Zephyr 16x', '16x', 'xSadfoxs',
+         'Pacote 16x de xSadfoxs: mais de 800 texturas CTM, 329 itens repaginados, 35 arquivos de céu, GUI personalizada e 25 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'GUI personalizada']),
+    _rel('rel-retro-16x', 'Retro 16x', '16x', 'Charx',
+         'Pacote 16x retrô de Charx (@Charxiscito): blocos e itens repaginados, céu e GUI personalizados, fonte própria, 218 modelos e 16 texturas animadas.',
+         ['16x', 'PvP', 'Retrô', 'Céu personalizado', 'GUI personalizada', 'Modelos 3D']),
+    _rel('rel-wedles-16x', 'WedLes 16x', '16x', '',
+         'Pacote 16x WedLes (WediaMC) com visual ciano e roxo: mais de 900 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria, 3 sons e 29 texturas animadas.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'Ciano', 'Roxo']),
+    _rel('rel-dragonfruit-tyler-16x', 'Dragonfruit 16x (Tyler)', '16x', 'Tyler',
+         'Dragonfruit 16x de Tyler: tema rosa e frutado, mais de 900 texturas CTM, 34 arquivos de céu, blocos e itens repaginados, GUI e fonte próprias, 218 modelos e 16 texturas animadas. É um pacote diferente do Dragonfruit 16x do Nayxo, que também está no catálogo.',
+         ['16x', 'PvP', 'CTM', 'Céu personalizado', 'Rosa', 'GUI personalizada'], NOTA_RELEASE + NOTA_NORMALIZADO),
+    _rel('rel-guava-16x', 'Guava 16x', '16x', 'Joely123_',
+         'Pacote 16x portado por Joely123_: blocos e itens repaginados, 481 modelos, GUI personalizada, 5 sons próprios e 5 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'GUI personalizada', 'Modelos 3D']),
+    _rel('rel-lkoi-16x-revamp', 'lkoi 16x Revamp', '16x', 'kaof',
+         'Pacote 16x de kaof (lkoi 16x Revamp): blocos e itens repaginados, céu e GUI personalizados, fonte própria e 14 texturas animadas.',
+         ['16x', 'PvP', 'Céu personalizado', 'GUI personalizada', 'Rosa']),
+    _rel('rel-smp-16x', 'SMP 16x', '16x', 'Artin',
+         'Pacote 16x de Artin (smp 16x): blocos e itens repaginados, 14 arquivos de céu, GUI personalizada, fonte própria, 26 sons, 6 modelos e 12 texturas animadas.',
+         ['16x', 'PvP', 'SMP', 'Céu personalizado', 'GUI personalizada', 'Sons personalizados'], NOTA_RELEASE + NOTA_RAR),
+]
+
+# Summer 16x: o .zip da pasta é o mesmo pacote do PacksMC (créditos a Aryo136 no pack.mcmeta);
+# o item existente ganha o download direto pelo GitHub Releases.
+RELEASE_UPGRADE = {
+    "pmc-summer-16x": {
+        "downloadUrl": f"{RELEASE_BASE}/summer-16x.zip",
+        "arquivo": "summer-16x.zip",
+        "nota": (
+            "O .zip 1.8.9 é hospedado no GitHub Releases do site (mesmo pacote enviado ao PacksMC, "
+            "com créditos a Aryo136 no pack.mcmeta); a página do PacksMC continua disponível como alternativa."
+        ),
+    },
+}
+
+# ---------------------------------------------------------------------------
 # HELPERS
 # ---------------------------------------------------------------------------
 
@@ -1020,11 +1243,25 @@ def enriquecer_pagina(mod):
     return mod
 
 
+def enriquecer_release(mod):
+    """Textura hospedada no GitHub Releases do próprio site (arquivo conferido no upload)."""
+    arquivo = mod.get("arquivo") or f"{mod['id']}.zip"
+    mod.update({
+        "tipo": "textura", "fonte": "release", "fonteNome": "GitHub Releases", "compat": "1.8.9",
+        "url": RELEASE_PAGINA, "icon": f"img/texturas/{mod['id']}.png",
+        "arquivo": arquivo, "downloadUrl": f"{RELEASE_BASE}/{arquivo}", "downloads": 0,
+    })
+    status, _ = http_status(mod["downloadUrl"], "HEAD")
+    if status != 200:
+        print(f"  ! AVISO: download do GitHub Releases não verificado ({status}): {mod['downloadUrl']}")
+    return mod
+
+
 def main():
     saida = []
     erros = []
-    total_texturas = len(TEXTURAS) + len(TEXTURAS_PVPRP) + len(TEXTURAS_PACKSMC)
-    for i, base in enumerate(MODS + TEXTURAS + TEXTURAS_PVPRP + TEXTURAS_PACKSMC, 1):
+    total_texturas = len(TEXTURAS) + len(TEXTURAS_PVPRP) + len(TEXTURAS_PACKSMC) + len(TEXTURAS_RELEASE)
+    for i, base in enumerate(MODS + TEXTURAS + TEXTURAS_PVPRP + TEXTURAS_PACKSMC + TEXTURAS_RELEASE, 1):
         mod = dict(base)
         mod.setdefault("tipo", "mod")
         mod.setdefault("nota", "")
@@ -1044,6 +1281,8 @@ def main():
                 enriquecer_cf(mod)
             elif fonte == "github":
                 enriquecer_github(mod)
+            elif fonte == "release":
+                enriquecer_release(mod)
             else:
                 enriquecer_pagina(mod)
         except Exception as e:
@@ -1051,6 +1290,9 @@ def main():
             print(f"[{i:02}] ERRO {mod['id']}: {e}")
             mod["fonteNome"] = mod.get("fonteNome") or mod["fonte"]
             mod.setdefault("url", "")
+        up = RELEASE_UPGRADE.get(mod["id"])
+        if up:
+            mod.update(up)
         saida.append(mod)
         direto = "direto" if mod.get("downloadUrl") else "página"
         print(f"[{i:02}] {mod['id']:24} {mod['fonte']:10} {mod.get('compat',''):6} {direto:7} v={mod.get('versao','')} | {mod.get('arquivo','')}")
@@ -1075,6 +1317,7 @@ def main():
         "texturasFonte": "https://minecraft.pl/pt-br/texturas-pvp/1-8-9",
         "texturasFontePvprp": "https://pvprp.com/",
         "texturasFontePacksmc": "https://packsmc.com/texture-packs/1-8-9",
+        "texturasFonteRelease": RELEASE_PAGINA,
     }
     dados = {"meta": meta, "mods": saida}
     SAIDA.parent.mkdir(parents=True, exist_ok=True)

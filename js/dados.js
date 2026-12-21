@@ -5,9 +5,9 @@ window.CATALOGO = {
     "versao": "1.8.9",
     "edicao": "Forge",
     "geradoEm": "2026-12-21",
-    "total": 199,
+    "total": 255,
     "totalMods": 84,
-    "totalTexturas": 115,
+    "totalTexturas": 171,
     "categorias": [
       {
         "id": "desempenho",
@@ -47,7 +47,7 @@ window.CATALOGO = {
       {
         "id": "texturas",
         "nome": "Texturas PvP",
-        "descricao": "Pacotes de textura 8x, 16x e 32x para PvP, Bedwars e Skywars.",
+        "descricao": "Pacotes de textura 8x, 16x, 32x, 256x e de céu para PvP, Bedwars e Skywars.",
         "cor": "#fb923c",
         "icone": "palette"
       }
@@ -61,7 +61,8 @@ window.CATALOGO = {
     "pastaResourcepacks": "%APPDATA%\\.minecraft\\resourcepacks",
     "texturasFonte": "https://minecraft.pl/pt-br/texturas-pvp/1-8-9",
     "texturasFontePvprp": "https://pvprp.com/",
-    "texturasFontePacksmc": "https://packsmc.com/texture-packs/1-8-9"
+    "texturasFontePacksmc": "https://packsmc.com/texture-packs/1-8-9",
+    "texturasFonteRelease": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1"
   },
   "mods": [
     {
@@ -108,7 +109,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/YknNc5nN/28c08fdc63482c25735ec6a2ee965347dfdadd4d_96.webp",
       "versao": "1.10.4",
       "arquivo": "PolyPatcher-1.8.9-forge-1.10.4.jar",
-      "downloads": 1265874
+      "downloads": 1266348
     },
     {
       "id": "foamfix",
@@ -132,7 +133,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/jupr7Bf5/64add3680442efc10fe427bb28d63b657bceda4d_96.webp",
       "versao": "0.6.3a",
       "arquivo": "foamfix-0.6.3a-anarchy-1.8.x.jar",
-      "downloads": 1421179
+      "downloads": 1422444
     },
     {
       "id": "betterfps",
@@ -335,7 +336,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4Hfmgaef/bc0c125f61b7ceb61d2c679f50fb5624edd383ef_96.webp",
       "versao": "v2.2.5",
       "arquivo": "OverflowAnimations-1.8.9-forge-2.2.5.jar",
-      "downloads": 1995049
+      "downloads": 2044660
     },
     {
       "id": "old-animations-mod",
@@ -385,7 +386,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/fyBGPUFt/6b33541894ba4d5c767ba2070b4557a804374f28_96.webp",
       "versao": "2.3.0",
       "arquivo": "BetterSprinting-1.8.9-v2.3.0.jar",
-      "downloads": 49563
+      "downloads": 49616
     },
     {
       "id": "evergreenhud",
@@ -412,7 +413,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1yIQcc2b/f93cb465efcfb2db1624238ccc659a280c8c07e7_96.webp",
       "versao": "v2.1.7",
       "arquivo": "EvergreenHUD-1.8.9-forge-2.1.7.jar",
-      "downloads": 1818214
+      "downloads": 1867252
     },
     {
       "id": "inventoryhudplus",
@@ -439,7 +440,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/Kp2uclYl/9a7a5546c3e77ecac35c07bf5ea3ec7e71c9a8f3_96.webp",
       "versao": "3.2.1",
       "arquivo": "InventoryHUD-1.8.9-3.2.1.jar",
-      "downloads": 12013130
+      "downloads": 12032519
     },
     {
       "id": "lunar-keystrokes",
@@ -464,7 +465,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/cJ6JMWV6/aa0d2dbc80ce1f81a75b21d521423a71b9c5baaa_96.webp",
       "versao": "3.1.1",
       "arquivo": "[1.8.9] Lunar Keystrokes Mod v3.1.1.jar",
-      "downloads": 133596
+      "downloads": 133732
     },
     {
       "id": "keystrokes",
@@ -489,7 +490,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/G2Hmyf0G/b4314e547cd3a50b699f7c3dfdf0ae3721120f59_96.webp",
       "versao": "v1.0.0",
       "arquivo": "Keystrokes-1.8.9-forge-1.0.0.jar",
-      "downloads": 514878
+      "downloads": 515232
     },
     {
       "id": "cpsdisplay",
@@ -514,7 +515,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/CplYGlnU/eba0009cd1878769288e186fcca2f3d718cd85da.png",
       "versao": "2.2.2",
       "arquivo": "cpsdisplay-mc1.8.9-2.2.2.jar",
-      "downloads": 76263
+      "downloads": 76292
     },
     {
       "id": "freelook",
@@ -539,7 +540,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/S1v2ASLQ/46d96f160097847f738716bd6bb5a55f439bb1ff_96.webp",
       "versao": "0.1.6+1.8.9-forge",
       "arquivo": "Freelook-0.1.6+1.8.9-forge.jar",
-      "downloads": 686057
+      "downloads": 698841
     },
     {
       "id": "perspective-mod-redux",
@@ -564,7 +565,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/GwyFsKOX/2b5bde4b04cdf8f875bbd3244bc700171a9b0873_96.webp",
       "versao": "forge-1.8.9-0.0.4",
       "arquivo": "PerspectiveModRedux-1.8.9-0.0.4.jar",
-      "downloads": 251099
+      "downloads": 251178
     },
     {
       "id": "torohealth",
@@ -613,7 +614,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/EyIYXPak/696fbe238063730cd077ce1f630c5919613ab05a_96.webp",
       "versao": "1.0.2",
       "arquivo": "CustomCrosshair-1.8.9-forge-1.0.2.jar",
-      "downloads": 17812
+      "downloads": 17825
     },
     {
       "id": "polycrosshair",
@@ -637,7 +638,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/obfJASPU/946767c37f555f736d5a8aebbf29ba819a83a5c4_96.webp",
       "versao": "v1.0.3",
       "arquivo": "PolyCrosshair-1.8.9-forge-1.0.3.jar",
-      "downloads": 1030464
+      "downloads": 1058634
     },
     {
       "id": "betterhurtcam",
@@ -662,7 +663,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/DQKdq5re/4bc482e2fdeaae392a39013721d3f06e0e645f0a_96.webp",
       "versao": "2.2.0",
       "arquivo": "BetterHurtCam-2.2.0.jar",
-      "downloads": 218042
+      "downloads": 218930
     },
     {
       "id": "damagetint",
@@ -688,7 +689,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/6zatK8W5/b87a0d357e458f1a5a6bc904d95f179fe75a4de2_96.webp",
       "versao": "v3.3.0",
       "arquivo": "DamageTint-1.8.9-forge-3.3.0.jar",
-      "downloads": 1096965
+      "downloads": 1124877
     },
     {
       "id": "polysprint",
@@ -714,7 +715,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/i9xRThb3/38a52b70f685a97461b82f15ee7d784f2f07e64e_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolySprint-1.8.9-forge-1.0.2.jar",
-      "downloads": 2253206
+      "downloads": 2265146
     },
     {
       "id": "vanillahud",
@@ -740,7 +741,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/pWXJaKrX/b84b1b6024006e54b2496c12689eaa7ad6d630c2_96.webp",
       "versao": "v2.2.12",
       "arquivo": "VanillaHUD-1.8.9-forge-2.2.12.jar",
-      "downloads": 2518269
+      "downloads": 2530651
     },
     {
       "id": "sidebar-mod",
@@ -857,7 +858,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9CZeE10L/a878afae66cacab675afe05028f35fe303367161_96.webp",
       "versao": "1.2.1",
       "arquivo": "AutoGG_Reimagined-1.8.9-forge-1.2.1.jar",
-      "downloads": 156722
+      "downloads": 156907
     },
     {
       "id": "autoggplus",
@@ -907,7 +908,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/EEPqpfzu/547ed46b520396355f20d35b8621d5bd13a9bb62_96.webp",
       "versao": "1.0.0+1.8.9-forge",
       "arquivo": "AutoTip-1.0.0+1.8.9-forge.jar",
-      "downloads": 2840
+      "downloads": 2843
     },
     {
       "id": "hyinfo",
@@ -934,7 +935,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/4dNGXeZO/92cdc1f803b729b648ed541003fb6c95d960da4b_96.webp",
       "versao": "3.0.0-1.8.9_forge",
       "arquivo": "HyInfo-3.0.0-1.8.9_forge.jar",
-      "downloads": 217732
+      "downloads": 218710
     },
     {
       "id": "bedwars-level-head",
@@ -959,7 +960,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/JBRfBF5q/cef8b3b04c5956fb7925379c841d50665c232149_96.webp",
       "versao": "8.4.0",
       "arquivo": "Levelhead-1.8.9-8.3.0.jar",
-      "downloads": 3552
+      "downloads": 3553
     },
     {
       "id": "nickhider",
@@ -1028,7 +1029,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/nF6YaBfO/5de4ce522bbc4af9229018cbaeefb117ec458648.png",
       "versao": "v1.7.5",
       "arquivo": "Hytils Reborn-1.8.9-forge-1.7.5.jar",
-      "downloads": 1704350
+      "downloads": 1704820
     },
     {
       "id": "chattriggers",
@@ -1053,7 +1054,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/UiTVKucn/57eeff8b85ec5bca1a6c99125f5d2c35a9d4d75c_96.webp",
       "versao": "2.2.1",
       "arquivo": "ctjs-2.2.1-1.8.9.jar",
-      "downloads": 126452
+      "downloads": 126468
     },
     {
       "id": "bedwar-mod",
@@ -1079,7 +1080,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "0.1.7.Pre.1",
       "arquivo": "BedWar-0.1.7.Pre.1.jar",
-      "downloads": 106512
+      "downloads": 106654
     },
     {
       "id": "bedwars-mod",
@@ -1104,7 +1105,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xKBWmkv4/62d336d07ff91fd039782d6322059bd87ad39a20_96.webp",
       "versao": "0.2.5.3",
       "arquivo": "Bedwars_Mod-1.8.9-forge-0.2.5.3.jar",
-      "downloads": 43284
+      "downloads": 43323
     },
     {
       "id": "compact-bedwars-hud",
@@ -1129,7 +1130,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/dyYPMRpk/57f298be08cfb4d465890bd73c6cd7ef215299fb_96.webp",
       "versao": "1.3.2",
       "arquivo": "compact-bedwars-hud-1.8.9-forge-1.3.2.jar",
-      "downloads": 6848
+      "downloads": 6908
     },
     {
       "id": "bwchatstats",
@@ -1179,7 +1180,7 @@ window.CATALOGO = {
       "icon": null,
       "versao": "7.1.4",
       "arquivo": "Mellow-1.8.9-forge-7.1.4.jar",
-      "downloads": 9464
+      "downloads": 9511
     },
     {
       "id": "bwhelper",
@@ -1249,7 +1250,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1bokaNcj/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "21.10.41_Forge_1.8.9",
       "arquivo": "Xaeros_Minimap_21.10.41_Forge_1.8.9.jar",
-      "downloads": 125686335
+      "downloads": 125824282
     },
     {
       "id": "xaeros-world-map",
@@ -1273,7 +1274,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/NcUtCpym/354080f65407e49f486fcf9c4580e82c45ae63b8_96.webp",
       "versao": "1.14.1.31_Forge_1.8.9",
       "arquivo": "XaerosWorldMap_1.14.1.31_Forge_1.8.9.jar",
-      "downloads": 110511370
+      "downloads": 110640242
     },
     {
       "id": "journeymap",
@@ -1322,7 +1323,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/wkzK5379/403b4940c2d9dba16a5dfa8f4434cdc40ae5a4f4_96.webp",
       "versao": "1.8.9-1.17.1",
       "arquivo": "voxelmap-forge-1.8.9-1.17.1.jar",
-      "downloads": 1410161
+      "downloads": 1411163
     },
     {
       "id": "jei",
@@ -1346,7 +1347,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/u6dRKJwZ/4a3f18ac0d096c9f8e9176984c44be4e58f94c89_96.webp",
       "versao": "2.28.18.187",
       "arquivo": "jei_1.8.9-2.28.18.187.jar",
-      "downloads": 89927641
+      "downloads": 90038043
     },
     {
       "id": "notenoughitems",
@@ -1638,7 +1639,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/eJObCFt0/30ffd53c3e33fa9e2d7aea897118ec8b784c9271_96.webp",
       "versao": "1.0.2",
       "arquivo": "schematica-mc1.8.9-1.0.2.jar",
-      "downloads": 4505
+      "downloads": 4511
     },
     {
       "id": "replaymod",
@@ -1663,7 +1664,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/Nv2fQJo5/icon.png",
       "versao": "1.8.9-2.6.24",
       "arquivo": "replaymod-1.8.9-2.6.24.jar",
-      "downloads": 19950768
+      "downloads": 19962660
     },
     {
       "id": "itemphysic-lite",
@@ -1802,7 +1803,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xT45UG5o/68ac3b1c917d52f6d402e115d9d4d26b8c9e3d86_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolyBlur-1.8.9-forge-1.0.2.jar",
-      "downloads": 1180430
+      "downloads": 1190008
     },
     {
       "id": "fullbrightplus",
@@ -1827,7 +1828,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/8BMDdtP3/be753a50678413b234a28301d6af7ab237d1fb19_96.webp",
       "versao": "1.2.0",
       "arquivo": "fullbrightplus-1.2.0.jar",
-      "downloads": 8605
+      "downloads": 8609
     },
     {
       "id": "minecraftcapes",
@@ -1851,7 +1852,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/9gNVPfzw/555075def0264b02c919785bbfb4decbe9478919_96.webp",
       "versao": "forge-1.8.9-1.1.3",
       "arquivo": "MinecraftCapes Forge 1.8.9-1.1.3.jar",
-      "downloads": 891556
+      "downloads": 892452
     },
     {
       "id": "chunk-animator",
@@ -2022,7 +2023,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/m3kNp1iP/e88114ecb0b5c606f90ac630f526ca3a3d69a84a_96.webp",
       "versao": "v1.0.2",
       "arquivo": "PolyTime-1.8.9-forge-1.0.2.jar",
-      "downloads": 1028678
+      "downloads": 1038314
     },
     {
       "id": "timechanger",
@@ -2118,7 +2119,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/J4jAWReY/e4cd512ab4be69262b1689d07579c5526fd8ace1_96.webp",
       "versao": "1.0.0",
       "res": "16x",
-      "downloads": 56477,
+      "downloads": 56516,
       "arquivoOriginal": "Dysfunctional's PvP Resource Pack.zip"
     },
     {
@@ -2148,7 +2149,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/VGFo3zOB/fa300fa690cf6f2c369d81194dadb0742584cb0e_96.webp",
       "versao": "13k",
       "res": "16x",
-      "downloads": 16773,
+      "downloads": 16796,
       "arquivoOriginal": "! §2Xe Lite 16x §3[§313k]§f.zip"
     },
     {
@@ -2177,7 +2178,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/wtui0Wh2/a0b8627caec8c7017682900432876ece35d820f0_96.webp",
       "versao": "1.0",
       "res": "16x",
-      "downloads": 43065,
+      "downloads": 43139,
       "arquivoOriginal": "!          §5Pxrple §d[16x] .zip"
     },
     {
@@ -2206,7 +2207,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/ot9j5QJF/8a535c680687347ce781463fd47fc07421c8ef8c_96.webp",
       "versao": "1.3",
       "res": "16x",
-      "downloads": 10864,
+      "downloads": 10883,
       "arquivoOriginal": "§f§k.zip§f§l White§7§lNight §b§lPvP §f§k.zip"
     },
     {
@@ -2235,7 +2236,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/qNCvhgox/ca8c43303ccd9f2e32921c12c6796c62fe1435b9_96.webp",
       "versao": "v1",
       "res": "16x",
-      "downloads": 8984,
+      "downloads": 9009,
       "arquivoOriginal": "§f§lEclipse.zip"
     },
     {
@@ -2264,7 +2265,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/Duramjh8/622fa2fa3f5181d6e60cfc6a5783a0b6a3bf7ff1_96.webp",
       "versao": "1.0",
       "res": "16x",
-      "downloads": 13192,
+      "downloads": 13206,
       "arquivoOriginal": "!  §1Ad §fAstra.zip"
     },
     {
@@ -2293,7 +2294,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/1dcpCUxP/cb16611cf124c09ec2abf9d039971454115c7087_96.webp",
       "versao": "Original",
       "res": "16x",
-      "downloads": 6072,
+      "downloads": 6075,
       "arquivoOriginal": "!  §5Dragonfruit §f[§d16x§f].zip"
     },
     {
@@ -2322,7 +2323,7 @@ window.CATALOGO = {
       "icon": "https://cdn.modrinth.com/data/xQURFgMa/460837401c254e9e2b15a3790f9feeb2ad3c8ca0_96.webp",
       "versao": "V2",
       "res": "16x",
-      "downloads": 8452,
+      "downloads": 8458,
       "arquivoOriginal": "§5 §KA §2 Creelay PVP§5 §KA §8 [§4V2§8].zip"
     },
     {
@@ -2351,7 +2352,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=6858",
       "icon": "img/texturas/6858.png",
-      "downloads": 527528
+      "downloads": 527701
     },
     {
       "id": "bombies-80k-16x",
@@ -2378,7 +2379,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=240",
       "icon": "img/texturas/240.png",
-      "downloads": 416866
+      "downloads": 416918
     },
     {
       "id": "midnight-16x",
@@ -2405,7 +2406,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1132",
       "icon": "img/texturas/1132.png",
-      "downloads": 242615
+      "downloads": 242669
     },
     {
       "id": "ranked-bedwars-16x",
@@ -2433,7 +2434,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=683",
       "icon": "img/texturas/683.png",
-      "downloads": 224528
+      "downloads": 224632
     },
     {
       "id": "fruitful-chifruit-100k-16x",
@@ -2462,7 +2463,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1258",
       "icon": "img/texturas/1258.png",
-      "downloads": 213034
+      "downloads": 213087
     },
     {
       "id": "cropfault-16x",
@@ -2489,7 +2490,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1173",
       "icon": "img/texturas/1173.png",
-      "downloads": 200963
+      "downloads": 200973
     },
     {
       "id": "bombies-80k-short-swords-16x",
@@ -2517,7 +2518,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=241",
       "icon": "img/texturas/241.png",
-      "downloads": 198376
+      "downloads": 198385
     },
     {
       "id": "azura-16x",
@@ -2544,7 +2545,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=884",
       "icon": "img/texturas/884.png",
-      "downloads": 182272
+      "downloads": 182288
     },
     {
       "id": "lunar-16x",
@@ -2571,7 +2572,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=232",
       "icon": "img/texturas/232.png",
-      "downloads": 174759
+      "downloads": 174799
     },
     {
       "id": "vaporwave-16x",
@@ -2600,7 +2601,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=451",
       "icon": "img/texturas/451.png",
-      "downloads": 153168
+      "downloads": 153222
     },
     {
       "id": "bedwars-v2-32x",
@@ -2628,7 +2629,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=535",
       "icon": "img/texturas/535.png",
-      "downloads": 135452
+      "downloads": 135514
     },
     {
       "id": "ranked-32x",
@@ -2655,7 +2656,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=313",
       "icon": "img/texturas/313.png",
-      "downloads": 105518
+      "downloads": 105526
     },
     {
       "id": "ranked-black-white-32x",
@@ -2682,7 +2683,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=380",
       "icon": "img/texturas/380.png",
-      "downloads": 96851
+      "downloads": 96865
     },
     {
       "id": "nebula-32x",
@@ -2712,7 +2713,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=9301",
       "icon": "img/texturas/9301.png",
-      "downloads": 75643
+      "downloads": 75653
     },
     {
       "id": "rossweisse-32x",
@@ -2741,7 +2742,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=12579",
       "icon": "img/texturas/12579.png",
-      "downloads": 71827
+      "downloads": 71891
     },
     {
       "id": "scope-revamp-32x",
@@ -2768,7 +2769,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=168",
       "icon": "img/texturas/168.png",
-      "downloads": 66049
+      "downloads": 66052
     },
     {
       "id": "marin-kitagawa-32x",
@@ -2797,7 +2798,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=4931",
       "icon": "img/texturas/4931.png",
-      "downloads": 64511
+      "downloads": 64544
     },
     {
       "id": "simply-bombies-200k-32x",
@@ -2828,7 +2829,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=10803",
       "icon": "img/texturas/10803.png",
-      "downloads": 62900
+      "downloads": 62919
     },
     {
       "id": "thelasteve-5k-32x",
@@ -2855,7 +2856,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1403",
       "icon": "img/texturas/1403.png",
-      "downloads": 59977
+      "downloads": 59979
     },
     {
       "id": "laze-32x",
@@ -2881,7 +2882,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=311",
       "icon": "img/texturas/311.png",
-      "downloads": 56276
+      "downloads": 56280
     },
     {
       "id": "zion-8x",
@@ -2908,7 +2909,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=715",
       "icon": "img/texturas/715.png",
-      "downloads": 16504
+      "downloads": 16516
     },
     {
       "id": "zoomed-8x",
@@ -2934,7 +2935,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=1111",
       "icon": "img/texturas/1111.png",
-      "downloads": 8399
+      "downloads": 8400
     },
     {
       "id": "god-pack-8-8x",
@@ -2960,7 +2961,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=13924",
       "icon": "img/texturas/13924.png",
-      "downloads": 8079
+      "downloads": 8086
     },
     {
       "id": "default-edit-300kb-8x",
@@ -2989,7 +2990,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=18776",
       "icon": "img/texturas/18776.png",
-      "downloads": 2671
+      "downloads": 2675
     },
     {
       "id": "vaes-8x",
@@ -3045,7 +3046,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=20158",
       "icon": "img/texturas/20158.png",
-      "downloads": 624
+      "downloads": 646
     },
     {
       "id": "huh-8x",
@@ -3073,7 +3074,7 @@ window.CATALOGO = {
       "fonteNome": "PVPRP",
       "url": "https://pvprp.com/pack?p=18800",
       "icon": "img/texturas/18800.png",
-      "downloads": 197
+      "downloads": 198
     },
     {
       "id": "pmc-swight-v3",
@@ -3891,14 +3892,15 @@ window.CATALOGO = {
         "Ciano"
       ],
       "tipo": "textura",
-      "nota": "Download grátis só pela página do PacksMC (conta grátis; alguns autores pedem passar pelo Discord antes). O link já abre o pack na versão 1.8.9 e o PacksMC converte e monta o .zip na hora.",
+      "nota": "O .zip 1.8.9 é hospedado no GitHub Releases do site (mesmo pacote enviado ao PacksMC, com créditos a Aryo136 no pack.mcmeta); a página do PacksMC continua disponível como alternativa.",
       "papel": "principal",
       "compat": "1.8.9",
       "deps": [],
-      "downloadUrl": null,
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/summer-16x.zip",
       "downloads": 5095,
       "url": "https://packsmc.com/pack/summer-16x-6b374f4c?version=1.8.9",
-      "icon": "img/texturas/pmc-summer-16x-6b374f4c.png"
+      "icon": "img/texturas/pmc-summer-16x-6b374f4c.png",
+      "arquivo": "summer-16x.zip"
     },
     {
       "id": "pmc-fallen-angel",
@@ -5422,6 +5424,1553 @@ window.CATALOGO = {
       "downloads": 1586,
       "url": "https://packsmc.com/pack/auric-32x-bedwars-fps-boost-189-21573334?version=1.8.9",
       "icon": "img/texturas/pmc-auric-32x-bedwars-fps-boost-189-21573334.png"
+    },
+    {
+      "id": "rel-purplo-16x",
+      "nome": "Purplo 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "FreezingPurple",
+      "arquivo": "rel-purplo-16x.zip",
+      "desc": "Pacote 16x roxo e rosa de FreezingPurple feito para xswetz: blocos e itens essenciais do PvP, céu e GUI personalizados e texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Tema roxo",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-purplo-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-purplo-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-8bits-retro-gvng",
+      "nome": "8Bits Retro Gvng",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Chill",
+      "arquivo": "rel-8bits-retro-gvng.zip",
+      "desc": "Pacote 16x com estética retrô e synthwave: blocos e itens repaginados, céu e GUI personalizados, fonte e sons próprios e 24 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Retrô",
+        "Céu personalizado",
+        "Sons personalizados",
+        "GUI personalizada",
+        "Fonte personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-8bits-retro-gvng.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-8bits-retro-gvng.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-kore-16x",
+      "nome": "korE 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "vucs",
+      "arquivo": "rel-kore-16x.zip",
+      "desc": "Pacote 16x de vucs com visual vermelho e rosa: centenas de texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte e sons próprios e 15 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "Sons personalizados",
+        "Vermelho",
+        "Rosa"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-kore-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-kore-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-sirius-16x",
+      "nome": "Sirius 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Kingjaa",
+      "arquivo": "rel-sirius-16x.zip",
+      "desc": "Pacote 16x azul de Kingjaa: blocos e itens repaginados, céu e GUI personalizados, fonte própria, modelos extras e 10 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-sirius-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-sirius-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-smoke-16x",
+      "nome": "Smoke 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "soyqwerty",
+      "arquivo": "rel-smoke-16x.zip",
+      "desc": "Pacote 16x de soyqwerty com visual noturno em azul e laranja: mais de 900 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 13 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Tema escuro"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-smoke-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-smoke-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-emilia-sky",
+      "nome": "Emilia Sky",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "Céu",
+      "autor": "xThonyG",
+      "arquivo": "rel-emilia-sky.zip",
+      "desc": "Céu personalizado de xThonyG para OptiFine com a Emilia: nuvens e campo de estrelas em 1024x e propriedades de céu para o mundo. Não altera blocos nem itens — combine com outro pacote 16x.",
+      "tags": [
+        "Céu personalizado",
+        "OptiFine",
+        "Anime"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais. É um pacote só de céu (mcpatcher/sky): no 1.8.9 funciona com OptiFine e pode ser ativado junto com o seu pacote de texturas principal.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-emilia-sky.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-emilia-sky.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-nightshade-16x",
+      "nome": "NightShade 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "B0ltBlade_",
+      "arquivo": "rel-nightshade-16x.zip",
+      "desc": "Pacote 16x de B0ltBlade_ com tema escuro e detalhes em roxo: blocos e itens repaginados, céu e GUI personalizados, fonte própria, 116 sons e 14 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Tema escuro",
+        "Céu personalizado",
+        "Sons personalizados",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-nightshade-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-nightshade-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-montfault-16x",
+      "nome": "MontFault 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Rh56",
+      "arquivo": "rel-montfault-16x.zip",
+      "desc": "Mont's 50k Pack, feito por Rh56: pacote 16x com blocos e itens repaginados, texturas CTM, céu e GUI personalizados, fonte própria e 10 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "50k",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-montfault-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-montfault-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-purp-16x",
+      "nome": "Purp 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Rh56",
+      "arquivo": "rel-purp-16x.zip",
+      "desc": "Pacote 16x roxo de Rh56: blocos e itens repaginados, mais de 900 texturas CTM, céu e GUI personalizados, fonte própria e 16 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Tema roxo",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-purp-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-purp-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-kyozan-16x",
+      "nome": "Kyozan 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Flyne",
+      "arquivo": "rel-kyozan-16x.zip",
+      "desc": "Kyozan, o pacote Momento 4.5k de Flyne: 16x com mais de 800 texturas CTM, 218 modelos 3D, céu e GUI personalizados, fonte própria e 17 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Momento 4.5k",
+        "CTM",
+        "Céu personalizado",
+        "Modelos 3D",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-kyozan-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-kyozan-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-annora-16x",
+      "nome": "Annora 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Kingjaa",
+      "arquivo": "rel-annora-16x.zip",
+      "desc": "Pacote 16x de Kingjaa: blocos e itens repaginados, céu personalizado, GUI própria, fonte e 9 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-annora-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-annora-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-pristine-16x",
+      "nome": "Pristine 16x Default Break",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Rh56",
+      "arquivo": "rel-pristine-16x.zip",
+      "desc": "Pristine 16x Default Break, o pacote de 200k do Guiny feito por Rh56: blocos e itens repaginados, CTM, céu e GUI personalizados, fonte própria e 8 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "200k",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-pristine-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-pristine-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-lgx-16x",
+      "nome": "Lgx_ 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Lgx_",
+      "arquivo": "rel-lgx-16x.zip",
+      "desc": "Pacote de 100 inscritos do Lgx_: 16x com mais de 1.700 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 14 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "100 subs",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-lgx-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-lgx-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-nino-nakano-16x",
+      "nome": "Nino Nakano 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "xThonyG",
+      "arquivo": "rel-nino-nakano-16x.zip",
+      "desc": "Pacote 16x de xThonyG inspirado na Nino Nakano (Gotoubun no Hanayome): tema rosa, blocos e itens do PvP, céu e GUI personalizados, fonte própria e 14 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Anime",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Rosa"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-nino-nakano-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-nino-nakano-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-ruby-hoshino-16x",
+      "nome": "Ruby Hoshino 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "xThonyG",
+      "arquivo": "rel-ruby-hoshino-16x.zip",
+      "desc": "Pacote 16x de xThonyG inspirado na Ruby Hoshino (Oshi no Ko): tema vermelho e rosa, blocos e itens do PvP, céu e GUI personalizados e 12 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Anime",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Vermelho"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-ruby-hoshino-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-ruby-hoshino-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-yuki-suou-16x",
+      "nome": "Yuki Suou 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "xThonyG",
+      "arquivo": "rel-yuki-suou-16x.zip",
+      "desc": "Pacote 16x de xThonyG inspirado na Yuki Suou (Roshidere): tema azul e branco, blocos e itens do PvP, céu e GUI personalizados, fonte própria e 14 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Anime",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-yuki-suou-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-yuki-suou-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-sakura-night-sky",
+      "nome": "Sakura Night Sky",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "Céu",
+      "autor": "Yuruze",
+      "arquivo": "rel-sakura-night-sky.zip",
+      "desc": "Céu noturno de Yuruze para OptiFine: campo de estrelas em alta resolução e propriedades de céu para o mundo. Não altera blocos nem itens — combine com outro pacote 16x.",
+      "tags": [
+        "Céu personalizado",
+        "OptiFine",
+        "Noturno"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais. É um pacote só de céu (mcpatcher/sky): no 1.8.9 funciona com OptiFine e pode ser ativado junto com o seu pacote de texturas principal.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-sakura-night-sky.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-sakura-night-sky.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-pokemon-16x-32x",
+      "nome": "Pokémon! 16x-32x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Kr4k_",
+      "arquivo": "rel-pokemon-16x-32x.zip",
+      "desc": "Pacote 16x (com itens em 32x) de Kr4k_ com tema Pokémon: blocos em 16x, 35 itens em 32x, modelos inspirados em Pokémon, céu e GUI personalizados, 22 sons próprios e 12 texturas animadas.",
+      "tags": [
+        "16x",
+        "Itens 32x",
+        "Pokémon",
+        "Céu personalizado",
+        "Modelos 3D",
+        "Sons personalizados"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais. O autor chama o pacote de 16x-32x: a maioria das texturas é 16x, com 35 itens em 32x.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-pokemon-16x-32x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-pokemon-16x-32x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-top-right-corner-16x",
+      "nome": "Top Right Corner 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Rh56",
+      "arquivo": "rel-top-right-corner-16x.zip",
+      "desc": "Pacote 16x de Rh56 feito para NosDaemon pelos 30k: blocos e itens repaginados, céu e GUI personalizados, fonte própria e 22 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "30k",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-top-right-corner-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-top-right-corner-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-eclipse-16x",
+      "nome": "Eclipse 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "_whosnoahx",
+      "arquivo": "rel-eclipse-16x.zip",
+      "desc": "Eclipse 16x, de _whosnoahx: mais de 900 texturas CTM, 1.595 modelos, céu e GUI personalizados, fonte e sons próprios, 17 texturas animadas e 142 texturas de entidades. É um pacote diferente do Eclipse PvP (FIRESTAR09_10) que também está no catálogo.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "Modelos 3D",
+        "Tema escuro"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-eclipse-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-eclipse-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-amoral-v2-16x",
+      "nome": "Amoral V2 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Wyvernishpacks",
+      "arquivo": "rel-amoral-v2-16x.zip",
+      "desc": "Amoral V2 16x, de Wyvernishpacks ('the poison returns...'): tema verde e preto, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 11 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "Verde",
+        "Tema escuro"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-amoral-v2-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-amoral-v2-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-rias-gremory-16x",
+      "nome": "Rias Gremory 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Akqme",
+      "arquivo": "rel-rias-gremory-16x.zip",
+      "desc": "Pacote 16x de Akqme inspirado na Rias Gremory (High School DxD): tema vermelho, mais de 900 texturas CTM, 862 blocos e 383 itens repaginados, céu e GUI personalizados, fonte própria e 54 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Anime",
+        "CTM",
+        "Céu personalizado",
+        "Vermelho"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-rias-gremory-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-rias-gremory-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-venom-16x-revamp-sem-soundpack",
+      "nome": "Venom 16x Revamp (sem soundpack)",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Jaxxthatsall & Rh56",
+      "arquivo": "rel-venom-16x-revamp-sem-soundpack.zip",
+      "desc": "Revamp do Venom/Grape 16x (baseado no Bombies 80k de Tory) por Jaxxthatsall e Rh56, a partir do 1k do Viprah: mais de 1.100 texturas CTM, céu e GUI personalizados, fonte própria e 10 texturas animadas. Esta versão vem sem o pacote de sons.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "Tema roxo",
+        "Revamp do Bombies 80k"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-venom-16x-revamp-sem-soundpack.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-venom-16x-revamp-sem-soundpack.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-naruto-256x",
+      "nome": "Naruto 256x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "256x",
+      "autor": "Tory",
+      "arquivo": "rel-naruto-256x.zip",
+      "desc": "Pacote Naruto do Tory: blocos em 16x para manter o FPS e itens detalhados em 64x–256x (espadas, armaduras, pérolas e maçãs), mais de 900 texturas CTM, céu e GUI personalizados, fonte própria e 22 texturas animadas.",
+      "tags": [
+        "256x",
+        "16x",
+        "PvP",
+        "Naruto",
+        "Anime",
+        "CTM",
+        "Itens em alta resolução"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais. O autor identifica o pacote como 256x: os blocos são 16x e os itens/GUI vêm em resoluções maiores (64x a 256x).",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-naruto-256x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-naruto-256x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-immortal-16x",
+      "nome": "IMMORTAL 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Mxrg",
+      "arquivo": "rel-immortal-16x.zip",
+      "desc": "IMMORTAL 16x, revamp do Bombies 180k de Tory feito por Mxrg: tema escuro com detalhes em roxo, blocos e itens repaginados, céu e GUI personalizados, fonte e sons próprios e 18 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "Tema roxo",
+        "Revamp do Bombies 180k",
+        "Sons personalizados"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-immortal-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-immortal-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-spectre-16x",
+      "nome": "Spectre 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "zuxt",
+      "arquivo": "rel-spectre-16x.zip",
+      "desc": "Spectre, o pacote de 25k do NosDaemon feito por zuxt: 16x em tons de azul e ciano, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 14 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "25k",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-spectre-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-spectre-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-venom-16x-revamp",
+      "nome": "VENOM 16x Revamp",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Flakeout",
+      "arquivo": "rel-venom-16x-revamp.zip",
+      "desc": "VENOM 16x Revamp, editado por Flakeout a partir do Venom/Grape (revamp do Bombies 80k de Tory): blocos e itens repaginados, céu e GUI personalizados, fonte própria, 6 modelos e 13 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "Tema roxo",
+        "Revamp do Bombies 80k",
+        "Modelos 3D"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-venom-16x-revamp.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-venom-16x-revamp.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-xenovia-quarta-16x",
+      "nome": "Xenovia Quarta 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Akqme",
+      "arquivo": "rel-xenovia-quarta-16x.zip",
+      "desc": "Pacote 16x de Akqme inspirado na Xenovia Quarta (High School DxD): tema azul, quase 2.000 texturas CTM, 392 blocos e 117 itens repaginados, céu e GUI personalizados, fonte própria e 22 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Anime",
+        "CTM",
+        "Céu personalizado",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-xenovia-quarta-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-xenovia-quarta-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-wigchig-16x",
+      "nome": "WigChig 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Rh56",
+      "arquivo": "rel-wigchig-16x.zip",
+      "desc": "WigChig's 10k Pack, feito por Rh56: pacote 16x com blocos e itens repaginados, CTM, céu e GUI personalizados, 5 modelos e 10 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "10k",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-wigchig-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-wigchig-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-backzy-blue-16x",
+      "nome": "Backzy Blue 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Tory",
+      "arquivo": "rel-backzy-blue-16x.zip",
+      "desc": "Pacote 16x azul de Tory: blocos e itens repaginados, cama e escada em modelo 3D, céu personalizado, GUI própria e 22 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Modelos 3D",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-backzy-blue-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-backzy-blue-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-bubblerose-default-16x",
+      "nome": "BubbleRose Default 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "tenoch_alan e yuruze",
+      "arquivo": "rel-bubblerose-default-16x.zip",
+      "desc": "Pacote 16x de tenoch_alan e yuruze: visual claro em azul e branco, mais de 1.600 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 22 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Azul"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-bubblerose-default-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-bubblerose-default-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-incline-16x",
+      "nome": "Incline 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Pengu, Jaxx e Rh56",
+      "arquivo": "rel-incline-16x.zip",
+      "desc": "Pacote 16x de Pengu, Jaxx e Rh56: quase 1.000 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 12 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-incline-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-incline-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-musa-16x",
+      "nome": "Musa 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Magma e Rh56",
+      "arquivo": "rel-musa-16x.zip",
+      "desc": "Pacote 16x de Magma e Rh56: blocos e itens repaginados, céu e GUI personalizados, fonte própria e 10 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-musa-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-musa-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-impact-16x",
+      "nome": "Impact 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "barbei",
+      "arquivo": "rel-impact-16x.zip",
+      "desc": "Pacote 16x de barbei: mais de 3.300 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 23 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-impact-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-impact-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-mori-16x",
+      "nome": "MORI 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "xswetz",
+      "arquivo": "rel-mori-16x.zip",
+      "desc": "Pacote 16x de xswetz: blocos e itens repaginados, 35 arquivos de céu personalizado, GUI e fonte próprias, 68 sons e 28 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Sons personalizados"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-mori-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-mori-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-natura-x-16x",
+      "nome": "Natura X 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "zBuilderch",
+      "arquivo": "rel-natura-x-16x.zip",
+      "desc": "Pacote 16x de zBuilderch: mais de 2.500 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria, 108 sons, 40 modelos e 34 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "Sons personalizados",
+        "Modelos 3D"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-natura-x-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-natura-x-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-darkness-16x",
+      "nome": "Darkness 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Soundyzx",
+      "arquivo": "rel-darkness-16x.zip",
+      "desc": "Pacote 16x sombrio de Soundyzx: mais de 800 texturas CTM, 214 modelos, blocos e itens repaginados, céu e GUI personalizados, fonte e 82 sons próprios e 26 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Tema escuro",
+        "CTM",
+        "Céu personalizado",
+        "Modelos 3D"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-darkness-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-darkness-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-kotoamatsukami-16x",
+      "nome": "Kotoamatsukami 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Rispekt",
+      "arquivo": "rel-kotoamatsukami-16x.zip",
+      "desc": "Pacote 16x de Rispekt com tema Kotoamatsukami (Naruto): mais de 1.500 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 18 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Naruto",
+        "Anime",
+        "CTM",
+        "Céu personalizado",
+        "Vermelho"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-kotoamatsukami-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-kotoamatsukami-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-segmental-fracture-16x",
+      "nome": "Segmental Fracture 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "gamerknight_999",
+      "arquivo": "rel-segmental-fracture-16x.zip",
+      "desc": "Segmental Fracture, o AJB's 10k pack feito por gamerknight_999: pacote 16x com blocos e itens repaginados, GUI própria com 41 texturas, fonte e 9 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "10k",
+        "GUI personalizada",
+        "Roxo"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-segmental-fracture-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-segmental-fracture-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-im-dating-your-mother-16x",
+      "nome": "Im Dating Your Mother 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Pengu e Mario",
+      "arquivo": "rel-im-dating-your-mother-16x.zip",
+      "desc": "Pacote 16x de Pengu e Mario para os 100k do Technolot: blocos e itens repaginados (com algumas texturas em 20x), GUI ampliada com 74 texturas, céu próprio e 5 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "100k",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-im-dating-your-mother-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-im-dating-your-mother-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-marboro-16x",
+      "nome": "Marboro 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "itz_Badcombo",
+      "arquivo": "rel-marboro-16x.zip",
+      "desc": "Pacote 16x de itz_Badcombo com tema Marboro: blocos e itens repaginados, céu e GUI personalizados, fonte própria, 13 sons e 17 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Sons personalizados"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-marboro-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-marboro-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-diablo-16x",
+      "nome": "Diablo 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "coronic",
+      "arquivo": "rel-diablo-16x.zip",
+      "desc": "Pacote 16x de coronic com tema vermelho e laranja: mais de 1.700 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 11 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "Vermelho",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-diablo-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-diablo-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-notyaxo-100subs-16x",
+      "nome": "Notyaxo 100subs 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Crit2X",
+      "arquivo": "rel-notyaxo-100subs-16x.zip",
+      "desc": "Pacote 16x de Crit2X para os 100 inscritos do Notyaxo: mais de 900 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte e sons próprios e 18 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "100 subs",
+        "CTM",
+        "Céu personalizado",
+        "Sons personalizados"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-notyaxo-100subs-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-notyaxo-100subs-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-jaties-16x",
+      "nome": "Jaties 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "qanh",
+      "arquivo": "rel-jaties-16x.zip",
+      "desc": "Pacote 16x de qanh para o JaluMC: blocos e itens repaginados, céu e GUI personalizados, fonte própria e 11 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Roxo"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-jaties-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-jaties-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-kburisu-16x",
+      "nome": "Kburisu 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Flyne",
+      "arquivo": "rel-kburisu-16x.zip",
+      "desc": "Pacote 16x de Flyne (xflyne): mais de 800 texturas CTM, 218 modelos 3D, blocos e itens repaginados, GUI e fonte próprias e 16 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Modelos 3D",
+        "GUI personalizada",
+        "Roxo"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-kburisu-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-kburisu-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-8k-mohammad1665",
+      "nome": "8k Mohammad1665",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Mohammad1665",
+      "arquivo": "rel-8k-mohammad1665.zip",
+      "desc": "Pacote 16x de Mohammad1665 para os 8k: mais de 1.300 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 13 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "8k",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-8k-mohammad1665.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-8k-mohammad1665.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-fusion-16x",
+      "nome": "Fusion 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Bananess, Luminight e Tyler",
+      "arquivo": "rel-fusion-16x.zip",
+      "desc": "Pacote 16x de Bananess, Luminight e Tyler feito para Technolot: mais de 800 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria e 12 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-fusion-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-fusion-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-june-16x-dark",
+      "nome": "June 16x Dark",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "paaralysed",
+      "arquivo": "rel-june-16x-dark.zip",
+      "desc": "Versão escura do June 16x, por paaralysed: mais de 1.700 texturas CTM, blocos e itens repaginados, 18 arquivos de céu, GUI personalizada e 13 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Tema escuro",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais. O .zip original vinha com uma pasta raiz e lixo do macOS; o arquivo foi reorganizado com pack.mcmeta na raiz para funcionar no 1.8.9.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-june-16x-dark.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-june-16x-dark.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-june-16x",
+      "nome": "June 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "paaralysed",
+      "arquivo": "rel-june-16x.zip",
+      "desc": "Pacote 16x de paaralysed: mais de 1.700 texturas CTM, blocos e itens repaginados, 18 arquivos de céu, GUI personalizada e 13 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais. O .zip original vinha com uma pasta raiz e lixo do macOS; o arquivo foi reorganizado com pack.mcmeta na raiz para funcionar no 1.8.9.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-june-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-june-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-zephyr-16x",
+      "nome": "Zephyr 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "xSadfoxs",
+      "arquivo": "rel-zephyr-16x.zip",
+      "desc": "Pacote 16x de xSadfoxs: mais de 800 texturas CTM, 329 itens repaginados, 35 arquivos de céu, GUI personalizada e 25 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-zephyr-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-zephyr-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-retro-16x",
+      "nome": "Retro 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Charx",
+      "arquivo": "rel-retro-16x.zip",
+      "desc": "Pacote 16x retrô de Charx (@Charxiscito): blocos e itens repaginados, céu e GUI personalizados, fonte própria, 218 modelos e 16 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Retrô",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Modelos 3D"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-retro-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-retro-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-wedles-16x",
+      "nome": "WedLes 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "",
+      "arquivo": "rel-wedles-16x.zip",
+      "desc": "Pacote 16x WedLes (WediaMC) com visual ciano e roxo: mais de 900 texturas CTM, blocos e itens repaginados, céu e GUI personalizados, fonte própria, 3 sons e 29 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "Ciano",
+        "Roxo"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-wedles-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-wedles-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-dragonfruit-tyler-16x",
+      "nome": "Dragonfruit 16x (Tyler)",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Tyler",
+      "arquivo": "rel-dragonfruit-tyler-16x.zip",
+      "desc": "Dragonfruit 16x de Tyler: tema rosa e frutado, mais de 900 texturas CTM, 34 arquivos de céu, blocos e itens repaginados, GUI e fonte próprias, 218 modelos e 16 texturas animadas. É um pacote diferente do Dragonfruit 16x do Nayxo, que também está no catálogo.",
+      "tags": [
+        "16x",
+        "PvP",
+        "CTM",
+        "Céu personalizado",
+        "Rosa",
+        "GUI personalizada"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais. O .zip original vinha com uma pasta raiz e lixo do macOS; o arquivo foi reorganizado com pack.mcmeta na raiz para funcionar no 1.8.9.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-dragonfruit-tyler-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-dragonfruit-tyler-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-guava-16x",
+      "nome": "Guava 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Joely123_",
+      "arquivo": "rel-guava-16x.zip",
+      "desc": "Pacote 16x portado por Joely123_: blocos e itens repaginados, 481 modelos, GUI personalizada, 5 sons próprios e 5 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Modelos 3D"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-guava-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-guava-16x.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-lkoi-16x-revamp",
+      "nome": "lkoi 16x Revamp",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "kaof",
+      "arquivo": "rel-lkoi-16x-revamp.zip",
+      "desc": "Pacote 16x de kaof (lkoi 16x Revamp): blocos e itens repaginados, céu e GUI personalizados, fonte própria e 14 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Rosa"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-lkoi-16x-revamp.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-lkoi-16x-revamp.png",
+      "downloads": 0
+    },
+    {
+      "id": "rel-smp-16x",
+      "nome": "SMP 16x",
+      "cat": "texturas",
+      "fonte": "release",
+      "fonteNome": "GitHub Releases",
+      "res": "16x",
+      "autor": "Artin",
+      "arquivo": "rel-smp-16x.zip",
+      "desc": "Pacote 16x de Artin (smp 16x): blocos e itens repaginados, 14 arquivos de céu, GUI personalizada, fonte própria, 26 sons, 6 modelos e 12 texturas animadas.",
+      "tags": [
+        "16x",
+        "PvP",
+        "SMP",
+        "Céu personalizado",
+        "GUI personalizada",
+        "Sons personalizados"
+      ],
+      "tipo": "textura",
+      "nota": "Arquivo .zip hospedado no GitHub Releases do site (pacote enviado pelo mantenedor do catálogo); os créditos são dos autores originais. O arquivo original era um .rar; foi convertido para .zip sem alterar o conteúdo.",
+      "papel": "principal",
+      "compat": "1.8.9",
+      "deps": [],
+      "downloadUrl": "https://github.com/mimasmimas/mimasmimas.github.io/releases/download/texturas-1.8.9-v1/rel-smp-16x.zip",
+      "url": "https://github.com/mimasmimas/mimasmimas.github.io/releases/tag/texturas-1.8.9-v1",
+      "icon": "img/texturas/rel-smp-16x.png",
+      "downloads": 0
     }
   ]
 };
