@@ -20,7 +20,22 @@
   const $ = (sel, raiz = document) => raiz.querySelector(sel);
   const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
 
-  const estado = { busca: '', cat: 'todos', ordem: 'destaque', soDireto: false };
+  const estado = { busca: '', cat: 'todos', ordem: 'destaque', soDireto: false, res: 'todas', fonte: 'todas', soLista: false };
+  const favoritos = new Set();
+
+  const CHAVE_LISTA = 'nova189.minhaLista.v1';
+  const ARQUIVO_LISTA_JSON = 'minha-lista-nova-1.8.9.json';
+  const ARQUIVO_LISTA_PS1 = 'instalar-minha-lista-nova-1.8.9.ps1';
+  const RESOLUCOES = ['8x', '16x', '32x', '256x', 'Céu'];
+  const GRUPOS_FONTE = [
+    { valor: 'modrinth', rotulo: 'Modrinth', fontes: ['modrinth'] },
+    { valor: 'curseforge', rotulo: 'CurseForge', fontes: ['curseforge', 'cf-pagina'] },
+    { valor: 'github', rotulo: 'GitHub', fontes: ['github'] },
+    { valor: 'pvprp', rotulo: 'PVPRP', fontes: ['pvprp'] },
+    { valor: 'packsmc', rotulo: 'PacksMC', fontes: ['packsmc'] },
+    { valor: 'release', rotulo: 'GitHub Releases', fontes: ['release'] },
+    { valor: 'oficial', rotulo: 'Site oficial / páginas', fontes: ['oficial', 'busca'] },
+  ];
 
   const grade = $('#gradeMods');
   const vazio = $('#vazioMods');
@@ -30,9 +45,32 @@
   const pillsWrap = $('#pillsCategoria');
   const checkDireto = $('#soDireto');
   const selectOrdem = $('#ordenar');
+  const selectRes = $('#filtroRes');
+  const selectFonte = $('#filtroFonte');
+  const btnSoLista = $('#soMinhaLista');
   const btnLimpar = $('#limparFiltros');
   const modal = $('#modalTodos');
+  const modalLista = $('#modalLista');
+  const listaResumo = $('#listaResumo');
+  const listaVazio = $('#listaVazio');
+  const listaItens = $('#listaItens');
+  const listaComando = $('#listaComando');
+  const btnInstalarLista = $('#btnInstalarLista');
+  const btnExportarLista = $('#btnExportarLista');
+  const btnImportarLista = $('#btnImportarLista');
+  const inputImportarLista = $('#inputImportarLista');
+  const btnVerSoLista = $('#btnVerSoLista');
+  const btnLimparLista = $('#btnLimparLista');
+  const lightbox = $('#lightbox');
+  const lightboxImg = $('#lightboxImg');
+  const lightboxTitulo = $('#lightboxTitulo');
+  const lightboxCat = $('#lightboxCat');
+  const lightboxBadges = $('#lightboxBadges');
+  const lightboxDesc = $('#lightboxDesc');
+  const lightboxMeta = $('#lightboxMeta');
+  const lightboxAcoes = $('#lightboxAcoes');
   const toasts = $('#toasts');
+  let itemLightboxAtual = null;
 
   // ------------------------------------------------------------------ utils
   const esc = (s) => String(s == null ? '' : s)
@@ -46,6 +84,334 @@
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
     return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || '');
   };
+
+  // ------------------------------------------------------------------ Minha lista (favoritos)
+  function idsFavoritos() {
+    return MODS.filter((m) => favoritos.has(m.id)).map((m) => m.id);
+  }
+
+  function salvarFavoritos() {
+    try {
+      localStorage.setItem(CHAVE_LISTA, JSON.stringify({ versao: 1, itens: idsFavoritos() }));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function carregarFavoritos() {
+    favoritos.clear();
+    let bruto = null;
+    try { bruto = localStorage.getItem(CHAVE_LISTA); } catch (_) { return; }
+    if (!bruto) return;
+    try {
+      const dados = JSON.parse(bruto);
+      const itens = Array.isArray(dados) ? dados : (dados && Array.isArray(dados.itens) ? dados.itens : []);
+      itens.forEach((id) => { if (typeof id === 'string' && modPorId[id]) favoritos.add(id); });
+    } catch (_) { /* lista corrompida: ignora */ }
+  }
+
+  function atualizarContadoresLista() {
+    const n = favoritos.size;
+    $$('.js-qtd-lista').forEach((el) => { el.textContent = String(n); });
+  }
+
+  function renderListaModal() {
+    const ids = idsFavoritos();
+    const itens = ids.map((id) => modPorId[id]).filter(Boolean);
+    const diretos = itens.filter(temDownloadDireto).length;
+    const manuais = itens.length - diretos;
+
+    if (listaResumo) {
+      listaResumo.innerHTML = itens.length
+        ? `Você marcou <b>${itens.length}</b> ${itens.length === 1 ? 'item' : 'itens'}: <b>${diretos}</b> com download direto e <b>${manuais}</b> ${manuais === 1 ? 'manual' : 'manuais'} (abrem página).`
+        : 'Nenhum item marcado ainda.';
+    }
+    if (listaVazio) listaVazio.hidden = itens.length > 0;
+    if (listaComando) listaComando.hidden = diretos === 0;
+
+    if (listaItens) {
+      listaItens.innerHTML = itens.map((m) => {
+        const cat = catPorId[m.cat] || { nome: m.cat || 'Mod', cor: '#b6f34a' };
+        const cor = cat.cor || '#b6f34a';
+        const letra = esc((m.nome || '?').trim().charAt(0).toUpperCase());
+        const icone = m.icon
+          ? `<img src="${esc(m.icon)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+          : letra;
+        const detalhes = [
+          cat.nome || '',
+          ehTextura(m) && m.res ? m.res : '',
+          m.fonteNome || 'Oficial',
+          temDownloadDireto(m) ? 'download direto' : 'abre página',
+        ].filter(Boolean).join(' · ');
+        return `
+          <li class="lista-item" data-id="${esc(m.id)}">
+            <span class="lista-icone" style="--cor:${esc(cor)}" aria-hidden="true">${icone}</span>
+            <span class="lista-info">
+              <b>${esc(m.nome)}</b>
+              <small>${esc(detalhes)}</small>
+            </span>
+            <button class="lista-remover" type="button" data-remover-lista="${esc(m.id)}" title="Remover ${esc(m.nome)} da lista" aria-label="Remover ${esc(m.nome)} da lista">
+              <svg class="ic"><use href="#i-x"/></svg>
+            </button>
+          </li>`;
+      }).join('');
+    }
+
+    const vazia = itens.length === 0;
+    if (btnInstalarLista) btnInstalarLista.disabled = vazia;
+    if (btnExportarLista) btnExportarLista.disabled = vazia;
+    if (btnVerSoLista) btnVerSoLista.disabled = vazia;
+    if (btnLimparLista) btnLimparLista.disabled = vazia;
+  }
+
+  function sincronizarFavoritosUI() {
+    atualizarContadoresLista();
+    $$('[data-favoritar]').forEach((b) => {
+      const id = b.dataset.favoritar || '';
+      const ativo = favoritos.has(id);
+      const mod = modPorId[id];
+      b.setAttribute('aria-pressed', String(ativo));
+      if (b.classList.contains('favorito-btn')) {
+        const nome = mod ? mod.nome : id;
+        const rotulo = ativo ? `Remover ${nome} da Minha lista` : `Adicionar ${nome} à Minha lista`;
+        b.title = rotulo;
+        b.setAttribute('aria-label', rotulo);
+      } else if (b.classList.contains('btn-fav-lightbox')) {
+        const txt = b.querySelector('[data-texto-favorito]');
+        if (txt) txt.textContent = ativo ? 'Na minha lista' : 'Minha lista';
+        const rotulo = ativo ? 'Remover da Minha lista' : 'Adicionar à Minha lista';
+        b.title = rotulo;
+        b.setAttribute('aria-label', rotulo);
+      }
+    });
+    if (btnSoLista) btnSoLista.setAttribute('aria-pressed', String(estado.soLista));
+    if (modalLista && modalLista.open) renderListaModal();
+  }
+
+  function alternarFavorito(id) {
+    const mod = modPorId[id];
+    if (!mod) return;
+    const removendo = favoritos.has(id);
+    if (removendo) favoritos.delete(id); else favoritos.add(id);
+    salvarFavoritos();
+    sincronizarFavoritosUI();
+    if (estado.soLista) renderGrade();
+    toast(removendo ? `Removido da Minha lista: ${mod.nome}` : `Adicionado à Minha lista: ${mod.nome}`);
+  }
+
+  function limparMinhaLista() {
+    if (!favoritos.size) return;
+    favoritos.clear();
+    salvarFavoritos();
+    sincronizarFavoritosUI();
+    if (estado.soLista) renderGrade();
+    toast('Minha lista foi limpa.');
+  }
+
+  function exportarLista() {
+    const ids = idsFavoritos();
+    if (!ids.length) {
+      toast('Sua lista está vazia. Marque itens no coração dos cards primeiro.', 'erro');
+      return;
+    }
+    const conteudo = JSON.stringify({ versao: 1, itens: ids }, null, 2) + '\n';
+    const blob = new Blob([conteudo], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    dispararDownload(url, ARQUIVO_LISTA_JSON);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    toast(`Minha lista exportada: ${ids.length} ${ids.length === 1 ? 'item' : 'itens'} em ${ARQUIVO_LISTA_JSON}.`);
+  }
+
+  async function importarLista(arquivo) {
+    if (!arquivo) return;
+    try {
+      const bruto = typeof arquivo.text === 'function'
+        ? await arquivo.text()
+        : await new Promise((resolve, reject) => {
+          const leitor = new FileReader();
+          leitor.onload = () => resolve(String(leitor.result || ''));
+          leitor.onerror = () => reject(leitor.error || new Error('falha ao ler arquivo'));
+          leitor.readAsText(arquivo);
+        });
+      const dados = JSON.parse(bruto);
+      const itens = Array.isArray(dados) ? dados : (dados && Array.isArray(dados.itens) ? dados.itens : null);
+      if (!itens) throw new Error('formato inválido');
+      let adicionados = 0;
+      let ignorados = 0;
+      itens.forEach((id) => {
+        if (typeof id !== 'string' || !modPorId[id]) { ignorados++; return; }
+        if (favoritos.has(id)) { ignorados++; return; }
+        favoritos.add(id);
+        adicionados++;
+      });
+      salvarFavoritos();
+      sincronizarFavoritosUI();
+      if (estado.soLista) renderGrade();
+      toast(
+        adicionados
+          ? `Lista importada: ${adicionados} ${adicionados === 1 ? 'item adicionado' : 'itens adicionados'}, ${ignorados} ${ignorados === 1 ? 'ignorado' : 'ignorados'}.`
+          : `Nenhum item novo importado (${ignorados} ${ignorados === 1 ? 'ignorado' : 'ignorados'}).`,
+        adicionados ? 'ok' : 'erro',
+      );
+    } catch (erro) {
+      console.warn('Importação da Minha lista falhou:', erro);
+      toast('Não foi possível importar. Use um arquivo .json exportado pelo site.', 'erro');
+    } finally {
+      if (inputImportarLista) inputImportarLista.value = '';
+    }
+  }
+
+  function abrirLista() {
+    if (!modalLista) return;
+    renderListaModal();
+    if (typeof modalLista.showModal === 'function') {
+      if (!modalLista.open) modalLista.showModal();
+    } else {
+      modalLista.setAttribute('open', '');
+    }
+    const caixa = modalLista.querySelector('.modal-caixa');
+    if (caixa) caixa.scrollTop = 0;
+  }
+
+  function fecharLista() {
+    if (!modalLista) return;
+    if (typeof modalLista.close === 'function' && modalLista.open) modalLista.close();
+    else modalLista.removeAttribute('open');
+  }
+
+  function baixarInstaladorLista() {
+    const ids = idsFavoritos();
+    if (!ids.length) {
+      toast('Sua lista está vazia. Marque itens no coração dos cards primeiro.', 'erro');
+      return;
+    }
+    const texto = gerarPs1DaLista(ids);
+    const selecionados = ids.map((id) => modPorId[id]).filter(Boolean);
+    const diretos = selecionados.filter(temDownloadDireto).length;
+    const manuais = selecionados.length - diretos;
+    const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    dispararDownload(url, ARQUIVO_LISTA_PS1);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    toast(`Instalador personalizado gerado: ${diretos} ${diretos === 1 ? 'download direto' : 'downloads diretos'} e ${manuais} ${manuais === 1 ? 'manual' : 'manuais'}.`);
+  }
+
+  // ------------------------------------------------------------------ lightbox do ícone / galeria
+  function urlDoItem(id) {
+    const u = new URL(window.location.href);
+    u.searchParams.set('item', id);
+    u.hash = '';
+    return u.toString();
+  }
+
+  function atualizarUrlDoItem(id) {
+    try { history.replaceState({ item: id }, '', urlDoItem(id)); } catch (_) { /* ambientes sem history */ }
+  }
+
+  function removerItemDaUrl() {
+    try {
+      const u = new URL(window.location.href);
+      if (!u.searchParams.has('item')) return;
+      u.searchParams.delete('item');
+      history.replaceState(null, '', u.toString());
+    } catch (_) { /* ambientes sem history */ }
+  }
+
+  function metaDoItem(mod) {
+    const linhas = [];
+    const cat = catPorId[mod.cat];
+    if (cat) linhas.push(['Categoria', cat.nome]);
+    linhas.push(['Fonte', mod.fonteNome || 'Oficial']);
+    if (ehTextura(mod) && mod.res) linhas.push(['Resolução', mod.res]);
+    if (mod.arquivo) linhas.push(['Arquivo', mod.arquivo]);
+    if (mod.autor) linhas.push(['Autor', mod.autor]);
+    if (mod.versao) linhas.push(['Versão', mod.versao]);
+    linhas.push(['Compatível', mod.compat === '1.8.x' ? '1.8.x (compatível)' : '1.8.9']);
+    return linhas.map(([rotulo, valor]) => `<div class="lightbox-meta-linha"><span>${esc(rotulo)}</span><b>${esc(valor)}</b></div>`).join('');
+  }
+
+  function acoesDoLightbox(mod) {
+    const direto = temDownloadDireto(mod);
+    const fav = favoritos.has(mod.id);
+    const acoes = [];
+    if (direto) {
+      acoes.push(`<button class="btn btn-primario" type="button" data-baixar="${esc(mod.id)}" title="Baixar ${esc(mod.arquivo || mod.nome)}"><svg class="ic"><use href="#i-download"/></svg> Baixar</button>`);
+      if (mod.url) {
+        acoes.push(`<a class="btn btn-secundario" href="${esc(mod.url)}" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-external"/></svg> Abrir página</a>`);
+      }
+    } else {
+      acoes.push(`<a class="btn btn-primario" href="${esc(mod.url)}" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-external"/></svg> Abrir página</a>`);
+    }
+    const rotuloFav = fav ? 'Remover da Minha lista' : 'Adicionar à Minha lista';
+    acoes.push(`<button class="btn btn-secundario btn-fav-lightbox" type="button" data-favoritar="${esc(mod.id)}" aria-pressed="${fav}" title="${rotuloFav}" aria-label="${rotuloFav}"><svg class="ic"><use href="#i-heart"/></svg> <span data-texto-favorito>${fav ? 'Na minha lista' : 'Minha lista'}</span></button>`);
+    acoes.push(`<button class="btn btn-secundario" type="button" data-copiar-link="${esc(mod.id)}"><svg class="ic"><use href="#i-copy"/></svg> Copiar link</button>`);
+    return acoes.join('');
+  }
+
+  function abrirLightbox(id, opcoes = {}) {
+    const mod = modPorId[id];
+    if (!mod || !mod.icon || !lightbox) return false;
+    itemLightboxAtual = id;
+    const cat = catPorId[mod.cat] || { nome: mod.cat || 'Mod' };
+    if (lightboxImg) {
+      lightboxImg.src = mod.icon;
+      lightboxImg.alt = `Ícone de ${mod.nome}`;
+    }
+    if (lightboxTitulo) lightboxTitulo.textContent = mod.nome;
+    if (lightboxCat) lightboxCat.textContent = cat.nome || 'Item do catálogo';
+    if (lightboxBadges) lightboxBadges.innerHTML = badgesDoItem(mod);
+    if (lightboxDesc) lightboxDesc.textContent = mod.desc || '';
+    if (lightboxMeta) lightboxMeta.innerHTML = metaDoItem(mod);
+    if (lightboxAcoes) lightboxAcoes.innerHTML = acoesDoLightbox(mod);
+    if (typeof lightbox.showModal === 'function') {
+      if (!lightbox.open) lightbox.showModal();
+    } else {
+      lightbox.setAttribute('open', '');
+    }
+    const caixa = lightbox.querySelector('.lightbox-caixa');
+    if (caixa) caixa.scrollTop = 0;
+    if (opcoes.atualizarUrl !== false) atualizarUrlDoItem(id);
+    return true;
+  }
+
+  function limparEstadoLightbox() {
+    itemLightboxAtual = null;
+    if (lightboxImg) {
+      lightboxImg.removeAttribute('src');
+      lightboxImg.alt = '';
+    }
+    if (lightboxTitulo) lightboxTitulo.textContent = '';
+    if (lightboxCat) lightboxCat.textContent = '';
+    if (lightboxBadges) lightboxBadges.innerHTML = '';
+    if (lightboxDesc) lightboxDesc.textContent = '';
+    if (lightboxMeta) lightboxMeta.innerHTML = '';
+    if (lightboxAcoes) lightboxAcoes.innerHTML = '';
+  }
+
+  function fecharLightbox() {
+    if (!lightbox) return;
+    const estavaAberto = Boolean(lightbox.open || lightbox.hasAttribute('open'));
+    if (typeof lightbox.close === 'function' && lightbox.open) lightbox.close();
+    else lightbox.removeAttribute('open');
+    limparEstadoLightbox();
+    if (estavaAberto) removerItemDaUrl();
+  }
+
+  async function copiarLinkItem(id) {
+    const mod = modPorId[id];
+    if (!mod) return;
+    const link = urlDoItem(id);
+    const ok = await copiarTexto(link);
+    toast(ok ? `Link de ${mod.nome} copiado!` : 'Não deu para copiar o link. Copie pela barra de endereços.', ok ? 'ok' : 'erro');
+  }
+
+  function verificarItemNaUrl() {
+    let id = '';
+    try { id = new URL(window.location.href).searchParams.get('item') || ''; } catch (_) { return false; }
+    if (!id) return false;
+    return abrirLightbox(id, { atualizarUrl: false });
+  }
 
   const temDownloadDireto = (m) => Boolean(m && (m.downloadUrl || m.fonte === 'modrinth'));
 
@@ -167,12 +533,36 @@
       </button>`).join('');
   }
 
+  // ------------------------------------------------------------------ filtros avançados (resolução / fonte)
+  function renderFiltrosAvancados() {
+    if (selectRes) {
+      const opcoes = [['todas', `Todas (${MODS.length})`]].concat(
+        RESOLUCOES.map((r) => [r, `${r} (${MODS.filter((m) => m.res === r).length})`]),
+      );
+      selectRes.innerHTML = opcoes.map(([valor, rotulo]) => `<option value="${esc(valor)}">${esc(rotulo)}</option>`).join('');
+      selectRes.value = estado.res;
+    }
+    if (selectFonte) {
+      const opcoes = [['todas', `Todas as fontes (${MODS.length})`]].concat(
+        GRUPOS_FONTE.map((g) => [g.valor, `${g.rotulo} (${MODS.filter((m) => g.fontes.includes(m.fonte)).length})`]),
+      );
+      selectFonte.innerHTML = opcoes.map(([valor, rotulo]) => `<option value="${esc(valor)}">${esc(rotulo)}</option>`).join('');
+      selectFonte.value = estado.fonte;
+    }
+  }
+
   // ------------------------------------------------------------------ filtro / ordenação
   function filtrar() {
     const termos = normalizar(estado.busca).split(/\s+/).filter(Boolean);
     let lista = MODS.filter((m) => {
       if (estado.cat !== 'todos' && m.cat !== estado.cat) return false;
       if (estado.soDireto && !temDownloadDireto(m)) return false;
+      if (estado.res !== 'todas' && m.res !== estado.res) return false;
+      if (estado.fonte !== 'todas') {
+        const grupo = GRUPOS_FONTE.find((g) => g.valor === estado.fonte);
+        if (grupo && !grupo.fontes.includes(m.fonte)) return false;
+      }
+      if (estado.soLista && !favoritos.has(m.id)) return false;
       if (!termos.length) return true;
       const alvo = normalizar([
         m.nome, m.desc, (m.tags || []).join(' '), m.fonteNome, m.id, m.nota, m.compat, m.autor,
@@ -192,11 +582,9 @@
   }
 
   // ------------------------------------------------------------------ card
-  function cartao(mod, indice) {
-    const cat = catPorId[mod.cat] || { nome: mod.cat || 'Mod', cor: '#b6f34a' };
-    const cor = cat.cor || '#b6f34a';
+  function badgesDoItem(mod) {
+    const cat = catPorId[mod.cat] || { nome: mod.cat || 'Mod' };
     const direto = temDownloadDireto(mod);
-    const letra = esc((mod.nome || '?').trim().charAt(0).toUpperCase());
     const badges = [`<span class="badge badge-cat">${esc(cat.nome)}</span>`];
     if (mod.papel === 'alternativa') badges.push('<span class="badge badge-alt">Alternativa</span>');
     if (mod.papel === 'dependencia') badges.push('<span class="badge badge-dep">Dependência</span>');
@@ -204,6 +592,16 @@
     badges.push(direto
       ? '<span class="badge badge-direto">Download direto</span>'
       : '<span class="badge badge-pagina">Abre página para baixar</span>');
+    return badges.join('');
+  }
+
+  function cartao(mod, indice) {
+    const cat = catPorId[mod.cat] || { nome: mod.cat || 'Mod', cor: '#b6f34a' };
+    const cor = cat.cor || '#b6f34a';
+    const direto = temDownloadDireto(mod);
+    const favorito = favoritos.has(mod.id);
+    const letra = esc((mod.nome || '?').trim().charAt(0).toUpperCase());
+    const badges = badgesDoItem(mod);
 
     const tagsLista = (mod.tags || []).slice();
     if (mod.autor) tagsLista.unshift(`por ${mod.autor}`);
@@ -243,17 +641,24 @@
     const icone = mod.icon
       ? `<img src="${esc(mod.icon)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-letra="${letra}">`
       : letra;
+    const topoIcone = mod.icon
+      ? `<button class="mod-icone mod-icone-zoom" type="button" data-lightbox="${esc(mod.id)}" aria-haspopup="dialog" title="Ampliar ícone de ${esc(mod.nome)}" aria-label="Ampliar ícone de ${esc(mod.nome)}">${icone}<span class="mod-icone-zoom-ic" aria-hidden="true"><svg class="ic"><use href="#i-zoom-in"/></svg></span></button>`
+      : `<div class="mod-icone" aria-hidden="true">${letra}</div>`;
+    const rotuloFav = favorito ? `Remover ${mod.nome} da Minha lista` : `Adicionar ${mod.nome} à Minha lista`;
 
     const tituloArquivo = mod.arquivo ? `Arquivo: ${mod.arquivo}` : (mod.url || '');
 
     return `
       <article class="mod-card" style="--cor:${esc(cor)}" data-id="${esc(mod.id)}" title="${esc(tituloArquivo)}">
         <div class="mod-topo">
-          <div class="mod-icone" aria-hidden="true">${icone}</div>
+          ${topoIcone}
           <div class="mod-titulo">
             <h3 class="mod-nome">${esc(mod.nome)}</h3>
-            <div class="mod-badges">${badges.join('')}</div>
+            <div class="mod-badges">${badges}</div>
           </div>
+          <button class="favorito-btn" type="button" data-favoritar="${esc(mod.id)}" aria-pressed="${favorito}" title="${esc(rotuloFav)}" aria-label="${esc(rotuloFav)}">
+            <svg class="ic"><use href="#i-heart"/></svg>
+          </button>
         </div>
         <p class="mod-desc">${esc(mod.desc)}</p>
         ${tags ? `<div class="mod-tags">${tags}</div>` : ''}
@@ -280,12 +685,15 @@
     if (vazio) vazio.hidden = lista.length !== 0;
 
     if (contagem) {
-      const filtrosAtivos = estado.busca || estado.cat !== 'todos' || estado.soDireto;
+      const filtrosAtivos = estado.busca || estado.cat !== 'todos' || estado.soDireto
+        || estado.res !== 'todas' || estado.fonte !== 'todas' || estado.soLista;
       contagem.innerHTML = `Mostrando <b>${lista.length}</b> de <b>${MODS.length}</b> itens` +
         (filtrosAtivos ? ' com os filtros atuais' : ' — todos os mods e texturas do pacote');
     }
 
-    const temFiltro = Boolean(estado.busca || estado.cat !== 'todos' || estado.soDireto || estado.ordem !== 'destaque');
+    const temFiltro = Boolean(estado.busca || estado.cat !== 'todos' || estado.soDireto
+      || estado.res !== 'todas' || estado.fonte !== 'todas' || estado.soLista
+      || estado.ordem !== 'destaque');
     if (btnLimpar) btnLimpar.hidden = !temFiltro;
     if (limparBusca) limparBusca.hidden = !estado.busca;
 
@@ -294,6 +702,9 @@
     }
     if (checkDireto) checkDireto.checked = estado.soDireto;
     if (selectOrdem) selectOrdem.value = estado.ordem;
+    if (selectRes) selectRes.value = estado.res;
+    if (selectFonte) selectFonte.value = estado.fonte;
+    if (btnSoLista) btnSoLista.setAttribute('aria-pressed', String(estado.soLista));
   }
 
   function sincronizar() {
@@ -303,6 +714,7 @@
 
   function limparTudo() {
     estado.busca = ''; estado.cat = 'todos'; estado.ordem = 'destaque'; estado.soDireto = false;
+    estado.res = 'todas'; estado.fonte = 'todas'; estado.soLista = false;
     sincronizar();
   }
 
@@ -507,6 +919,98 @@
     linhas.push('[void](Read-Host)');
     linhas.push('');
     return { texto: '\uFEFF' + linhas.join('\r\n'), textura: texturaSorteada, mods: modsRecomendados.length };
+  }
+
+  function gerarPs1DaLista(ids) {
+    const pedidos = new Set(Array.isArray(ids) ? ids : []);
+    const selecionados = MODS.filter((m) => pedidos.has(m.id));
+    const diretos = selecionados.filter(temDownloadDireto);
+    const manuais = selecionados.filter((m) => !temDownloadDireto(m));
+    const linhas = [];
+    linhas.push('# ============================================================================');
+    linhas.push(`# ${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador personalizado (Minha lista)`);
+    linhas.push(`# Gerado em ${fmtData(META.geradoEm)} pelo site ${META.nome || 'NOVA'} ${META.versao || '1.8.9'}`);
+    linhas.push(`# ${selecionados.length} itens escolhidos: ${diretos.length} com download direto (vao para .minecraft\\mods ou .minecraft\\resourcepacks conforme o tipo) e ${manuais.length} manuais (links no final)`);
+    linhas.push('# O script baixa somente os itens de download direto marcados e nunca sobrescreve arquivos.');
+    linhas.push('# Como usar: abra o Windows PowerShell e rode o comando abaixo (o arquivo fica em Downloads):');
+    linhas.push(`#   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\\Downloads\\${ARQUIVO_LISTA_PS1}"`);
+    linhas.push('# ============================================================================');
+    linhas.push('');
+    linhas.push("$ErrorActionPreference = 'Continue'");
+    linhas.push("$ProgressPreference = 'SilentlyContinue'");
+    linhas.push('try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}');
+    linhas.push('');
+    linhas.push("$destino = Join-Path $env:APPDATA '.minecraft\\mods'");
+    linhas.push("$destinoRp = Join-Path $env:APPDATA '.minecraft\\resourcepacks'");
+    linhas.push('if (-not (Test-Path -LiteralPath $destino)) { New-Item -ItemType Directory -Path $destino -Force | Out-Null }');
+    linhas.push('if (-not (Test-Path -LiteralPath $destinoRp)) { New-Item -ItemType Directory -Path $destinoRp -Force | Out-Null }');
+    linhas.push('');
+    // WebClient: o Invoke-WebRequest -OutFile do PowerShell 5.1 falha com "[" e "]" no nome do arquivo.
+    linhas.push('function Save-Arquivo([string]$url, [string]$caminho) {');
+    linhas.push('  $wc = New-Object System.Net.WebClient');
+    linhas.push("  $wc.Headers.Add('User-Agent', 'NOVA-189-Installer/1.0')");
+    linhas.push('  try { $wc.DownloadFile($url, $caminho) } finally { $wc.Dispose() }');
+    linhas.push('}');
+    linhas.push('');
+    linhas.push('Write-Host ""');
+    linhas.push(`Write-Host "${META.nome || 'NOVA'} ${META.versao || '1.8.9'} - instalador personalizado (Minha lista)" -ForegroundColor Green`);
+    linhas.push('Write-Host "Mods:     $destino"');
+    linhas.push('Write-Host "Texturas: $destinoRp"');
+    linhas.push(`Write-Host "${selecionados.length} itens na lista: ${diretos.length} com download direto e ${manuais.length} manuais" -ForegroundColor Cyan`);
+    linhas.push('Write-Host ""');
+    linhas.push('');
+    linhas.push('$itens = @(');
+    const itensPs = diretos.map((m) => {
+      const url = m.downloadUrl || '';
+      const textura = ehTextura(m);
+      const arquivo = m.arquivo || (m.slug ? m.slug + (textura ? '.zip' : '.jar') : m.id + (textura ? '.zip' : '.jar'));
+      const pasta = textura ? 'resourcepacks' : 'mods';
+      return `  @{ nome = ${ps(m.nome)}; arquivo = ${ps(arquivo)}; url = ${ps(url)}; pasta = '${pasta}' }`;
+    });
+    linhas.push(itensPs.join(',\r\n'));
+    linhas.push(')');
+    linhas.push('');
+    linhas.push('$ok = 0; $pulados = 0; $falhas = @()');
+    linhas.push('foreach ($item in $itens) {');
+    linhas.push("  $pastaDestino = if ($item.pasta -eq 'resourcepacks') { $destinoRp } else { $destino }");
+    linhas.push('  $caminho = Join-Path $pastaDestino $item.arquivo');
+    linhas.push('  if (Test-Path -LiteralPath $caminho) {');
+    linhas.push('    Write-Host ("[ja existe] " + $item.nome + " -> " + $item.arquivo) -ForegroundColor DarkGray');
+    linhas.push('    $pulados++');
+    linhas.push('    continue');
+    linhas.push('  }');
+    linhas.push('  try {');
+    linhas.push('    Write-Host ("[baixando]  " + $item.nome + " ...") -ForegroundColor Cyan');
+    linhas.push('    Save-Arquivo $item.url $caminho');
+    linhas.push("    if ((Get-Item -LiteralPath $caminho).Length -lt 1000) { throw 'arquivo muito pequeno' }");
+    linhas.push('    $ok++');
+    linhas.push('  } catch {');
+    linhas.push('    if (Test-Path -LiteralPath $caminho) { Remove-Item -LiteralPath $caminho -Force -ErrorAction SilentlyContinue }');
+    linhas.push('    Write-Host ("[falhou]    " + $item.nome + " - " + $_.Exception.Message) -ForegroundColor Red');
+    linhas.push('    $falhas += $item');
+    linhas.push('  }');
+    linhas.push('}');
+    linhas.push('');
+    linhas.push('Write-Host ""');
+    linhas.push('Write-Host ("Concluido: " + $ok + " baixados, " + $pulados + " ja existiam, " + $falhas.Count + " falhas.") -ForegroundColor Green');
+    linhas.push('if ($falhas.Count -gt 0) {');
+    linhas.push('  Write-Host "Rode o script de novo para tentar baixar os que falharam." -ForegroundColor Yellow');
+    linhas.push('  foreach ($f in $falhas) { Write-Host ("  - " + $f.nome + ": " + $f.url) }');
+    linhas.push('}');
+    linhas.push('');
+    linhas.push('$manuais = @(');
+    const manuaisPs = manuais.map((m) => `  @{ nome = ${ps(m.nome)}; url = ${ps(m.url || '')} }`);
+    linhas.push(manuaisPs.join(',\r\n'));
+    linhas.push(')');
+    linhas.push('Write-Host ""');
+    linhas.push(`Write-Host "Itens manuais da sua lista (${manuais.length}; abrem a pagina para baixar):" -ForegroundColor Yellow`);
+    linhas.push('foreach ($m in $manuais) { Write-Host ("  - " + $m.nome + ": " + $m.url) }');
+    linhas.push('');
+    linhas.push('Write-Host ""');
+    linhas.push('Write-Host "Pronto! Abra o perfil Forge 1.8.9 no launcher. Pressione Enter para sair."');
+    linhas.push('[void](Read-Host)');
+    linhas.push('');
+    return '\uFEFF' + linhas.join('\r\n');
   }
 
   function baixarInstalador() {
@@ -1055,13 +1559,36 @@ try { [void](Read-Host) } catch { }`;
         renderGrade();
       });
     }
+    if (selectRes) {
+      selectRes.addEventListener('change', () => {
+        estado.res = selectRes.value || 'todas';
+        renderGrade();
+      });
+    }
+    if (selectFonte) {
+      selectFonte.addEventListener('change', () => {
+        estado.fonte = selectFonte.value || 'todas';
+        renderGrade();
+      });
+    }
+    if (btnSoLista) {
+      btnSoLista.addEventListener('click', () => {
+        estado.soLista = !estado.soLista;
+        renderGrade();
+        if (estado.soLista && favoritos.size === 0) {
+          toast('Sua lista está vazia. Clique no coração dos cards para adicionar itens.');
+        }
+      });
+    }
     if (btnLimpar) btnLimpar.addEventListener('click', limparTudo);
     const btnLimparVazio = $('#limparFiltrosVazio');
     if (btnLimparVazio) btnLimparVazio.addEventListener('click', limparTudo);
 
-    // grid: baixar, buscar dependência, fallback de ícone
+    // grid: baixar, buscar dependência, ampliar ícone, fallback de ícone
     if (grade) {
       grade.addEventListener('click', (e) => {
+        const zoom = e.target.closest('[data-lightbox]');
+        if (zoom) { e.preventDefault(); abrirLightbox(zoom.dataset.lightbox || ''); return; }
         const btn = e.target.closest('[data-baixar]');
         if (btn) { baixarMod(btn.dataset.baixar, btn); return; }
         const dep = e.target.closest('[data-buscar]');
@@ -1069,6 +1596,9 @@ try { [void](Read-Host) } catch { }`;
           estado.busca = dep.dataset.buscar || '';
           estado.cat = 'todos';
           estado.soDireto = false;
+          estado.res = 'todas';
+          estado.fonte = 'todas';
+          estado.soLista = false;
           inputBusca.value = estado.busca;
           sincronizar();
           const alvo = document.getElementById('mods');
@@ -1097,6 +1627,69 @@ try { [void](Read-Host) } catch { }`;
       btnCmd.addEventListener('click', async () => {
         const ok = await copiarTexto(COMANDO_PS1);
         toast(ok ? 'Comando copiado!' : 'Não deu para copiar. Selecione o comando manualmente.', ok ? 'ok' : 'erro');
+      });
+    }
+
+    // Minha lista (favoritos, exportar/importar, instalador personalizado)
+    document.addEventListener('click', (e) => {
+      const favoritar = e.target.closest('[data-favoritar]');
+      if (favoritar) {
+        e.preventDefault();
+        alternarFavorito(favoritar.dataset.favoritar || '');
+        return;
+      }
+      const remover = e.target.closest('[data-remover-lista]');
+      if (remover) {
+        e.preventDefault();
+        alternarFavorito(remover.dataset.removerLista || '');
+      }
+    });
+    $$('[data-abrir-lista]').forEach((b) => b.addEventListener('click', abrirLista));
+    $$('[data-fechar-lista]').forEach((b) => b.addEventListener('click', fecharLista));
+    if (modalLista) modalLista.addEventListener('click', (e) => { if (e.target === modalLista) fecharLista(); });
+    if (btnInstalarLista) btnInstalarLista.addEventListener('click', baixarInstaladorLista);
+    if (btnExportarLista) btnExportarLista.addEventListener('click', exportarLista);
+    if (btnImportarLista && inputImportarLista) {
+      btnImportarLista.addEventListener('click', () => inputImportarLista.click());
+      inputImportarLista.addEventListener('change', () => {
+        const arquivo = inputImportarLista.files && inputImportarLista.files[0];
+        if (arquivo) importarLista(arquivo);
+      });
+    }
+    if (btnVerSoLista) {
+      btnVerSoLista.addEventListener('click', () => {
+        if (!favoritos.size) return;
+        estado.busca = '';
+        estado.cat = 'todos';
+        estado.ordem = 'destaque';
+        estado.soDireto = false;
+        estado.res = 'todas';
+        estado.fonte = 'todas';
+        estado.soLista = true;
+        if (inputBusca) inputBusca.value = '';
+        fecharLista();
+        sincronizar();
+        const alvo = document.getElementById('mods');
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        toast(`Mostrando só a Minha lista (${favoritos.size} ${favoritos.size === 1 ? 'item' : 'itens'}).`);
+      });
+    }
+    if (btnLimparLista) btnLimparLista.addEventListener('click', limparMinhaLista);
+
+    // lightbox (ícone ampliado, link individual ?item=id)
+    if (lightbox) {
+      $$('[data-fechar-lightbox]', lightbox).forEach((b) => b.addEventListener('click', fecharLightbox));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) { fecharLightbox(); return; }
+        const btn = e.target.closest('[data-baixar]');
+        if (btn) { baixarMod(btn.dataset.baixar, btn); return; }
+        const copiar = e.target.closest('[data-copiar-link]');
+        if (copiar) copiarLinkItem(copiar.dataset.copiarLink || '');
+      });
+      lightbox.addEventListener('close', () => {
+        if (lightbox.open) return;
+        limparEstadoLightbox();
+        removerItemDaUrl();
       });
     }
 
@@ -1168,12 +1761,17 @@ try { [void](Read-Host) } catch { }`;
 
   // ------------------------------------------------------------------ init
   function iniciar() {
+    carregarFavoritos();
     preencherEstatisticas();
     renderCategorias();
     renderPills();
+    renderFiltrosAvancados();
     renderGrade();
+    renderListaModal();
+    sincronizarFavoritosUI();
     ligarEventos();
     ligarRevelar();
+    verificarItemNaUrl();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

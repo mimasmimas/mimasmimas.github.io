@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261221b">
+  <link rel="stylesheet" href="css/style.css?v=20261223a">
 </head>
 <body>
 
@@ -27,6 +27,7 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
@@ -72,6 +73,9 @@
       <a href="#analise">Nova Launcher</a>
       <a href="#instalacao">Instalação</a>
       <a href="#faq">FAQ</a>
+      <button class="btn btn-secundario btn-sm nav-lista" type="button" data-abrir-lista title="Ver minha lista de favoritos">
+        <svg class="ic"><use href="#i-heart"/></svg> Minha lista <span class="contagem-mini js-qtd-lista">0</span>
+      </button>
       <button class="btn btn-primario btn-sm" type="button" data-abrir-todos>
         <svg class="ic"><use href="#i-download"/></svg> Baixar todos
       </button>
@@ -171,7 +175,7 @@
       <div class="secao-cabecalho revelar">
         <span class="sobre">Catálogo</span>
         <h2 id="tituloMods">Todos os mods e texturas do pacote</h2>
-        <p>Baixe individualmente ou use o instalador para colocar tudo na pasta do Minecraft de uma vez. As texturas (8x, 16x, 32x, 256x e pacotes de céu) vão para a pasta <code>resourcepacks</code>.</p>
+        <p>Baixe individualmente ou use o instalador para colocar tudo na pasta do Minecraft de uma vez. As texturas (8x, 16x, 32x, 256x e pacotes de céu) vão para a pasta <code>resourcepacks</code>. Clique no <b>coração</b> dos cards para montar a sua lista e gerar um instalador só com o que você escolheu; clique no <b>ícone</b> de uma textura para ampliar e copiar o link.</p>
       </div>
 
       <div class="barra-mods">
@@ -183,6 +187,21 @@
         <div class="filtros-linha">
           <div class="pills" id="pillsCategoria" role="tablist" aria-label="Filtrar por categoria"></div>
           <div class="filtros-dir">
+            <div class="filtros-extras">
+              <label class="select-filtro">
+                <span class="sr-only">Filtrar por resolução</span>
+                <select id="filtroRes" aria-label="Filtrar por resolução"></select>
+                <svg class="ic"><use href="#i-chevron-down"/></svg>
+              </label>
+              <label class="select-filtro">
+                <span class="sr-only">Filtrar por fonte</span>
+                <select id="filtroFonte" aria-label="Filtrar por fonte"></select>
+                <svg class="ic"><use href="#i-chevron-down"/></svg>
+              </label>
+              <button class="btn btn-secundario btn-sm btn-fav-filtro" type="button" id="soMinhaLista" aria-pressed="false" title="Mostrar só os itens da minha lista">
+                <svg class="ic"><use href="#i-heart"/></svg> Só minha lista <span class="contagem-mini js-qtd-lista">0</span>
+              </button>
+            </div>
             <label class="switch" title="Mostrar somente mods com download direto">
               <input type="checkbox" id="soDireto">
               <span class="switch-trilho"></span>
@@ -589,6 +608,10 @@ Alternativas que faltam (nao sao instaladas automaticamente; baixe pelo site se 
           <p>Não. Este pacote é feito para o perfil <b>Forge 1.8.9</b>. Clientes standalone como Lunar, Badlion, Kuro ou Augustus não carregam mods Forge na pasta <code>mods</code>. Se você usa um desses clientes, os mesmos tipos de mod já vêm embutidos nele.</p>
         </details>
         <details>
+          <summary>Como funcionam a "Minha lista", o instalador personalizado e os filtros? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
+          <p>Clique no <b>coração</b> de qualquer card para adicionar ou remover o item da <b>Minha lista</b>. Ela fica salva apenas no seu navegador (localStorage), sem enviar nada para o site, e pode ser exportada ou importada como um arquivo <code>.json</code>. No botão <b>Minha lista</b> do topo (ou no coração dos cards) você gera um instalador <code>instalar-minha-lista-nova-1.8.9.ps1</code> só com os itens marcados: os que têm <b>download direto</b> vão para <code>mods</code> ou <code>resourcepacks</code> (conforme o tipo) e os <b>manuais</b> entram apenas como links no final do script. Ele também nunca sobrescreve arquivos existentes. Já os filtros de <b>resolução</b> (8x, 16x, 32x, 256x e Céu) e de <b>fonte</b> (Modrinth, CurseForge, GitHub, PVPRP, PacksMC, GitHub Releases e site oficial) podem ser combinados com a busca, a categoria, o "Só download direto" e o "Só minha lista". Clicar no <b>ícone</b> de uma textura abre a visualização ampliada com os dados do pacote, botão de baixar/abrir página, favorito e <b>Copiar link</b> (o link <code>?item=id</code> abre o item direto na visualização).</p>
+        </details>
+        <details>
           <summary>Posso usar só alguns mods? <svg class="ic"><use href="#i-chevron-down"/></svg></summary>
           <p>Sim. Baixe apenas o que quiser pelos cards. Só lembre das dependências: <b>Waila</b> para o WAILA Harvestability e o Dynamic Surroundings, e <b>LunatriusCore</b> para o Schematica. Mods marcados como <b>Alternativa</b> fazem a mesma coisa que outro do pacote — escolha um dos dois e baixe um a um pelos cards: o instalador automático e o Nova Launcher instalam só os <b>54 mods recomendados</b> com download direto + 1 textura sorteada entre as 89 (cerca de 90 MB em média); se a conexão for limitada, use o <a href="#analise" style="color:var(--ciano)">Nova Launcher</a> (ou o analisador em PowerShell) para baixar só os mods que faltam, ou baixe só os cards que quiser.</p>
         </details>
@@ -671,9 +694,59 @@ Alternativas que faltam (nao sao instaladas automaticamente; baixe pelo site se 
   </div>
 </dialog>
 
+<!-- ===================== MODAL: MINHA LISTA ===================== -->
+<dialog class="modal modal-minha-lista" id="modalLista" aria-labelledby="modalListaTitulo">
+  <div class="modal-caixa">
+    <button class="modal-fechar" type="button" data-fechar-lista aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+    <span class="sobre">Sua seleção</span>
+    <h2 id="modalListaTitulo">Minha lista de mods e texturas</h2>
+    <p class="modal-sub">Clique no <b>coração</b> dos cards para marcar o que você quer. A lista fica salva só neste navegador; dá para exportar/importar um <code>.json</code> e gerar um instalador <code>.ps1</code> só com os seus itens. Os itens com download direto são baixados pelo script; os manuais entram no final como links. O script nunca sobrescreve arquivos.</p>
+    <p class="lista-resumo" id="listaResumo"></p>
+
+    <div class="modal-acoes lista-acoes">
+      <button class="btn btn-primario" type="button" id="btnInstalarLista"><svg class="ic"><use href="#i-download"/></svg> Baixar selecionados (.ps1)</button>
+      <button class="btn btn-secundario" type="button" id="btnExportarLista"><svg class="ic"><use href="#i-copy"/></svg> Exportar lista (.json)</button>
+      <button class="btn btn-secundario" type="button" id="btnImportarLista"><svg class="ic"><use href="#i-folder"/></svg> Importar lista</button>
+      <input type="file" id="inputImportarLista" accept=".json,application/json" hidden>
+      <button class="btn btn-secundario" type="button" id="btnVerSoLista"><svg class="ic"><use href="#i-heart"/></svg> Ver só a minha lista</button>
+      <button class="btn btn-secundario" type="button" id="btnLimparLista"><svg class="ic"><use href="#i-x"/></svg> Limpar lista</button>
+    </div>
+
+    <div class="modal-comando" id="listaComando" hidden>
+      <span>Depois de gerar o arquivo, abra o <b>Windows PowerShell</b>, cole o comando e tecle Enter (o arquivo fica em Downloads):</span>
+      <code>powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Downloads\instalar-minha-lista-nova-1.8.9.ps1"</code>
+    </div>
+
+    <p class="lista-vazio" id="listaVazio">Sua lista está vazia. Feche esta janela e clique no <b>coração</b> de qualquer card para adicionar mods e texturas.</p>
+    <ul class="lista-itens" id="listaItens" aria-label="Itens da minha lista"></ul>
+
+    <p class="modal-nota"><svg class="ic"><use href="#i-info"/></svg><span>A lista fica salva apenas neste navegador (localStorage). O instalador personalizado baixa somente os itens marcados com download direto e lista os manuais como links, sem sobrescrever nada.</span></p>
+  </div>
+</dialog>
+
+<!-- ===================== LIGHTBOX: ÍCONE / GALERIA ===================== -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitulo">
+  <div class="lightbox-caixa">
+    <button class="modal-fechar" type="button" data-fechar-lightbox aria-label="Fechar visualização"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="lightbox-grid">
+      <div class="lightbox-visual">
+        <img id="lightboxImg" alt="">
+      </div>
+      <div class="lightbox-info">
+        <span class="lightbox-cat" id="lightboxCat"></span>
+        <h2 id="lightboxTitulo"></h2>
+        <div class="lightbox-badges" id="lightboxBadges"></div>
+        <p class="lightbox-desc" id="lightboxDesc"></p>
+        <div class="lightbox-meta" id="lightboxMeta"></div>
+        <div class="lightbox-acoes" id="lightboxAcoes"></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
 
-<script src="js/dados.js?v=20261221b"></script>
-<script src="js/app.js?v=20261221b"></script>
+<script src="js/dados.js?v=20261223a"></script>
+<script src="js/app.js?v=20261223a"></script>
 </body>
 </html>
